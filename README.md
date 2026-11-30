@@ -1,0 +1,18 @@
+# ESL Lesson Decks
+
+Consolidated repository of self-contained, offline-ready ESL / Cambridge English classroom presentations and their modular Python generators.
+
+## Included Lessons
+
+1. **`fun-skills-3-cool-clothes/`** — *Cambridge Fun Skills Student's Book 3 (Pre-Movers), Unit 3: "Cool clothes!" (Pages 16–17)*
+   - 16-slide paced 90-minute substitute lesson (Italian primary school, ages 8–9)
+   - `Fun_Skills_3_Unit3_Cool_Clothes_OFFLINE_PRESENTER.html` — 100% offline USB HTML5 presenter with live 1–6 digital dice on real Page 17 grid + Pop-Out Teacher Notes Window (`P`)
+   - `Fun_Skills_3_Unit3_Cool_Clothes_Lesson.pptx` — Native PowerPoint / LibreOffice Impress deck with click-by-click animations and Speaker Notes
+
+2. **`fun-for-flyers-sub-lesson/`** — *Cambridge Fun for Flyers (Pages 19–21)*
+   - 15-slide 90-minute substitute lesson with 3 Mini-ESA grammar slides + embedded Track 8E MP3 audio
+   - `Fun_for_Flyers_Pages_19_21_OFFLINE_PRESENTER.html` — Offline HTML5 presenter with inline pause/seek audio player + Pop-Out Notes (`P`)
+   - `Fun_for_Flyers_Pages_19_21_Sub_Lesson.pptx` — Native PPTX with embedded MP3 audio & Speaker Notes
+
+3. **`cambridge-a2-flyers-esa-lesson/`** — *Cambridge A2 Flyers ESA Lesson*
+   - `Cambridge_A2_Flyers_ESA_Lesson_Alexis_Lindsay.pptx` — ESA lesson deck with custom vector illustrations
