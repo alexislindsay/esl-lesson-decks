@@ -5,7 +5,7 @@ Consolidated repository of self-contained, offline-ready ESL / Cambridge English
 ## Included Lessons
 
 1. **`fun-skills-3-cool-clothes/`** — *Cambridge Fun Skills Student's Book 3 (Pre-Movers), Unit 3: "Cool clothes!" (Pages 16–17)*
-   - 16-slide paced 90-minute substitute lesson (Italian primary school, ages 8–9)
+   - 17-slide paced 90-minute substitute lesson tailored for small groups (8–10 students, ages 8–9)
    - `Fun_Skills_3_Unit3_Cool_Clothes_OFFLINE_PRESENTER.html` — 100% offline USB HTML5 presenter with live 1–6 digital dice on real Page 17 grid + Pop-Out Teacher Notes Window (`P`)
    - `Fun_Skills_3_Unit3_Cool_Clothes_Lesson.pptx` — Native PowerPoint / LibreOffice Impress deck with click-by-click animations and Speaker Notes
 

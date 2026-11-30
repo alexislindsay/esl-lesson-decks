@@ -71,11 +71,11 @@ def build_p17_wrap_slides(prs, assets_dir):
         "• 2-MINUTE WARNING (17:33): 'Two more minutes — check all 4 labels before Show & Tell!'"
     ))
 
-    # SLIDE 13: Activity 6B — Show & Tell Gallery! (17:35-17:40 | 5 min)
+    # SLIDE 13: Activity 6B — Show & Tell Gallery! (17:34-17:40 | 6 min)
     s13 = prs.slides.add_slide(blank)
     set_bg(s13)
-    add_badge(s13, "PAGE 17  •  ACTIVITY 6B  •  SHOW & TELL  •  5 MIN", CORAL, width=Inches(4.9))
-    add_header(s13, "Show & Tell: Funniest Party Outfit!", "Hold up your drawing and share with your classmates!")
+    add_badge(s13, "PAGE 17  •  ACTIVITY 6B  •  EVERYONE PRESENTS!  •  6 MIN", CORAL, width=Inches(5.4))
+    add_header(s13, "Show & Tell: Funniest Party Outfit!", "All 8-10 students present their drawing to the class!")
 
     frame = add_card(s13, Inches(0.55), Inches(1.94), Inches(12.23), Inches(1.05), fill=PLUM, border=YELLOW, border_pt=2.5, anchor=MSO_ANCHOR.MIDDLE)
     p = frame.text_frame.paragraphs[0]
@@ -85,17 +85,17 @@ def build_p17_wrap_slides(prs, assets_dir):
     r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(22), True, WHITE
 
     _add_step_cards(s13, [
-        ("1. PAIR SHARE", "Show your picture to your partner and read your 4 labeled items!", BLUE, SKY_BG),
-        ("2. FIND A TWIN!", "Stand up & find someone who rolled the SAME hat, shoes, or prop!", TEAL, TEAL_BG),
-        ("3. FUNNIEST VOTE!", "Hold up your drawings — let's clap for the FUNNIEST party outfit!", CORAL, CORAL_BG),
+        ("1. EVERYONE!", "Each student (all 8-10!) gets 30 seconds at the front to show & read!", BLUE, SKY_BG),
+        ("2. FIND A TWIN!", "Listen closely! Shout 'ME TOO!' if someone wore the SAME item!", TEAL, TEAL_BG),
+        ("3. FUNNIEST VOTE!", "After everyone presents — clap to vote for the FUNNIEST outfit!", CORAL, CORAL_BG),
     ], top=Inches(3.25), height=Inches(3.75))
     add_notes(s13, (
-        "SLIDE 13 — ACTIVITY 6B: SHOW & TELL GALLERY (17:35-17:40 | 5 mins)\n"
-        "• TEACHER'S BOOK TASK 6 FEEDBACK:\n"
-        "  1. Pair share (2 mins): Students show their picture and read their story to a partner.\n"
-        "  2. Find a Twin (1.5 mins): 'Hands up if you wore pink clown shoes! Hands up if you had a skateboard!'\n"
-        "  3. Class Vote (1.5 mins): Pick 3 volunteers to hold up their drawings at the front and vote\n"
-        "     by applause for the funniest party outfit!"
+        "SLIDE 13 — ACTIVITY 6B: SHOW & TELL GALLERY (17:34-17:40 | 6 mins | 8-10 STUDENTS)\n"
+        "• SMALL-CLASS SUPERPOWER: Every single student gets 30 seconds at the front — nobody gets skipped!\n"
+        "  (8 kids x 30s = 4 mins; 10 kids x 30s = 5 mins!)\n"
+        "• ACTIVE LISTENING (Teacher's Book Task 6): Seated kids raise hands & shout 'ME TOO!' whenever\n"
+        "  the presenter has a matching item (e.g., pink clown shoes, skateboard).\n"
+        "• CLASS VOTE (1 min): Applause vote for the funniest party outfit!"
     ))
 
     # SLIDE 14: Movers Speaking Part 3 Mini-Game — Odd One Out! (17:40-17:44 | 4 min)
@@ -126,17 +126,16 @@ def build_p17_wrap_slides(prs, assets_dir):
     add_notes(s14, (
         "SLIDE 14 — MOVERS SPEAKING PART 3: ODD ONE OUT! (17:40-17:44 | 4 mins)\n"
         "• TEACHER'S BOOK MOVERS EXAM TIP: Introduces Movers Speaking Part 3 (spot the different one\n"
-        "  out of 4 and give a simple reason!). Kids only need a simple reason!\n"
-        "• Click 1 -> COWBOY BOOTS (you wear them on your feet; the others go on your head!).\n"
-        "• Click 2 -> BACKPACK (you carry it on your back; the others are shoes!).\n"
-        "• Click 3 -> SHORTS (for hot/sunny weather; the others are for cold weather!).\n"
-        "• Perfect bridge straight into Activity 7 (cold weather vs. sunny weather)!"
+        "  out of 4 and give a simple reason!).\n"
+        "• Click 1 -> COWBOY BOOTS | Click 2 -> BACKPACK | Click 3 -> SHORTS (bridges to Activity 7!)\n"
+        "• SMALL-CLASS CUSHION (+3-4 mins if ahead of schedule): Give each child 2 minutes to draw\n"
+        "  4 quick boxes in their notebook (3 matching clothes + 1 odd one out) and stump the class!"
     ))
 
-    # SLIDE 15: Page 17 Activity 7 + Page 15 Quick Review (17:44-17:48 | 4 min)
+    # SLIDE 15: Page 17 Activity 7 + Page 15 Quick Review (17:44-17:47 | 3 min)
     s15 = prs.slides.add_slide(blank)
     set_bg(s15)
-    add_badge(s15, "PAGE 17  •  ACTIVITY 7 & PAGE 15 REVIEW  •  4 MIN", TEAL, width=Inches(4.9))
+    add_badge(s15, "PAGE 17  •  ACTIVITY 7 & PAGE 15 REVIEW  •  3 MIN", TEAL, width=Inches(4.9))
     add_header(s15, "Best Clothes for the Weather & Sport!", "Use the Page 17 speech bubbles + click for extra ideas!")
     add_fit_picture(s15, act7_img, Inches(1.35), Inches(1.86), Inches(10.63), Inches(2.55), border=TEAL, border_pt=2.4)
 
@@ -171,36 +170,79 @@ def build_p17_wrap_slides(prs, assets_dir):
     r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(19.5), True, WHITE
     add_click_animations(s15, clicks15)
     add_notes(s15, (
-        "SLIDE 15 — ACTIVITY 7 & PAGE 15 REVIEW (17:44-17:48 | 4 mins)\n"
+        "SLIDE 15 — ACTIVITY 7 & PAGE 15 REVIEW (17:44-17:47 | 3 mins)\n"
         "• Read the 3 Page 17 speech bubbles aloud; click 1-3 for extra speaking ideas.\n"
-        "• TEACHER'S BOOK VALUES CHAT (1 min — OK briefly in Italian): 'Is it good that we can wear\n"
-        "  different clothes and our favourite colours? It makes life fun and interesting!'\n"
-        "• SUB-NOTES BONUS: If you have extra minutes left, flip to Page 15 for a quick class review!"
+        "• TEACHER'S BOOK VALUES CHAT (OK briefly in Italian): 'Why is wearing different clothes &\n"
+        "  favourite colours great? It makes life fun and interesting!'\n"
+        "• SUB-NOTES BONUS: Flip to Page 15 if needed — or jump to Slide 16 'Fashion Detective!'"
     ))
 
-    # SLIDE 16: Pack Up & High-Five Exit Ticket (17:48-17:50 | 2 min)
+    # SLIDE 16: Small-Class Bonus Closer — Fashion Detective! (17:47-17:48+ | Cushion 3-5 min)
     s16 = prs.slides.add_slide(blank)
-    set_bg(s16, PLUM)
-    add_badge(s16, "WRAP-UP & DISMISSAL  •  17:48 - 17:50 (2 MIN)", TEAL, width=Inches(4.7))
-    add_header(s16, "Awesome Job Today!", "Pack up quietly and get ready for our High-Five Exit Ticket!", dark=True)
+    set_bg(s16)
+    add_badge(s16, "SMALL-CLASS BONUS GAME  •  8-10 STUDENTS  •  3-5 MIN", CORAL, width=Inches(5.3))
+    add_header(s16, "Fashion Detective! Who Am I Describing?", "Listen to 3 clues about ONE classmate in this room — guess WHO!")
 
-    _add_step_cards(s16, [
+    clues = [
+        ("CLUE 1:", "\"This student is wearing a [color] [T-shirt / sweater / jacket]...\"", PURPLE, PURPLE_BG),
+        ("CLUE 2:", "\"They are wearing [color] [trousers / jeans / shorts]...\"", BLUE, SKY_BG),
+        ("CLUE 3:", "\"Their [shoes / trainers] are [color]!  WHO IS IT?!\"", TEAL, TEAL_BG),
+    ]
+    clicks16 = []
+    for i, (lbl, txt, col, bg) in enumerate(clues):
+        y = Inches(1.98 + i * 1.32)
+        card = add_card(s16, Inches(0.55), y, Inches(12.23), Inches(1.12), fill=bg, border=col, border_pt=2.4, anchor=MSO_ANCHOR.MIDDLE)
+        tf = card.text_frame
+        tf.word_wrap = True
+        tf.margin_left = Inches(0.24)
+        r0 = tf.paragraphs[0].add_run()
+        r0.text = f"{lbl}   "
+        r0.font.name, r0.font.size, r0.font.bold, r0.font.color.rgb = "Segoe UI", Pt(21), True, col
+        r1 = tf.paragraphs[0].add_run()
+        r1.text = txt
+        r1.font.name, r1.font.size, r1.font.bold, r1.font.color.rgb = "Segoe UI", Pt(21), True, NAVY
+        clicks16.append(card)
+
+    win = add_card(s16, Inches(0.55), Inches(6.05), Inches(12.23), Inches(0.96), fill=PLUM, border=YELLOW, border_pt=2.6, anchor=MSO_ANCHOR.MIDDLE)
+    p = win.text_frame.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    r = p.add_run()
+    r.text = "FIRST TO GUESS RIGHT BECOMES THE NEXT FASHION DETECTIVE! (Play 3-5 quick rounds!)"
+    r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(19), True, WHITE
+    add_click_animations(s16, clicks16)
+    add_notes(s16, (
+        "SLIDE 16 — FASHION DETECTIVE! SMALL-CLASS CUSHION GAME (3-5 mins, flexible)\n"
+        "• WHY THIS IS GOLD FOR 8-10 STUDENTS: Zero prep, 100% offline, stretches smoothly from 2 mins\n"
+        "  up to 8 mins if your small group finishes Page 17 early!\n"
+        "• HOW TO PLAY:\n"
+        "  - Round 1 (Teacher models): Secretly pick 1 child in the room. Click Clues 1, 2, 3 one by one\n"
+        "    filling in their real clothes ('This student is wearing a blue sweater... white trainers!').\n"
+        "  - First student to shout the right classmate's name becomes the NEXT Fashion Detective!\n"
+        "  - Let 3-5 kids take turns describing a secret classmate using the on-screen sentence frames."
+    ))
+
+    # SLIDE 17: Pack Up & High-Five Exit Ticket (17:48-17:50 | 2 min)
+    s17 = prs.slides.add_slide(blank)
+    set_bg(s17, PLUM)
+    add_badge(s17, "WRAP-UP & DISMISSAL  •  17:48 - 17:50 (2 MIN)", TEAL, width=Inches(4.7))
+    add_header(s17, "Awesome Job Today!", "Pack up quietly and get ready for our High-Five Exit Ticket!", dark=True)
+
+    _add_step_cards(s17, [
         ("1. CLOSE BOOK", "Put your Fun Skills 3 book inside your backpack.", TEAL, TEAL_BG),
         ("2. PENCILS AWAY", "Pack all your colored pencils and tidy your desk!", BLUE, SKY_BG),
         ("3. HIGH-FIVE EXIT!", "Tell me 1 clothing item + 1 color on your way out!", CORAL, CORAL_BG),
     ], top=Inches(2.15), height=Inches(3.20))
 
-    foot = add_card(s16, Inches(0.55), Inches(5.65), Inches(12.23), Inches(1.20), fill=WHITE, border=YELLOW, border_pt=3.0, anchor=MSO_ANCHOR.MIDDLE)
+    foot = add_card(s17, Inches(0.55), Inches(5.65), Inches(12.23), Inches(1.20), fill=WHITE, border=YELLOW, border_pt=3.0, anchor=MSO_ANCHOR.MIDDLE)
     p = foot.text_frame.paragraphs[0]
     p.alignment = PP_ALIGN.CENTER
     r = p.add_run()
     r.text = "EXIT TICKET EXAMPLE:   \"Red jacket!\"   •   \"Pink clown shoes!\"   •   \"Blue helmet!\"   •   \"Yellow boots!\""
     r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(20), True, PLUM
-    add_notes(s16, (
-        "SLIDE 16 — PACK UP & HIGH-FIVE EXIT TICKET (17:48-17:50 | 2 mins)\n"
+    add_notes(s17, (
+        "SLIDE 17 — PACK UP & HIGH-FIVE EXIT TICKET (17:48-17:50 | 2 mins)\n"
         "• PACK UP (17:48): 'Zaini pronti! Close your books, tidy your desks, line up quietly!'\n"
-        "• EXIT TICKET: Stand at the door; each child names 1 clothing item + color (e.g. 'red jacket!')\n"
-        "  for a high-five as they line up.\n"
+        "• EXIT TICKET: Stand at the door; all 8-10 kids name 1 clothing item + color for a high-five.\n"
         "• DISMISSAL (17:50): Escort the class back downstairs to the 1st-floor meeting point next to\n"
         "  the caretakers' (bidelli) desk for parent pickup. Great job!"
     ))

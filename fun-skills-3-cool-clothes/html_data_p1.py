@@ -13,7 +13,7 @@ def build_slides_part1(assets_dir: Path):
     p16_uri = img_data_uri(assets_dir / "page16_top_photos.png")
     return [
         {
-            "badge": "FUN SKILLS 3 • UNIT 3 • 16:20–16:26 (6 MIN)",
+            "badge": "FUN SKILLS 3 • UNIT 3 • 16:20–16:25 (5 MIN)",
             "badgeBg": "#0d9488",
             "dark": True,
             "title": "Cool Clothes!",
@@ -23,13 +23,14 @@ def build_slides_part1(assets_dir: Path):
             "cards": [
                 {"num": "1", "h": "GET READY", "t": "Take out your Fun Skills 3 book, pencil, and colored pencils.", "c": "#0d9488", "bg": "#f0fdfa"},
                 {"num": "2", "h": "OPEN TO PAGE 16", "t": "Hold your open book up so I can see the photos!", "c": "#2563eb", "bg": "#eff6ff"},
-                {"num": "3", "h": "SAY YOUR NAME!", "t": "When I point to you, say your first name loud and clear!", "c": "#e11d48", "bg": "#fff1f2"},
+                {"num": "3", "h": "NAME + 1 COLOR!", "t": "Say your first name + ONE COLOR you're wearing right now!", "c": "#e11d48", "bg": "#fff1f2"},
             ],
             "notes": (
-                "SLIDE 1 — SETTLING IN & FAST ROLL CALL (16:20–16:26 | 6 mins)\n"
+                "SLIDE 1 — SETTLING IN & FAST ROLL CALL (16:20–16:25 | 5 mins | 8–10 STUDENTS)\n"
                 "• PICKUP (16:20): Meet students on 1st floor next to the caretakers' (bidelli) desk.\n"
-                "  Walk to 2nd floor: Aula 2A (Tuesday) / room opposite 2A (Wednesday).\n"
-                "• FAST ROLL CALL (3 mins max): Point to each child -> 'Say your first name and hold up Page 16!'\n"
+                "  Walk to 2nd floor: Aula 2A (Tuesday, 8–10 kids) / room opposite 2A (Wednesday, 8–10 kids).\n"
+                "• SMALL-CLASS ROLL CALL (90 secs!): Point to each child -> 'Say your first name + ONE color\n"
+                "  you're wearing (e.g., Marco — blue!) and hold up Page 16!'\n"
                 "• CUE: 'Libri aperti a pagina 16 — ready for a quick guessing game?'"
             ),
         },
@@ -47,11 +48,12 @@ def build_slides_part1(assets_dir: Path):
                 {"q": "4. It starts with 'S'. You wear them for sport!", "a": "SHOES / TRAINERS!", "c": "#e11d48", "bg": "#fff1f2"},
             ],
             "notes": (
-                "SLIDE 2 — WARM-UP RIDDLE GAME (16:26–16:31 | 5 mins)\n"
+                "SLIDE 2 — WARM-UP RIDDLE GAME (16:25–16:30 | 5 mins | 8–10 STUDENTS)\n"
                 "• TEACHER'S BOOK TASK 1 WARM-UP:\n"
                 "  Read Riddle 1 -> Click 1: SOCKS! Ask: 'How many socks are in this room? Let's count!'\n"
-                "  (Count kids x 2 together in English — instant energy!)\n"
-                "• Click 2 -> HAT / HELMET!  Click 3 -> TROUSERS!  Click 4 -> SHOES / TRAINERS!"
+                "  SMALL-CLASS MATH: 8 kids = 16 socks (18 with teacher!) | 10 kids = 20 socks (22 with teacher!)\n"
+                "• Click 2 -> HAT / HELMET!  Click 3 -> TROUSERS!  Click 4 -> SHOES / TRAINERS!\n"
+                "• With 8–10 kids, make sure every child gets a turn guessing!"
             ),
         },
         {

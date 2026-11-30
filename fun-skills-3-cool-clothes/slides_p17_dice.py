@@ -122,11 +122,11 @@ def build_p17_dice_slides(prs, assets_dir):
     tf.margin_left = tf.margin_right = Inches(0.20)
     tf.margin_top = Inches(0.14)
     r0 = tf.paragraphs[0].add_run()
-    r0.text = "HOW TO PLAY (Groups of 3-4):"
+    r0.text = "SPOTLIGHT ROLLS (8-10 Kids!):"
     r0.font.name, r0.font.size, r0.font.bold, r0.font.color.rgb = "Segoe UI", Pt(17), True, AMBER
     for line in [
-        "1. Roll 1-6 for Throw 1, 2, 3, and 4.",
-        "2. Say the COLOR + ITEM aloud!",
+        "1. Come up & roll 4 times on screen!",
+        "2. Whole class shouts COLOR + ITEM!",
         "3. Write your 4 items on Page 17.",
     ]:
         p = tf.add_paragraph()
@@ -153,12 +153,11 @@ def build_p17_dice_slides(prs, assets_dir):
     )
     add_click_animations(s11, [[hi11[0]], [hi11[1]], [hi11[2]], [hi11[3], story2]])
     add_notes(s11, (
-        "SLIDE 11 — ACTIVITY 5 LIVE ROLL & WRITE (17:13-17:25 | 12 mins)\n"
-        "• HTML5 PRESENTER TIP: On this slide in the HTML5 Presenter, use the LIVE clickable 1-6\n"
-        "  digital dice button to roll fresh random outfits for each group or the whole class!\n"
-        "• PPTX / LIBREOFFICE TIP: If using PPTX without physical dice, click 1-4 to roll a hilarious\n"
-        "  2nd outfit (4-3-4-5: clown costume, pink clown shoes, black pirate hat, baseball bat & ball),\n"
-        "  OR let students pick/call out random numbers 1-6 for their partner!\n"
-        "• EXTRA SUPPORT (Teacher's Book): Classmates in each group help each other spell & name items.\n"
-        "• CIRCULATE & MONITOR: Check spelling of color + clothing words on the Page 17 lines!"
+        "SLIDE 11 — ACTIVITY 5 INDIVIDUAL SPOTLIGHT ROLLS (17:12-17:24 | 12 mins | 8-10 STUDENTS)\n"
+        "• SMALL-CLASS SUPERPOWER: With only 8-10 kids, skip small groups — call EACH student up\n"
+        "  one by one (~1 min per kid = 10 mins!) to roll their OWN unique 4-throw party outfit!\n"
+        "• HTML5 OFFLINE PRESENTER: Click 'Roll Next' 4 times per student (or let the student click it!),\n"
+        "  have the whole class shout 'COLOR + ITEM!' on every square, then click 'Next Student'!\n"
+        "• PPTX / LIBREOFFICE: Click 1-4 for Bonus Roll #2, or let each student pick/call out 4 numbers.\n"
+        "• EXTRA SUPPORT (Teacher's Book): Classmates help each other name & spell items on Page 17!"
     ))

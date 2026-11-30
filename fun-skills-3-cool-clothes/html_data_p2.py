@@ -74,20 +74,20 @@ def build_slides_part2(assets_dir: Path):
             ),
         },
         {
-            "badge": "PAGE 17 • ACTIVITY 5 LIVE DIGITAL DICE • 12 MIN",
+            "badge": "PAGE 17 • ACTIVITY 5 SPOTLIGHT DICE • 12 MIN",
             "badgeBg": "#0d9488",
             "title": "Your Turn! Roll 4 Times & Write Your Story!",
-            "subtitle": "Click the digital dice to roll 1–6 live on the real Page 17 grid!",
+            "subtitle": "Each student (8–10 kids!) comes up to roll their OWN outfit live on screen!",
             "kind": "dice_game",
             "clicks": 0,
             "img": p17_uri,
             "grid": DICE_GRID,
             "notes": (
-                "SLIDE 11 — ACTIVITY 5 LIVE DIGITAL DICE (17:13–17:25 | 12 mins)\n"
-                "• Click 'Roll Next' 4 times (or 'Roll All 4 Random') to roll live for each group!\n"
-                "• Click 'Next Group' to reset for a new random roll!\n"
-                "• EXTRA SUPPORT (Teacher's Book): Group classmates help each other name & spell items.\n"
-                "• Circulate and verify everyone writes 'color + clothing item' on the Page 17 lines!"
+                "SLIDE 11 — ACTIVITY 5 INDIVIDUAL SPOTLIGHT ROLLS (17:12–17:24 | 12 mins | 8–10 STUDENTS)\n"
+                "• SMALL-CLASS SUPERPOWER: Skip small groups — call EACH child up one by one (~1 min per kid!)\n"
+                "  to click 'Roll Next' 4 times (or 'Roll All 4 Random') for their OWN unique party outfit!\n"
+                "• Whole class shouts 'COLOR + ITEM!' on every rolled square, then click 'Next Student'!\n"
+                "• EXTRA SUPPORT (Teacher's Book): Classmates help each other spell items on Page 17!"
             ),
         },
         {
@@ -108,29 +108,29 @@ def build_slides_part2(assets_dir: Path):
                 "baseball cap | helmet | pirate hat | chef's hat | backpack | scarf | skateboard",
             ],
             "notes": (
-                "SLIDE 12 — ACTIVITY 6A: DRAW & LABEL (17:25–17:35 | 10 mins)\n"
+                "SLIDE 12 — ACTIVITY 6A: DRAW & LABEL (17:24–17:34 | 10 mins)\n"
                 "• MANDATORY SUB-NOTES STEP: Students MUST draw AND label their clothing items!\n"
                 "• Keep this slide up for the full 10 mins so kids can copy exact English spellings."
             ),
         },
         {
-            "badge": "PAGE 17 • ACTIVITY 6B • SHOW & TELL • 5 MIN",
+            "badge": "PAGE 17 • ACTIVITY 6B • EVERYONE PRESENTS! • 6 MIN",
             "badgeBg": "#e11d48",
             "title": "Show & Tell: Funniest Party Outfit!",
-            "subtitle": "Hold up your drawing and share with your classmates!",
+            "subtitle": "All 8–10 students present their drawing to the class!",
             "kind": "show_tell",
             "clicks": 0,
             "banner": "SAY:   \"Look! At the party, I'm wearing my ___ and my ___!\"",
             "steps": [
-                {"h": "1. PAIR SHARE", "t": "Show your picture to your partner and read your 4 labeled items!", "c": "#2563eb", "bg": "#eff6ff"},
-                {"h": "2. FIND A TWIN!", "t": "Stand up & find someone who rolled the SAME hat, shoes, or prop!", "c": "#0d9488", "bg": "#f0fdfa"},
-                {"h": "3. FUNNIEST VOTE!", "t": "Hold up your drawings — let's clap for the FUNNIEST party outfit!", "c": "#e11d48", "bg": "#fff1f2"},
+                {"h": "1. EVERYONE!", "t": "Each student (all 8–10!) gets 30 seconds at the front to show & read!", "c": "#2563eb", "bg": "#eff6ff"},
+                {"h": "2. FIND A TWIN!", "t": "Listen closely! Shout 'ME TOO!' if someone wore the SAME item!", "c": "#0d9488", "bg": "#f0fdfa"},
+                {"h": "3. FUNNIEST VOTE!", "t": "After everyone presents — clap to vote for the FUNNIEST outfit!", "c": "#e11d48", "bg": "#fff1f2"},
             ],
             "notes": (
-                "SLIDE 13 — ACTIVITY 6B: SHOW & TELL GALLERY (17:35–17:40 | 5 mins)\n"
-                "• TEACHER'S BOOK TASK 6 FEEDBACK:\n"
-                "  1. Pair share (2 mins) | 2. Find a Twin ('Hands up if you wore pink clown shoes!')\n"
-                "  3. Class applause vote for the funniest party outfit!"
+                "SLIDE 13 — ACTIVITY 6B: SHOW & TELL GALLERY (17:34–17:40 | 6 mins | 8–10 STUDENTS)\n"
+                "• SMALL-CLASS SUPERPOWER: Every single student gets 30 seconds at the front — nobody left out!\n"
+                "• Seated classmates shout 'ME TOO!' whenever they rolled a matching item, then clap to vote\n"
+                "  for the funniest party outfit!"
             ),
         },
         {
@@ -148,11 +148,13 @@ def build_slides_part2(assets_dir: Path):
             "notes": (
                 "SLIDE 14 — MOVERS SPEAKING PART 3: ODD ONE OUT! (17:40–17:44 | 4 mins)\n"
                 "• TEACHER'S BOOK MOVERS EXAM EXTENSION: Spot the different one out of 4 & give a simple reason!\n"
-                "• Click 1 -> COWBOY BOOTS | Click 2 -> BACKPACK | Click 3 -> SHORTS (bridges to Activity 7!)"
+                "• Click 1 -> COWBOY BOOTS | Click 2 -> BACKPACK | Click 3 -> SHORTS (bridges to Activity 7!)\n"
+                "• SMALL-CLASS CUSHION (+3–4 mins if ahead): Have kids draw 4 quick boxes (3 same + 1 different)\n"
+                "  in their notebooks and hold them up to stump the class!"
             ),
         },
         {
-            "badge": "PAGE 17 • ACTIVITY 7 & PAGE 15 REVIEW • 4 MIN",
+            "badge": "PAGE 17 • ACTIVITY 7 & PAGE 15 REVIEW • 3 MIN",
             "badgeBg": "#0d9488",
             "title": "Best Clothes for the Weather & Sport!",
             "subtitle": "Use the Page 17 speech bubbles + click for extra ideas!",
@@ -166,10 +168,31 @@ def build_slides_part2(assets_dir: Path):
             ],
             "bonus": "BONUS TIME-FILLER: Flip back to Page 15 for a quick class review!",
             "notes": (
-                "SLIDE 15 — ACTIVITY 7 & PAGE 15 REVIEW (17:44–17:48 | 4 mins)\n"
+                "SLIDE 15 — ACTIVITY 7 & PAGE 15 REVIEW (17:44–17:47 | 3 mins)\n"
                 "• Read the 3 Page 17 speech bubbles + Click 1–3 for extra ideas.\n"
                 "• TEACHER'S BOOK VALUES CHAT (OK briefly in Italian): 'Why is wearing different clothes & favourite colours great?'\n"
-                "• SUB-NOTES BONUS: If extra time remains, flip to Page 15 for a quick review!"
+                "• SUB-NOTES BONUS: Flip to Page 15 if needed — or play Slide 16 'Fashion Detective!'"
+            ),
+        },
+        {
+            "badge": "SMALL-CLASS BONUS GAME • 8–10 STUDENTS • 3–5 MIN",
+            "badgeBg": "#e11d48",
+            "title": "Fashion Detective! Who Am I Describing?",
+            "subtitle": "Listen to 3 clues about ONE classmate in this room — guess WHO!",
+            "kind": "detective",
+            "clicks": 3,
+            "clues": [
+                {"lbl": "CLUE 1:", "t": "\"This student is wearing a [color] [T-shirt / sweater / jacket]...\"", "c": "#7c3aed", "bg": "#f5f3ff"},
+                {"lbl": "CLUE 2:", "t": "\"They are wearing [color] [trousers / jeans / shorts]...\"", "c": "#2563eb", "bg": "#eff6ff"},
+                {"lbl": "CLUE 3:", "t": "\"Their [shoes / trainers] are [color]! WHO IS IT?!\"", "c": "#0d9488", "bg": "#f0fdfa"},
+            ],
+            "footer": "FIRST TO GUESS RIGHT BECOMES THE NEXT FASHION DETECTIVE! (Play 3–5 quick rounds!)",
+            "notes": (
+                "SLIDE 16 — FASHION DETECTIVE! SMALL-CLASS CUSHION GAME (3–5 mins, flexible)\n"
+                "• ZERO PREP & 100% OFFLINE: Ideal time cushion for 8–10 kids if you finish early!\n"
+                "• Round 1 (Teacher models): Secretly pick 1 child in the room. Click Clues 1–3 filling in\n"
+                "  their real clothes ('This student is wearing a blue sweater... white trainers!').\n"
+                "• First child to guess right becomes the NEXT Fashion Detective! Play 3–5 quick rounds!"
             ),
         },
         {
@@ -187,9 +210,9 @@ def build_slides_part2(assets_dir: Path):
             ],
             "footer": "EXIT TICKET: \"Red jacket!\" • \"Pink clown shoes!\" • \"Blue helmet!\" • \"Yellow boots!\"",
             "notes": (
-                "SLIDE 16 — PACK UP & HIGH-FIVE EXIT TICKET (17:48–17:50 | 2 mins)\n"
+                "SLIDE 17 — PACK UP & HIGH-FIVE EXIT TICKET (17:48–17:50 | 2 mins)\n"
                 "• PACK UP (17:48): 'Zaini pronti! Close your books, tidy your desks, line up quietly!'\n"
-                "• EXIT TICKET: Each child names 1 clothing item + 1 color for a high-five.\n"
+                "• EXIT TICKET: All 8–10 kids name 1 clothing item + 1 color for a high-five.\n"
                 "• DISMISSAL (17:50): Escort class downstairs to 1st floor next to caretakers' (bidelli) desk."
             ),
         },

@@ -128,7 +128,7 @@ function render() {
           <div style="display:flex;flex-direction:column;gap:6px;">
             <button class="dbtn" onclick="rollNext()">🎲 Roll Next (${nextThrow>=0?'T'+(nextThrow+1):'Done'})</button>
             <button class="dbtn teal" onclick="rollAll4()">🎲 Roll All 4 Random</button>
-            <div style="display:flex;gap:6px;"><button class="dbtn amber" onclick="demoSample()">⭐ Roll 4-3-4-5</button><button class="dbtn slate" onclick="clearDice()">↺ Next Group</button></div>
+            <div style="display:flex;gap:6px;"><button class="dbtn amber" onclick="demoSample()">⭐ Roll 4-3-4-5</button><button class="dbtn slate" onclick="clearDice()">↺ Next Student</button></div>
           </div>
         </div>
       </div>
@@ -147,6 +147,9 @@ function render() {
     h += `<div class="img-box" style="border-color:#0d9488;max-width:82%;margin:0 auto;"><img src="${s.img}" alt="Activity 7 Bubbles" style="max-height:175px;"/></div>`;
     h += `<div class="three">${s.bubbles.map((b,i) => `<div class="card ${i<step?'':'hidden'}" style="background:${b.bg};border-color:${b.c};"><div style="font-size:15px;font-weight:900;color:${b.c};margin-bottom:6px;">${b.q}</div><div style="font-weight:800;font-size:17.5px;">${b.a}</div></div>`).join('')}</div>`;
     h += `<div class="banner">${s.bonus}</div>`;
+  } else if (s.kind === 'detective') {
+    h += `<div style="display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center;">${s.clues.map((c,i) => `<div class="row ${i<step?'':'hidden'}" style="background:${c.bg};border-color:${c.c};justify-content:flex-start;transition:opacity .25s;"><span style="color:${c.c};font-weight:900;margin-right:10px;">${c.lbl}</span><span>${c.t}</span></div>`).join('')}</div>`;
+    h += `<div class="banner">${s.footer}</div>`;
   }
 
   h += '</div>';
@@ -204,7 +207,7 @@ def build_offline_html(assets_dir: Path, output_html: Path):
     data_json = json.dumps(slides, ensure_ascii=False)
     html = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8"/>'
-        '<title>Fun Skills 3 — Unit 3: Cool Clothes! (16-Slide Offline Presenter)</title>'
+        '<title>Fun Skills 3 — Unit 3: Cool Clothes! (17-Slide Offline Presenter)</title>'
         f'<style>{CSS}</style></head><body>'
         '<div class="stage"><div id="slide" class="slide"></div></div>'
         '<div id="notes" class="notes-drawer"></div>'

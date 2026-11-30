@@ -30,15 +30,15 @@ def build_intro_slides(prs, assets_dir):
     blank = prs.slide_layouts[6]
     p16_img = assets_dir / "page16_top_photos.png"
 
-    # SLIDE 1: Welcome & Fast Roll Call (16:20-16:26 | 6 min)
+    # SLIDE 1: Welcome & Fast Roll Call (16:20-16:25 | 5 min)
     s1 = prs.slides.add_slide(blank)
     set_bg(s1, PLUM)
-    add_badge(s1, "FUN SKILLS 3  •  UNIT 3  •  16:20 - 16:26 (6 MIN)", TEAL, width=Inches(4.9))
+    add_badge(s1, "FUN SKILLS 3  •  UNIT 3  •  16:20 - 16:25 (5 MIN)", TEAL, width=Inches(4.9))
     add_header(s1, "Cool Clothes!", "Open your Fun Skills 3 book to Page 16.", dark=True)
     steps = [
         ("1", "GET READY", "Take out your Fun Skills 3 book, pencil, and colored pencils.", TEAL, TEAL_BG),
         ("2", "OPEN TO PAGE 16", "Hold your open book up so I can see the photos!", BLUE, SKY_BG),
-        ("3", "SAY YOUR NAME!", "When I point to you, say your first name loud and clear!", CORAL, CORAL_BG),
+        ("3", "NAME + 1 COLOR!", "Say your first name + ONE COLOR you're wearing right now!", CORAL, CORAL_BG),
     ]
     for i, (num, head, desc, col, bg) in enumerate(steps):
         x = Inches(0.55 + i * 4.18)
@@ -59,15 +59,15 @@ def build_intro_slides(prs, assets_dir):
         r2.text = desc
         r2.font.name, r2.font.size, r2.font.color.rgb = "Segoe UI", Pt(19), NAVY
     add_notes(s1, (
-        "SLIDE 1 — SETTLING IN & FAST ROLL CALL (16:20-16:26 | 6 mins)\n"
+        "SLIDE 1 — SETTLING IN & FAST ROLL CALL (16:20-16:25 | 5 mins | 8-10 STUDENTS)\n"
         "• PICKUP (16:20): Meet students on the 1st floor next to the caretakers' (bidelli) desk.\n"
-        "  Walk them up to 2nd floor: Aula 2A (Tuesday) / room opposite 2A (Wednesday).\n"
-        "• FAST ROLL CALL (3 mins max): Do NOT ask open-ended icebreaker questions.\n"
-        "  Point to each child: 'Ciao! Say your first name and show me Page 16!'\n"
+        "  Walk them up to 2nd floor: Aula 2A (Tuesday, 8-10 kids) / room opposite 2A (Wednesday, 8-10 kids).\n"
+        "• SMALL-CLASS ROLL CALL (90 secs!): With only 8-10 kids, point to each child and have them\n"
+        "  say their FIRST NAME + ONE COLOR they're wearing (e.g., 'Marco — blue!') while holding up Page 16.\n"
         "• CUE: 'Libri aperti a pagina 16 — pencils ready! Ready for a quick guessing game?'"
     ))
 
-    # SLIDE 2: Warm-Up Riddle Game (16:26-16:31 | 5 min) — Teacher's Book Task 1
+    # SLIDE 2: Warm-Up Riddle Game (16:25-16:30 | 5 min) — Teacher's Book Task 1
     s2 = prs.slides.add_slide(blank)
     set_bg(s2)
     add_badge(s2, "WARM-UP GAME  •  TEACHER'S BOOK  •  5 MIN", AMBER, width=Inches(4.6))
@@ -92,13 +92,13 @@ def build_intro_slides(prs, assets_dir):
         clicks2.append(pill)
     add_click_animations(s2, clicks2)
     add_notes(s2, (
-        "SLIDE 2 — WARM-UP RIDDLE GAME (16:26-16:31 | 5 mins)\n"
+        "SLIDE 2 — WARM-UP RIDDLE GAME (16:25-16:30 | 5 mins | 8-10 STUDENTS)\n"
         "• TEACHER'S BOOK TASK 1 WARM-UP:\n"
         "  Read Riddle 1 aloud: 'I'm thinking of something you're wearing. It starts with the letter S!'\n"
-        "  Click 1 -> SOCKS! Immediately ask: 'How many socks are there in this room? Let's count!'\n"
-        "  (Count kids x 2 together in English — instant energy & focus!)\n"
+        "  Click 1 -> SOCKS! Ask: 'How many socks are in this room? Let's count together in English!'\n"
+        "  SMALL-CLASS MATH: 8 kids = 16 socks (18 with teacher!) | 10 kids = 20 socks (22 with teacher!)\n"
         "• Click 2 -> HAT / HELMET!  Click 3 -> TROUSERS!  Click 4 -> SHOES / TRAINERS!\n"
-        "• Keep pace brisk (max 5 mins), then say: 'Now look at Page 16!'"
+        "• With 8-10 kids, make sure every child guesses at least once before opening Page 16!"
     ))
 
     # SLIDE 3: Page 16 — Meet the Characters & Activity 1 (16:31-16:37 | 6 min)
