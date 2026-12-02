@@ -135,13 +135,20 @@ function renderPart2(s) {
 
 function renderModal() {
   const m = document.getElementById('modalHost');
+  if (!m) return;
   if (!diceModal) { m.innerHTML = ''; return; }
   const isSpin = diceModal.spinning;
-  m.innerHTML = `<div class="dice-modal">
+  const tapStop = isSpin && diceModal.manualStop ? 'onpointerdown="stopLiveSpin()" onclick="stopLiveSpin()"' : '';
+  m.innerHTML = `<div class="dice-modal" ${tapStop}>
     <div style="font-size:32px;font-weight:900;color:#fde047;">${diceModal.title}</div>
-    <div class="die-3d ${isSpin?'spin':''}">${diePips(spinVal)}</div>
-    ${isSpin && diceModal.manualStop ? `<button class="big-btn" style="font-size:28px;padding:16px 44px;" onclick="stopLiveSpin()">🛑 STOP!</button>` : `<div class="pill pop-in" style="background:#16a34a;font-size:28px;padding:10px 26px;">${diceModal.landedText || '...'}</div>`}
+    <div id="die3dFace" class="die-3d ${isSpin?'spin':''}">${diePips(spinVal)}</div>
+    ${isSpin && diceModal.manualStop ? `<button class="big-btn" style="font-size:28px;padding:16px 44px;" onpointerdown="event.stopPropagation();stopLiveSpin()" onclick="event.stopPropagation();stopLiveSpin()">🛑 STOP!</button>` : `<div class="pill pop-in" style="background:#16a34a;font-size:28px;padding:10px 26px;">${diceModal.landedText || '...'}</div>`}
   </div>`;
+}
+
+function updateDieFaceOnly() {
+  const face = document.getElementById('die3dFace');
+  if (face) face.innerHTML = diePips(spinVal);
 }
 
 function runDemoRoll() {
@@ -153,7 +160,7 @@ function runDemoRoll() {
   let ticks = 0;
   clearInterval(spinIv);
   spinIv = setInterval(() => {
-    spinVal = 1 + Math.floor(Math.random() * 6); sfxTick(); renderModal();
+    spinVal = 1 + Math.floor(Math.random() * 6); sfxTick(); updateDieFaceOnly();
     if (++ticks >= 11) {
       clearInterval(spinIv); spinVal = target;
       const word = s.grid[rowIdx].items[target - 1][1];
@@ -170,10 +177,11 @@ function openLiveSpin() {
   diceModal = {title: `THROW ${nxt+1} — SHOUT STOP!`, spinning: true, manualStop: true, rowIdx: nxt};
   renderModal();
   clearInterval(spinIv);
-  spinIv = setInterval(() => { spinVal = 1 + Math.floor(Math.random() * 6); sfxTick(); renderModal(); }, 65);
+  spinIv = setInterval(() => { spinVal = 1 + Math.floor(Math.random() * 6); sfxTick(); updateDieFaceOnly(); }, 65);
 }
 
 function stopLiveSpin() {
+  if (!diceModal || !diceModal.spinning) return;
   clearInterval(spinIv);
   const s = SLIDES[idx], rIdx = diceModal.rowIdx, val = spinVal;
   const word = s.grid[rIdx].items[val - 1][1];
@@ -207,8 +215,8 @@ function render() {
   if (notesWin && !notesWin.closed) { notesWin.document.getElementById('t').textContent = `Slide ${idx+1}: ${s.title}`; notesWin.document.getElementById('n').textContent = s.notes || ''; }
 }
 
-function next() { const s = SLIDES[idx]; if (step < (s.clicks||0)) { step++; sfxDing(); render(); return; } if (idx < SLIDES.length - 1) { idx++; step = 0; zappedIdx = -1; render(); } }
-function prev() { if (step > 0) { step--; render(); return; } if (idx > 0) { idx--; step = SLIDES[idx].clicks || 0; render(); } }
+function next() { clearInterval(spinIv); diceModal = null; const s = SLIDES[idx]; if (step < (s.clicks||0)) { step++; sfxDing(); render(); return; } if (idx < SLIDES.length - 1) { idx++; step = 0; zappedIdx = -1; render(); } }
+function prev() { clearInterval(spinIv); diceModal = null; if (step > 0) { step--; render(); return; } if (idx > 0) { idx--; step = SLIDES[idx].clicks || 0; render(); } }
 function toggleNotes() { document.getElementById('notesOverlay').classList.toggle('open'); }
 function closeNotes() { document.getElementById('notesOverlay').classList.remove('open'); }
 function toggleFs() { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
@@ -220,7 +228,8 @@ function openNotesWindow() {
   notesWin.document.close(); render();
 }
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeNotes(); return; }
+  if (diceModal && diceModal.spinning && diceModal.manualStop && ['Space','Enter'].includes(e.code)) { e.preventDefault(); stopLiveSpin(); return; }
+  if (e.key === 'Escape') { closeNotes(); clearInterval(spinIv); diceModal = null; renderModal(); return; }
   if (['ArrowRight','Space','PageDown'].includes(e.code)) { e.preventDefault(); next(); }
   else if (['ArrowLeft','PageUp'].includes(e.code)) { e.preventDefault(); prev(); }
   else if (e.key.toLowerCase() === 'n') toggleNotes();
