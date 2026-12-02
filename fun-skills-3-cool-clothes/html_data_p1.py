@@ -1,195 +1,187 @@
-"""HTML5 Offline Presenter slide data (Part 1: Slides 1-8)."""
+"""Picture-first A1 gamified slide data (Part 1: Slides 1-9)."""
 
-import base64
-from pathlib import Path
+COLORS_LIST = [
+    ["red", "#e11d48", "#fff"], ["blue", "#2563eb", "#fff"], ["yellow", "#facc15", "#0f172a"],
+    ["green", "#16a34a", "#fff"], ["pink", "#ec4899", "#fff"], ["purple", "#7c3aed", "#fff"],
+    ["orange", "#ea580c", "#fff"], ["brown", "#92400e", "#fff"], ["black", "#0f172a", "#fff"],
+    ["white", "#fff", "#0f172a"],
+]
 
 
-def img_data_uri(path: Path) -> str:
-    b64 = base64.b64encode(path.read_bytes()).decode("ascii")
-    return f"data:image/png;base64,{b64}"
-
-
-def build_slides_part1(assets_dir: Path):
-    p16_uri = img_data_uri(assets_dir / "page16_top_photos.png")
+def build_slides_part1():
     return [
         {
-            "badge": "FUN SKILLS 3 • UNIT 3 • 16:20–16:25 (5 MIN)",
-            "badgeBg": "#0d9488",
-            "dark": True,
-            "title": "Cool Clothes!",
-            "subtitle": "Open your Fun Skills 3 book to Page 16.",
-            "kind": "cards3",
-            "clicks": 0,
-            "cards": [
-                {"num": "1", "h": "GET READY", "t": "Take out your Fun Skills 3 book, pencil, and colored pencils.", "c": "#0d9488", "bg": "#f0fdfa"},
-                {"num": "2", "h": "OPEN TO PAGE 16", "t": "Hold your open book up so I can see the photos!", "c": "#2563eb", "bg": "#eff6ff"},
-                {"num": "3", "h": "NAME + 1 COLOR!", "t": "Say your first name + ONE COLOR you're wearing right now!", "c": "#e11d48", "bg": "#fff1f2"},
-            ],
+            "badge": "PAGE 16 • 5 MIN", "badgeBg": "#0d9488", "dark": True,
+            "title": "Cool Clothes!", "subtitle": "📖 Page 16   •   🎨 Touch a color!",
+            "kind": "welcome_color", "clicks": 0,
+            "colors": COLORS_LIST[:8],
             "notes": (
-                "SLIDE 1 — SETTLING IN & FAST ROLL CALL (16:20–16:25 | 5 mins | 8–10 STUDENTS)\n"
-                "• PICKUP (16:20): Meet students on 1st floor next to the caretakers' (bidelli) desk.\n"
-                "  Walk to 2nd floor: Aula 2A (Tuesday, 8–10 kids) / room opposite 2A (Wednesday, 8–10 kids).\n"
-                "• SMALL-CLASS ROLL CALL (90 secs!): Point to each child -> 'Say your first name + ONE color\n"
-                "  you're wearing (e.g., Marco — blue!) and hold up Page 16!'\n"
-                "• CUE: 'Libri aperti a pagina 16 — ready for a quick guessing game?'"
+                "SLIDE 1 — COLOR TOUCH ROLL CALL (16:20–16:25 | 8–10 A1 STUDENTS)\n"
+                "• Point to the 3 big icons: Book Page 16, Pencil, Colors.\n"
+                "• GAME: Tap 'COLOR TOUCH!' — point to each child: they say their NAME + touch that color!\n"
+                "• Zero reading needed! Instant smiles & color warm-up in 2 minutes."
             ),
         },
         {
-            "badge": "WARM-UP GAME • TEACHER'S BOOK • 5 MIN",
-            "badgeBg": "#d97706",
-            "title": "Mystery Clothes Riddles!",
-            "subtitle": "I'm thinking of something you're wearing... Click to reveal!",
-            "kind": "rows_reveal",
-            "clicks": 4,
-            "rows": [
-                {"q": "1. It starts with 'S'. You wear two on your feet!", "a": "SOCKS! (Count them!)", "c": "#7c3aed", "bg": "#f5f3ff"},
-                {"q": "2. It starts with 'H'. You wear it on your head!", "a": "HAT / HELMET!", "c": "#0d9488", "bg": "#f0fdfa"},
-                {"q": "3. It starts with 'T'. You wear them on your legs!", "a": "TROUSERS!", "c": "#2563eb", "bg": "#eff6ff"},
-                {"q": "4. It starts with 'S'. You wear them for sport!", "a": "SHOES / TRAINERS!", "c": "#e11d48", "bg": "#fff1f2"},
+            "badge": "WARM-UP GAME • 5 MIN", "badgeBg": "#d97706",
+            "title": "Mystery Picture!", "subtitle": "👀 Look at the letter → Shout the word!",
+            "kind": "riddle_pics", "clicks": 4,
+            "items": [
+                {"letter": "S...", "img": "socks", "word": "SOCKS!", "c": "#7c3aed", "bg": "#f5f3ff"},
+                {"letter": "H...", "img": "r3c4", "word": "HAT!", "c": "#0d9488", "bg": "#f0fdfa"},
+                {"letter": "B...", "img": "r2c1", "word": "BOOTS!", "c": "#2563eb", "bg": "#eff6ff"},
+                {"letter": "J...", "img": "r1c3", "word": "JACKET!", "c": "#e11d48", "bg": "#fff1f2"},
             ],
             "notes": (
-                "SLIDE 2 — WARM-UP RIDDLE GAME (16:25–16:30 | 5 mins | 8–10 STUDENTS)\n"
-                "• TEACHER'S BOOK TASK 1 WARM-UP:\n"
-                "  Read Riddle 1 -> Click 1: SOCKS! Ask: 'How many socks are in this room? Let's count!'\n"
-                "  SMALL-CLASS MATH: 8 kids = 16 socks (18 with teacher!) | 10 kids = 20 socks (22 with teacher!)\n"
-                "• Click 2 -> HAT / HELMET!  Click 3 -> TROUSERS!  Click 4 -> SHOES / TRAINERS!\n"
-                "• With 8–10 kids, make sure every child gets a turn guessing!"
+                "SLIDE 2 — MYSTERY PICTURE + SOCK COUNTER (16:25–16:30)\n"
+                "• Tap Mystery Box 1 ('S...'): kids guess -> SOCKS! Now tap [+2 🧦] as you point to each child's feet!\n"
+                "  (8 kids = 16 socks / 10 kids = 20 socks — count aloud in English together!)\n"
+                "• Tap Boxes 2, 3, 4 -> HAT! BOOTS! JACKET! Choral shout each word 2x!"
             ),
         },
         {
-            "badge": "PAGE 16 • ACTIVITY 1 • 6 MIN",
-            "badgeBg": "#7c3aed",
-            "title": "Meet the Characters & Activity 1",
-            "subtitle": "Look at the photos on Page 16. Answer the questions!",
-            "kind": "p16_act1",
-            "clicks": 4,
-            "img": p16_uri,
-            "q1": [
-                {"q": "1. Who's got a baseball cap?", "a": "4. baseball player", "c": "#7c3aed"},
-                {"q": "2. Who is wearing a helmet?", "a": "3. ice hockey players", "c": "#0d9488"},
-                {"q": "3. Who's wearing a hat?", "a": "2. the pirate", "c": "#e11d48"},
+            "badge": "PAGE 16 • ACT 1 • 6 MIN", "badgeBg": "#7c3aed",
+            "title": "Finger Vote! 1 – 2 – 3 – 4", "subtitle": "✋ Hold up 1, 2, 3, or 4 fingers!",
+            "kind": "p16_finger", "clicks": 3,
+            "targets": [
+                {"img": "r3c1", "lbl": "cap?", "ansImg": "baseball", "ans": "4! baseball player", "c": "#7c3aed"},
+                {"img": "r3c2", "lbl": "helmet?", "ansImg": "hockey", "ans": "3! ice hockey", "c": "#0d9488"},
+                {"img": "r3c4", "lbl": "hat?", "ansImg": "pirate", "ans": "2! pirate", "c": "#e11d48"},
             ],
-            "bonus": "Roller skating • Skateboarding • American football • Cycling!",
             "notes": (
-                "SLIDE 3 — PAGE 16, ACTIVITY 1 (16:31–16:37 | 6 mins)\n"
-                "• DRILL CHARACTERS (2 mins): Point to 1–4 -> clown, pirate, ice hockey players, baseball player.\n"
-                "• ACTIVITY 1 (2 mins): Ask Q1–3 aloud -> Click 1–3 to reveal each answer.\n"
-                "• TEACHER'S BOOK EXTENSION (Click 4): 'Which other sports need a helmet?'\n"
-                "  (roller skating, skateboarding, American football, cycling)."
+                "SLIDE 3 — FINGER VOTE GAME (Page 16, Activity 1 | 6 mins)\n"
+                "• First point to Page 16 photos 1–4 and drill 4 words: clown, pirate, hockey, baseball!\n"
+                "• GAME (no reading!): Point to the cap picture -> kids hold up 1, 2, 3, or 4 fingers!\n"
+                "• Tap to reveal winner + ding! Repeat for helmet (3!) and hat (2!).\n"
+                "• BONUS: Mime roller skating / cycling -> 'Helmet? YES!'"
             ),
         },
         {
-            "badge": "PAGE 16 • ACTIVITY 2 • 5 MIN",
-            "badgeBg": "#0d9488",
-            "title": "Activity 2: Match Top & Bottom!",
-            "subtitle": "Draw lines from 1–4 to A–D in your book — then STRIKE THE POSE!",
-            "kind": "p16_act2",
-            "clicks": 4,
-            "img": p16_uri,
+            "badge": "PAGE 16 • ACT 2 • 5 MIN", "badgeBg": "#0d9488",
+            "title": "Match & Freeze Pose!", "subtitle": "✏️ Draw lines 1–4 ↔ A–D   •   🗿 FREEZE!",
+            "kind": "p16_pose", "clicks": 4,
             "matches": [
-                {"t": "1 — B (Clown)", "c": "#e11d48"},
-                {"t": "2 — D (Pirate)", "c": "#7c3aed"},
-                {"t": "3 — A (Ice Hockey)", "c": "#0d9488"},
-                {"t": "4 — C (Baseball)", "c": "#2563eb"},
+                {"t": "1 ↔ B", "who": "clown", "img": "clown", "c": "#e11d48"},
+                {"t": "2 ↔ D", "who": "pirate", "img": "pirate", "c": "#7c3aed"},
+                {"t": "3 ↔ A", "who": "hockey", "img": "hockey", "c": "#0d9488"},
+                {"t": "4 ↔ C", "who": "baseball", "img": "baseball", "c": "#2563eb"},
             ],
             "notes": (
-                "SLIDE 4 — PAGE 16, ACTIVITY 2: MATCH & POSE (16:37–16:42 | 5 mins)\n"
-                "• MODEL (Teacher's Book Task 2): Point to photo B: 'Is this the baseball player?' -> 'NO! Clown!'\n"
-                "• WORK TIME (2 mins): Students draw lines matching 1–4 with A–D.\n"
-                "• POSE FEEDBACK: 4 volunteers stand up, copy the exact pose in the photo, and shout the letter!"
+                "SLIDE 4 — STATUE FREEZE MATCH (Page 16, Activity 2 | 5 mins)\n"
+                "• Kids draw lines 1–4 to A–D in their books (2 mins).\n"
+                "• GAME: Tap '🎲 POSE!' — a character pops up big -> ALL 8–10 kids stand up and FREEZE\n"
+                "  in that exact pose while shouting the matching letter ('1-B!', '2-D!', '3-A!', '4-C!')!"
             ),
         },
         {
-            "badge": "PAGE 16 • ACTIVITY 3 • 6 MIN",
-            "badgeBg": "#2563eb",
-            "title": "Activity 3: Circle the Correct Words!",
-            "subtitle": "Look at the baseball player on Page 16. Circle the right words!",
-            "kind": "rows_reveal",
-            "clicks": 3,
-            "rows": [
-                {"q": "1. He is wearing a blue and white <b>cap</b> / hat / helmet.", "a": "cap", "c": "#2563eb", "bg": "#eff6ff"},
-                {"q": "2. He has a red jacket / <b>T-shirt</b> / sweater and white jeans / shorts / <b>trousers</b>.", "a": "T-shirt + trousers", "c": "#7c3aed", "bg": "#f5f3ff"},
-                {"q": "3. His <b>socks</b> / shoes / boots are red and his ice skates / <b>shoes</b> / trainers are red and white.", "a": "socks + shoes", "c": "#0d9488", "bg": "#f0fdfa"},
+            "badge": "PAGE 16 • ACT 3 • 6 MIN", "badgeBg": "#2563eb",
+            "title": "Stand Up / Hands Up / Sit!", "subtitle": "⚾ Look at the baseball player → Circle!",
+            "kind": "act3_battle", "clicks": 3,
+            "battles": [
+                {"opts": [["🧍", "r3c1", "cap", True], ["🙌", "r3c4", "hat", False], ["🪑", "r3c2", "helmet", False]]},
+                {"opts": [["🧍", "r1c5", "T-shirt + trousers", True], ["🪑", "r1c3", "jacket + shorts", False]]},
+                {"opts": [["🧍", "r2c5", "socks + shoes", True], ["🪑", "r2c6", "boots + skates", False]]},
             ],
-            "footer": "CHORAL CHECK: 1 volunteer reads — the WHOLE CLASS shouts the circled words!",
             "notes": (
-                "SLIDE 5 — PAGE 16, ACTIVITY 3: CIRCLE THE WORDS (16:42–16:48 | 6 mins)\n"
-                "• MODEL Q1 -> Click 1 ('cap'). Give 2.5 mins for students to circle Q2 & Q3.\n"
-                "• CHORAL SHOUT-OUT (Teacher's Book): Pick a reader; whole class shouts each circled word!\n"
-                "• Click 2 -> T-shirt + trousers | Click 3 -> socks + shoes."
+                "SLIDE 5 — STAND UP / SIT DOWN BATTLE (Page 16, Activity 3 | 6 mins)\n"
+                "• No long reading! Kids vote with their BODIES before circling in pencil:\n"
+                "  1. STAND = cap | HANDS UP = hat | SIT = helmet -> Tap to circle CAP!\n"
+                "  2. STAND = T-shirt + trousers | SIT = jacket + shorts -> Tap to circle!\n"
+                "  3. STAND = socks + shoes | SIT = boots + skates -> Tap to circle!"
             ),
         },
         {
-            "badge": "PAGE 16 • ACTIVITY 4 • 6 MIN",
-            "badgeBg": "#7c3aed",
-            "title": "Activity 4: What Are They Wearing?",
-            "subtitle": "Talk with a friend! Use the purple frames to help you.",
-            "kind": "act4_cards",
-            "clicks": 3,
-            "banner": "USE THESE FRAMES:   \"He's wearing a ___...\"  |  \"She's wearing ___...\"  |  \"They're wearing ___...\"",
+            "badge": "PAGE 16 • ACT 4 • 6 MIN", "badgeBg": "#7c3aed",
+            "title": "Mirror Mime!", "subtitle": "🎭 Mime 1 item → Class shouts COLOR + WORD!",
+            "kind": "act4_mime", "clicks": 3,
+            "chars": [
+                {"name": "CLOWN", "img": "clown", "c": "#e11d48", "bg": "#fff1f2", "tags": [["#e11d48", "red shirt"], ["#e11d48", "red trousers"], ["#0f172a", "black shoes"]]},
+                {"name": "PIRATE", "img": "pirate", "c": "#7c3aed", "bg": "#f5f3ff", "tags": [["#0f172a", "black hat"], ["#334155", "striped T-shirt"], ["#e11d48", "red trousers"]]},
+                {"name": "HOCKEY", "img": "hockey", "c": "#0d9488", "bg": "#f0fdfa", "tags": [["#0f172a", "black helmet"], ["#ea580c", "orange sweater"], ["#0f172a", "ice skates"]]},
+            ],
+            "notes": (
+                "SLIDE 6 — MIRROR MIME GAME (Page 16, Activity 4 | 6 mins)\n"
+                "• Visual dots + 2-word badges replace full sentences!\n"
+                "• GAME: Teacher mimes putting on a hat -> kids shout 'BLACK HAT! PIRATE!'\n"
+                "  Let 3–4 kids mime putting on an item from Page 16 while the class shouts the 2-word answer!"
+            ),
+        },
+        {
+            "badge": "BRAIN BREAK! • 4 MIN", "badgeBg": "#e11d48", "dark": True,
+            "title": "Color Pop! Jump Up!", "subtitle": "🎲 Tap SPIN → Wearing it? JUMP UP!",
+            "kind": "tpr_spin", "clicks": 0,
             "cards": [
-                {"h": "THE CLOWN", "t": "He's wearing a red and yellow shirt, red trousers, and black shoes.", "c": "#e11d48", "bg": "#fff1f2"},
-                {"h": "THE PIRATE", "t": "She's wearing a black hat, a black-and-white T-shirt, red trousers, and NO shoes!", "c": "#7c3aed", "bg": "#f5f3ff"},
-                {"h": "ICE HOCKEY PLAYERS", "t": "They're wearing black helmets, orange & green sweaters, black trousers, and black ice skates!", "c": "#0d9488", "bg": "#f0fdfa"},
+                {"emoji": "🔴", "lbl": "RED!", "c": "#e11d48"},
+                {"emoji": "🔵", "lbl": "BLUE!", "c": "#2563eb"},
+                {"emoji": "🧦", "lbl": "SOCKS!", "c": "#7c3aed"},
+                {"emoji": "👟", "lbl": "SHOES!", "c": "#0d9488"},
+                {"emoji": "👕", "lbl": "T-SHIRT!", "c": "#d97706"},
+                {"emoji": "👖", "lbl": "TROUSERS!", "c": "#16a34a"},
+                {"emoji": "⚫", "lbl": "BLACK!", "c": "#0f172a"},
+                {"emoji": "⚪", "lbl": "WHITE!", "c": "#475569"},
             ],
             "notes": (
-                "SLIDE 6 — PAGE 16, ACTIVITY 4: WHAT ARE THEY WEARING? (16:48–16:54 | 6 mins)\n"
-                "• TEACHER'S BOOK SUPPORT (1 min): Shy kids can jot 3–4 clothing words before speaking.\n"
-                "• PAIR TALK (2.5 mins): Describe the clown, pirate, and ice hockey players.\n"
-                "• FEEDBACK (2.5 mins): Pick 3 volunteers, then Click 1–3 to show the full model sentences."
+                "SLIDE 7 — COLOR POP! TPR SPINNER (16:54–16:58 | 4 mins)\n"
+                "• Zero reading — giant emojis + 1 word!\n"
+                "• Tap SPIN! If kids are wearing that color or item, they JUMP UP and point!\n"
+                "• Do 5–6 fast spins to reset energy before turning to Page 17!"
             ),
         },
         {
-            "badge": "BRAIN BREAK! • TPR MOVEMENT GAME • 4 MIN",
-            "badgeBg": "#e11d48",
-            "dark": True,
-            "title": "Stand Up If You're Wearing...!",
-            "subtitle": "Listen, look at your clothes, STAND UP and point!",
-            "kind": "tpr",
-            "clicks": 5,
-            "prompts": [
-                {"t": "1. SOMETHING RED!", "c": "#e11d48"},
-                {"t": "2. BLUE TROUSERS OR JEANS!", "c": "#2563eb"},
-                {"t": "3. SOCKS! (Everyone!)", "c": "#7c3aed"},
-                {"t": "4. TRAINERS OR SHOES!", "c": "#0d9488"},
-                {"t": "5. A T-SHIRT OR SWEATER!", "c": "#d97706"},
+            "badge": "PAGE 17 • ZAP GAME 1 • 5 MIN", "badgeBg": "#7c3aed",
+            "title": "Picture Zap! Outfits & Colors", "subtitle": "👀 Look! → ⚡ Tap ZAP → Shout what's missing!",
+            "kind": "zap_vocab", "clicks": 0, "showColors": True, "colors": COLORS_LIST,
+            "tabs": [
+                {"name": "Row 1: Outfits", "c": "#7c3aed", "tiles": [
+                    {"n": 1, "img": "r1c1", "w": "blue shirt"},
+                    {"n": 2, "img": "r1c2", "w": "white T-shirt"},
+                    {"n": 3, "img": "r1c3", "w": "red jacket"},
+                    {"n": 4, "img": "r1c4", "w": "clown costume"},
+                    {"n": 5, "img": "r1c5", "w": "green T-shirt"},
+                    {"n": 6, "img": "r1c6", "w": "white jacket"},
+                ]},
             ],
             "notes": (
-                "SLIDE 7 — MID-CLASS TPR BRAIN BREAK (16:54–16:58 | 4 mins)\n"
-                "• 35 minutes in — time for a 4-min movement reset!\n"
-                "• Click 1–5 one by one: 'Stand up if you're wearing... SOMETHING RED!' (Point & sit down!)\n"
-                "• Finish with: 'Sit down! Deep breath! Turn to Page 17 — it's DICE GAME time!'"
+                "SLIDE 8 — MEMORY ZAP! ROW 1 + COLORS (16:58–17:03 | 5 mins)\n"
+                "• Real cropped Page 17 pictures zoomed HUGE with 2-word labels!\n"
+                "• Drill 1–6 aloud ('red jacket!', 'clown costume!'), then tap '⚡ ZAP ONE!'\n"
+                "• 1 picture vanishes behind '?' — first kid to shout the missing 2-word item gets a Class Star!"
             ),
         },
         {
-            "badge": "PAGE 17 WORD BANK • PART 1 OF 2 • 5 MIN",
-            "badgeBg": "#7c3aed",
-            "title": "Word Bank 1: Outfits & Colors!",
-            "subtitle": "Point to Throw 1 on Page 17. Say COLOR + CLOTHING ITEM!",
-            "kind": "wordbank1",
-            "clicks": 0,
-            "cols": [
-                {"title": "THROW 1 — Outfits (Dice 1 to 3)", "c": "#7c3aed", "bg": "#f5f3ff", "items": [
-                    "1. blue and yellow hockey shirt & trousers",
-                    "2. white sports T-shirt & shorts",
-                    "3. red pirate jacket",
+            "badge": "PAGE 17 • ZAP GAME 2 • 5 MIN", "badgeBg": "#0d9488",
+            "title": "Picture Zap! Shoes, Hats & Props", "subtitle": "Tap a tab → Drill → ⚡ ZAP ONE!",
+            "kind": "zap_vocab", "clicks": 0, "showColors": False,
+            "tabs": [
+                {"name": "👟 Shoes", "c": "#e11d48", "tiles": [
+                    {"n": 1, "img": "r2c1", "w": "brown boots"},
+                    {"n": 2, "img": "r2c2", "w": "purple shoes"},
+                    {"n": 3, "img": "r2c3", "w": "pink shoes"},
+                    {"n": 4, "img": "r2c4", "w": "yellow boots"},
+                    {"n": 5, "img": "r2c5", "w": "red boots"},
+                    {"n": 6, "img": "r2c6", "w": "ice skates"},
                 ]},
-                {"title": "THROW 1 — Outfits (Dice 4 to 6)", "c": "#2563eb", "bg": "#eff6ff", "items": [
-                    "4. green and purple clown costume",
-                    "5. green T-shirt & black shorts",
-                    "6. white jacket & black-and-white trousers",
+                {"name": "🎩 Hats", "c": "#0d9488", "tiles": [
+                    {"n": 1, "img": "r3c1", "w": "black cap"},
+                    {"n": 2, "img": "r3c2", "w": "blue helmet"},
+                    {"n": 3, "img": "r3c3", "w": "red helmet"},
+                    {"n": 4, "img": "r3c4", "w": "pirate hat"},
+                    {"n": 5, "img": "r3c5", "w": "red hat"},
+                    {"n": 6, "img": "r3c6", "w": "chef's hat"},
                 ]},
-            ],
-            "colors": [
-                ["red", "#e11d48", "#fff"], ["blue", "#2563eb", "#fff"], ["yellow", "#facc15", "#0f172a"],
-                ["green", "#16a34a", "#fff"], ["pink", "#ec4899", "#fff"], ["purple", "#7c3aed", "#fff"],
-                ["orange", "#ea580c", "#fff"], ["brown", "#92400e", "#fff"], ["black", "#0f172a", "#fff"],
-                ["white", "#fff", "#0f172a"],
+                {"name": "🎒 Props", "c": "#d97706", "tiles": [
+                    {"n": 1, "img": "r4c1", "w": "brown bag"},
+                    {"n": 2, "img": "r4c2", "w": "red scarf"},
+                    {"n": 3, "img": "r4c3", "w": "yellow bag"},
+                    {"n": 4, "img": "r4c4", "w": "red bag"},
+                    {"n": 5, "img": "r4c5", "w": "bat & ball"},
+                    {"n": 6, "img": "r4c6", "w": "skateboard"},
+                ]},
             ],
             "notes": (
-                "SLIDE 8 — PAGE 17 WORD BANK, PART 1 (16:58–17:03 | 5 mins)\n"
-                "• CRITICAL SUB-NOTES STEP: Drill the Page 17 pictures with COLOR words BEFORE rolling dice!\n"
-                "• Point to Throw 1 squares 1–6 and chant 'color + item' together + drill all 10 colors!"
+                "SLIDE 9 — MEMORY ZAP! SHOES, HATS & PROPS (17:03–17:08 | 5 mins)\n"
+                "• Switch across the 3 tabs (Shoes -> Hats -> Props). Kids see the exact textbook pictures!\n"
+                "• Play 2 fast rounds of '⚡ ZAP ONE!' per tab — huge laughter and instant vocab mastery!"
             ),
         },
     ]

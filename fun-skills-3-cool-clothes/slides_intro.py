@@ -1,188 +1,110 @@
-"""Slides 1-4: Welcome, Warm-Up Riddles, Page 16 Activity 1 & Activity 2 (Match & Pose)."""
+"""Slides 1-4: Picture-First A1 Welcome, Mystery Picture Riddles, Finger Vote & Freeze Pose."""
 
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 from ooxml_anim import add_click_animations
 from theme import (
     AMBER, AMBER_BG, BLUE, CORAL, CORAL_BG, NAVY, PLUM, PURPLE, PURPLE_BG,
-    SKY_BG, SLATE, TEAL, TEAL_BG, WHITE, YELLOW,
+    SKY_BG, TEAL, TEAL_BG, WHITE, YELLOW,
     add_badge, add_card, add_fit_picture, add_header, add_notes, add_pill, set_bg,
 )
-
-
-def _add_card_text(card, heading, body, h_color, h_pt=20, b_pt=17, b_color=NAVY):
-    tf = card.text_frame
-    tf.word_wrap = True
-    tf.margin_left = tf.margin_right = Inches(0.18)
-    tf.margin_top = Inches(0.14)
-    p = tf.paragraphs[0]
-    r = p.add_run()
-    r.text = heading
-    r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(h_pt), True, h_color
-    p2 = tf.add_paragraph()
-    p2.space_before = Pt(6)
-    r2 = p2.add_run()
-    r2.text = body
-    r2.font.name, r2.font.size, r2.font.bold, r2.font.color.rgb = "Segoe UI", Pt(b_pt), True, b_color
 
 
 def build_intro_slides(prs, assets_dir):
     blank = prs.slide_layouts[6]
     p16_img = assets_dir / "page16_top_photos.png"
+    tiles = assets_dir / "tiles"
 
-    # SLIDE 1: Welcome & Fast Roll Call (16:20-16:25 | 5 min)
+    # SLIDE 1: Welcome & Color Touch Roll Call (5 min | A1 LOW-TEXT!)
     s1 = prs.slides.add_slide(blank)
     set_bg(s1, PLUM)
-    add_badge(s1, "FUN SKILLS 3  •  UNIT 3  •  16:20 - 16:25 (5 MIN)", TEAL, width=Inches(4.9))
-    add_header(s1, "Cool Clothes!", "Open your Fun Skills 3 book to Page 16.", dark=True)
-    steps = [
-        ("1", "GET READY", "Take out your Fun Skills 3 book, pencil, and colored pencils.", TEAL, TEAL_BG),
-        ("2", "OPEN TO PAGE 16", "Hold your open book up so I can see the photos!", BLUE, SKY_BG),
-        ("3", "NAME + 1 COLOR!", "Say your first name + ONE COLOR you're wearing right now!", CORAL, CORAL_BG),
-    ]
-    for i, (num, head, desc, col, bg) in enumerate(steps):
+    add_badge(s1, "FUN SKILLS 3  •  PAGE 16  •  5 MIN", TEAL, width=Inches(4.0))
+    add_header(s1, "Cool Clothes!", "Open to Page 16   •   Touch 1 Color!", dark=True)
+    for i, (num, title, tk, col, bg) in enumerate([
+        ("1", "PAGE 16", "p16_clown.png", TEAL, TEAL_BG),
+        ("2", "PENCIL + COLORS", "r1c3.png", BLUE, SKY_BG),
+        ("3", "NAME + COLOR!", "r2c3.png", CORAL, CORAL_BG),
+    ]):
         x = Inches(0.55 + i * 4.18)
-        card = add_card(s1, x, Inches(2.25), Inches(3.92), Inches(4.55), fill=bg, border=col, border_pt=3.0)
-        add_pill(s1, num, x + Inches(1.46), Inches(2.55), Inches(1.0), Inches(0.82), fill=col, font_pt=32)
-        tb = s1.shapes.add_textbox(x + Inches(0.22), Inches(3.60), Inches(3.48), Inches(2.9))
-        tf = tb.text_frame
-        tf.word_wrap = True
-        p = tf.paragraphs[0]
-        p.alignment = PP_ALIGN.CENTER
-        r = p.add_run()
-        r.text = head
-        r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(23), True, col
-        p2 = tf.add_paragraph()
-        p2.alignment = PP_ALIGN.CENTER
-        p2.space_before = Pt(12)
-        r2 = p2.add_run()
-        r2.text = desc
-        r2.font.name, r2.font.size, r2.font.color.rgb = "Segoe UI", Pt(19), NAVY
+        add_card(s1, x, Inches(2.20), Inches(3.92), Inches(4.65), fill=bg, border=col, border_pt=3.0)
+        add_pill(s1, num, x + Inches(1.46), Inches(2.42), Inches(1.0), Inches(0.74), fill=col, font_pt=28)
+        add_fit_picture(s1, tiles / tk, x + Inches(0.86), Inches(3.32), Inches(2.20), Inches(2.10), border=None)
+        add_pill(s1, title, x + Inches(0.28), Inches(5.65), Inches(3.36), Inches(0.84), fill=col, font_pt=23)
     add_notes(s1, (
-        "SLIDE 1 — SETTLING IN & FAST ROLL CALL (16:20-16:25 | 5 mins | 8-10 STUDENTS)\n"
-        "• PICKUP (16:20): Meet students on the 1st floor next to the caretakers' (bidelli) desk.\n"
-        "  Walk them up to 2nd floor: Aula 2A (Tuesday, 8-10 kids) / room opposite 2A (Wednesday, 8-10 kids).\n"
-        "• SMALL-CLASS ROLL CALL (90 secs!): With only 8-10 kids, point to each child and have them\n"
-        "  say their FIRST NAME + ONE COLOR they're wearing (e.g., 'Marco — blue!') while holding up Page 16.\n"
-        "• CUE: 'Libri aperti a pagina 16 — pencils ready! Ready for a quick guessing game?'"
+        "SLIDE 1 — COLOR TOUCH ROLL CALL (16:20-16:25 | 8-10 A1 STUDENTS)\n"
+        "• Zero long text! Point to Page 16, pencils, and tap COLOR TOUCH in the HTML5 Smartboard App!\n"
+        "• Each child says their NAME + touches a color on their clothes!"
     ))
 
-    # SLIDE 2: Warm-Up Riddle Game (16:25-16:30 | 5 min) — Teacher's Book Task 1
+    # SLIDE 2: Mystery Picture Riddles! (Pure Letters + Pictures!)
     s2 = prs.slides.add_slide(blank)
     set_bg(s2)
-    add_badge(s2, "WARM-UP GAME  •  TEACHER'S BOOK  •  5 MIN", AMBER, width=Inches(4.6))
-    add_header(s2, "Mystery Clothes Riddles!", "I'm thinking of something you're wearing... Click to reveal!")
+    add_badge(s2, "WARM-UP GAME  •  MYSTERY PICTURE!  •  5 MIN", AMBER, width=Inches(4.7))
+    add_header(s2, "Mystery Picture!", "Look at the letter -> Shout the word!")
     riddles = [
-        ("1. It starts with 'S'. You wear two on your feet!", "SOCKS! (Count them!)", PURPLE, PURPLE_BG),
-        ("2. It starts with 'H'. You wear it on your head!", "HAT / HELMET!", TEAL, TEAL_BG),
-        ("3. It starts with 'T'. You wear them on your legs!", "TROUSERS!", BLUE, SKY_BG),
-        ("4. It starts with 'S'. You wear them for sport!", "SHOES / TRAINERS!", CORAL, CORAL_BG),
+        ("S...", "SOCKS!", "socks_icon.png", PURPLE, PURPLE_BG),
+        ("H...", "HAT!", "r3c4.png", TEAL, TEAL_BG),
+        ("B...", "BOOTS!", "r2c1.png", BLUE, SKY_BG),
+        ("J...", "JACKET!", "r1c3.png", CORAL, CORAL_BG),
     ]
     clicks2 = []
-    for i, (clue, ans, col, bg) in enumerate(riddles):
-        y = Inches(1.98 + i * 1.25)
-        row = add_card(s2, Inches(0.55), y, Inches(12.23), Inches(1.06), fill=bg, border=col, border_pt=2.2, anchor=MSO_ANCHOR.MIDDLE)
-        tf = row.text_frame
-        tf.word_wrap = True
-        tf.margin_left = Inches(0.25)
-        r = tf.paragraphs[0].add_run()
-        r.text = clue
-        r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(22), True, NAVY
-        pill = add_pill(s2, ans, Inches(8.65), y + Inches(0.18), Inches(3.92), Inches(0.70), fill=col, font_pt=19)
-        clicks2.append(pill)
+    for i, (ltr, word, tk, col, bg) in enumerate(riddles):
+        x = Inches(0.55 + i * 3.12)
+        add_card(s2, x, Inches(2.15), Inches(2.88), Inches(4.20), fill=bg, border=col, border_pt=2.8)
+        add_pill(s2, ltr, x + Inches(0.74), Inches(2.38), Inches(1.40), Inches(0.78), fill=col, font_pt=30)
+        pic, _ = add_fit_picture(s2, tiles / tk, x + Inches(0.44), Inches(3.32), Inches(2.00), Inches(1.85), border=None)
+        wp = add_pill(s2, word, x + Inches(0.24), Inches(5.32), Inches(2.40), Inches(0.76), fill=col, font_pt=24, border=YELLOW)
+        clicks2.append([pic, wp])
+    add_pill(s2, "COUNT ALL THE SOCKS IN THE ROOM! (8 kids = 16  |  10 kids = 20!)", Inches(0.55), Inches(6.50), Inches(12.23), Inches(0.68), fill=PLUM, font_pt=19, border=YELLOW)
     add_click_animations(s2, clicks2)
-    add_notes(s2, (
-        "SLIDE 2 — WARM-UP RIDDLE GAME (16:25-16:30 | 5 mins | 8-10 STUDENTS)\n"
-        "• TEACHER'S BOOK TASK 1 WARM-UP:\n"
-        "  Read Riddle 1 aloud: 'I'm thinking of something you're wearing. It starts with the letter S!'\n"
-        "  Click 1 -> SOCKS! Ask: 'How many socks are in this room? Let's count together in English!'\n"
-        "  SMALL-CLASS MATH: 8 kids = 16 socks (18 with teacher!) | 10 kids = 20 socks (22 with teacher!)\n"
-        "• Click 2 -> HAT / HELMET!  Click 3 -> TROUSERS!  Click 4 -> SHOES / TRAINERS!\n"
-        "• With 8-10 kids, make sure every child guesses at least once before opening Page 16!"
-    ))
+    add_notes(s2, "SLIDE 2 — MYSTERY PICTURE + ROOM SOCK COUNT (5 mins)\n• Click 1-4 -> SOCKS! HAT! BOOTS! JACKET! Use [+2] Sock Counter in HTML5!")
 
-    # SLIDE 3: Page 16 — Meet the Characters & Activity 1 (16:31-16:37 | 6 min)
+    # SLIDE 3: Page 16 Activity 1 — Finger Vote! (Picture-Only Questions!)
     s3 = prs.slides.add_slide(blank)
     set_bg(s3)
-    add_badge(s3, "PAGE 16  •  ACTIVITY 1  •  6 MIN", PURPLE, width=Inches(3.6))
-    add_header(s3, "Meet the Characters & Activity 1", "Look at the photos on Page 16. Answer the questions!")
-    add_fit_picture(s3, p16_img, Inches(0.55), Inches(1.92), Inches(5.75), Inches(5.15), border=PURPLE, border_pt=2.5)
+    add_badge(s3, "PAGE 16  •  ACT 1  •  FINGER VOTE!  •  6 MIN", PURPLE, width=Inches(4.5))
+    add_header(s3, "Finger Vote! 1 - 2 - 3 - 4", "Hold up 1, 2, 3, or 4 fingers!")
+    add_fit_picture(s3, p16_img, Inches(0.55), Inches(1.94), Inches(5.75), Inches(5.12), border=PURPLE, border_pt=2.6)
 
-    q_box = add_card(s3, Inches(6.55), Inches(1.92), Inches(6.23), Inches(3.55), fill=SKY_BG, border=BLUE, border_pt=2.2)
-    _add_card_text(q_box, "Activity 1 — Who Is It?", "", BLUE, h_pt=21)
     q_items = [
-        ("1. Who's got a baseball cap?", "4. baseball player", PURPLE),
-        ("2. Who is wearing a helmet?", "3. ice hockey players", TEAL),
-        ("3. Who's wearing a hat?", "2. the pirate", CORAL),
+        ("r3c1.png", "cap?", "p16_baseball.png", "4! baseball", PURPLE, PURPLE_BG),
+        ("r3c2.png", "helmet?", "p16_hockey.png", "3! hockey", TEAL, TEAL_BG),
+        ("r3c4.png", "hat?", "p16_pirate.png", "2! pirate", CORAL, CORAL_BG),
     ]
     clicks3 = []
-    for i, (q, ans, col) in enumerate(q_items):
-        y = Inches(2.58 + i * 0.92)
-        tb = s3.shapes.add_textbox(Inches(6.75), y + Inches(0.08), Inches(3.25), Inches(0.65))
-        tb.text_frame.word_wrap = True
-        r = tb.text_frame.paragraphs[0].add_run()
-        r.text = q
-        r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(17), True, NAVY
-        clicks3.append(add_pill(s3, ans, Inches(10.02), y + Inches(0.05), Inches(2.58), Inches(0.64), fill=col, font_pt=15))
-
-    bonus = add_card(s3, Inches(6.55), Inches(5.68), Inches(6.23), Inches(1.38), fill=AMBER_BG, border=AMBER, border_pt=2.4)
-    _add_card_text(
-        bonus,
-        "BONUS: Which other sports need a helmet?",
-        "Roller skating  •  Skateboarding  •  American football  •  Cycling!",
-        AMBER, h_pt=17.5, b_pt=16,
-    )
-    clicks3.append(bonus)
+    for i, (qtk, qlbl, atk, albl, col, bg) in enumerate(q_items):
+        y = Inches(1.96 + i * 1.74)
+        add_card(s3, Inches(6.55), y, Inches(6.23), Inches(1.56), fill=bg, border=col, border_pt=2.4)
+        add_fit_picture(s3, tiles / qtk, Inches(6.75), y + Inches(0.16), Inches(1.20), Inches(1.22), border=None)
+        add_pill(s3, qlbl, Inches(8.05), y + Inches(0.42), Inches(1.42), Inches(0.70), fill=WHITE, text_color=col, font_pt=20, border=col)
+        apic, _ = add_fit_picture(s3, tiles / atk, Inches(9.62), y + Inches(0.14), Inches(1.18), Inches(1.26), border=col, border_pt=2.0)
+        apill = add_pill(s3, albl, Inches(10.88), y + Inches(0.42), Inches(1.74), Inches(0.70), fill=col, font_pt=17)
+        clicks3.append([apic, apill])
     add_click_animations(s3, clicks3)
-    add_notes(s3, (
-        "SLIDE 3 — PAGE 16, ACTIVITY 1 (16:31-16:37 | 6 mins)\n"
-        "• DRILL CHARACTERS (2 mins): Point to 1-4 on Page 16 & ask 'Who can you see?'\n"
-        "  Choral repeat: 1. clown | 2. pirate | 3. ice hockey players | 4. baseball player.\n"
-        "• ACTIVITY 1 (2 mins): Ask Q1 aloud -> Click 1 (4. baseball player).\n"
-        "  Let pairs whisper Q2 & Q3 for 30 sec -> Click 2 (3. ice hockey players), Click 3 (2. the pirate).\n"
-        "• TEACHER'S BOOK EXTENSION (Click 4): 'In which other sports do players wear helmets?'\n"
-        "  Accept Italian answers and echo in English: roller skating, skateboarding, American football!"
-    ))
+    add_notes(s3, "SLIDE 3 — FINGER VOTE! (Page 16 Act 1 | 6 mins)\n• Point to cap/helmet/hat pictures -> kids hold up 1, 2, 3, or 4 fingers! Click 1-3 to reveal!")
 
-    # SLIDE 4: Page 16 — Activity 2: Match & Strike the Pose! (16:37-16:42 | 5 min)
+    # SLIDE 4: Page 16 Activity 2 — Match & Freeze Pose!
     s4 = prs.slides.add_slide(blank)
     set_bg(s4)
-    add_badge(s4, "PAGE 16  •  ACTIVITY 2  •  5 MIN", TEAL, width=Inches(3.6))
-    add_header(s4, "Activity 2: Match Top & Bottom!", "Draw lines from 1-4 to A-D in your book — then STRIKE THE POSE!")
-    add_fit_picture(s4, p16_img, Inches(0.55), Inches(1.92), Inches(5.75), Inches(5.15), border=TEAL, border_pt=2.5)
+    add_badge(s4, "PAGE 16  •  ACT 2  •  STATUE FREEZE!  •  5 MIN", TEAL, width=Inches(4.7))
+    add_header(s4, "Match & Freeze Pose!", "Draw lines 1-4 <-> A-D   •   FREEZE like the photo!")
+    add_fit_picture(s4, p16_img, Inches(0.55), Inches(1.94), Inches(5.75), Inches(5.12), border=TEAL, border_pt=2.6)
 
-    m_box = add_card(s4, Inches(6.55), Inches(1.92), Inches(6.23), Inches(3.45), fill=TEAL_BG, border=TEAL, border_pt=2.2)
-    _add_card_text(m_box, "Match 1-4 with A-D (Click to check!):", "", TEAL, h_pt=21)
     matches = [
-        ("1  —  B   (Clown)", CORAL),
-        ("2  —  D   (Pirate)", PURPLE),
-        ("3  —  A   (Ice Hockey)", TEAL),
-        ("4  —  C   (Baseball)", BLUE),
+        ("1 <-> B", "p16_clown.png", CORAL, CORAL_BG),
+        ("2 <-> D", "p16_pirate.png", PURPLE, PURPLE_BG),
+        ("3 <-> A", "p16_hockey.png", TEAL, TEAL_BG),
+        ("4 <-> C", "p16_baseball.png", BLUE, SKY_BG),
     ]
     clicks4 = []
-    for i, (txt, col) in enumerate(matches):
-        col_i, row_i = i % 2, i // 2
-        pill = add_pill(
-            s4, txt,
-            Inches(6.78 + col_i * 2.95), Inches(2.68 + row_i * 1.18),
-            Inches(2.80), Inches(0.92), fill=col, font_pt=19,
-        )
-        clicks4.append(pill)
-
-    pose = add_card(s4, Inches(6.55), Inches(5.58), Inches(6.23), Inches(1.48), fill=PURPLE_BG, border=PURPLE, border_pt=2.5)
-    _add_card_text(
-        pose,
-        "FUN CHECK — STRIKE THE POSE!",
-        "Volunteers stand up, copy the exact pose in the photo, and shout the letter!",
-        PURPLE, h_pt=19, b_pt=17,
-    )
+    for i, (txt, pic, col, bg) in enumerate(matches):
+        ci, ri = i % 2, i // 2
+        x = Inches(6.55 + ci * 3.18)
+        y = Inches(1.96 + ri * 2.15)
+        card = add_card(s4, x, y, Inches(3.04), Inches(1.98), fill=bg, border=col, border_pt=2.6)
+        im, _ = add_fit_picture(s4, tiles / pic, x + Inches(0.74), y + Inches(0.12), Inches(1.56), Inches(1.18), border=None)
+        pl = add_pill(s4, txt, x + Inches(0.32), y + Inches(1.36), Inches(2.40), Inches(0.50), fill=col, font_pt=20)
+        clicks4.append([card, im, pl])
+    add_pill(s4, "FREEZE POSE!  Stand up & copy the photo!", Inches(6.55), Inches(6.28), Inches(6.23), Inches(0.76), fill=PLUM, font_pt=21, border=YELLOW)
     add_click_animations(s4, clicks4)
-    add_notes(s4, (
-        "SLIDE 4 — PAGE 16, ACTIVITY 2: MATCH & POSE (16:37-16:42 | 5 mins)\n"
-        "• MODEL (Teacher's Book Task 2): Point to photo B (bottom of clown) and ask playfully:\n"
-        "  'Is this the baseball player?' -> Kids shout 'NO! It's the clown!'\n"
-        "• WORK TIME (2 mins): Students draw lines matching 1-4 with A-D in their books.\n"
-        "• POSE FEEDBACK (Teacher's Book): Pick 4 volunteers! Each stands up, strikes the exact\n"
-        "  pose of the photo (e.g., pirate stance, baseball throw, hockey stick), and says the letter!\n"
-        "• Click 1-4 to confirm: 1-B (Clown), 2-D (Pirate), 3-A (Ice Hockey), 4-C (Baseball)."
-    ))
+    add_notes(s4, "SLIDE 4 — STATUE FREEZE MATCH (Page 16 Act 2 | 5 mins)\n• Kids draw lines 1-4 to A-D, then stand up and FREEZE in each photo's pose! Click 1-4 to reveal!")

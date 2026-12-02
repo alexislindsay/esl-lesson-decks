@@ -1,4 +1,4 @@
-"""Slides 12-16: Activity 6A Draw & Label, 6B Show & Tell, Odd One Out, Act 7 & Exit."""
+"""Slides 12-17: Animated Brown-Hand Drawing GIF, Runway, Picture Odd One Out, Weather, Spy & Exit."""
 
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
@@ -10,239 +10,134 @@ from theme import (
 )
 
 
-def _add_step_cards(slide, items, top=Inches(1.98), height=Inches(2.85)):
-    for i, (head, desc, col, bg) in enumerate(items):
-        x = Inches(0.55 + i * 4.18)
-        card = add_card(slide, x, top, Inches(3.92), height, fill=bg, border=col, border_pt=2.6)
-        tf = card.text_frame
-        tf.word_wrap = True
-        tf.margin_left = tf.margin_right = Inches(0.22)
-        tf.margin_top = Inches(0.22)
-        p0 = tf.paragraphs[0]
-        r0 = p0.add_run()
-        r0.text = head
-        r0.font.name, r0.font.size, r0.font.bold, r0.font.color.rgb = "Segoe UI", Pt(25), True, col
-        p1 = tf.add_paragraph()
-        p1.space_before = Pt(12)
-        r1 = p1.add_run()
-        r1.text = desc
-        r1.font.name, r1.font.size, r1.font.bold, r1.font.color.rgb = "Segoe UI", Pt(18.5), True, NAVY
-
-
 def build_p17_wrap_slides(prs, assets_dir):
     blank = prs.slide_layouts[6]
-    act7_img = assets_dir / "page17_act7_bubbles.png"
+    tiles = assets_dir / "tiles"
 
-    # SLIDE 12: Activity 6A — Draw & Label Your Party Outfit! (17:25-17:35 | 10 min)
+    # SLIDE 12: Activity 6A — WATCH & DRAW! (Embedded Looping Brown Woman's Hand GIF!)
     s12 = prs.slides.add_slide(blank)
     set_bg(s12)
-    add_badge(s12, "PAGE 17  •  ACTIVITY 6A  •  10 MIN", AMBER, width=Inches(3.9))
-    add_header(s12, "Activity 6: Draw & Label Your Party Outfit!", "Draw yourself in your crazy party clothes — don't forget the LABELS!")
+    add_badge(s12, "PAGE 17  •  WATCH & DRAW!  •  10 MIN", AMBER, width=Inches(4.1))
+    add_header(s12, "Watch & Draw!", "1. Draw   ->   2. Color   ->   3. Label!")
 
-    _add_step_cards(s12, [
-        ("1. DRAW", "Draw yourself wearing ALL FOUR items from your dice story!", PURPLE, PURPLE_BG),
-        ("2. COLOR", "Use your colored pencils to match your story's exact colors!", CORAL, CORAL_BG),
-        ("3. LABEL!", "Draw arrows and write the English clothing names next to every item!", BLUE, SKY_BG),
-    ], top=Inches(1.96), height=Inches(2.58))
+    # Embed real looping animated GIF of brown woman's hand drawing & labeling!
+    add_fit_picture(s12, assets_dir / "drawing_demo.gif", Inches(2.20), Inches(1.86), Inches(8.93), Inches(4.02), border=PURPLE, border_pt=3.0)
 
-    chk = add_card(s12, Inches(0.55), Inches(4.78), Inches(12.23), Inches(2.28), fill=WHITE, border=TEAL, border_pt=2.5)
-    tf = chk.text_frame
-    tf.word_wrap = True
-    tf.margin_left = tf.margin_right = Inches(0.26)
-    tf.margin_top = Inches(0.16)
-    r0 = tf.paragraphs[0].add_run()
-    r0.text = "LABEL SPELLING BANK (Copy these English words onto your drawing!):"
-    r0.font.name, r0.font.size, r0.font.bold, r0.font.color.rgb = "Segoe UI", Pt(18), True, TEAL
-    for line in [
-        "•  jacket   |   T-shirt   |   sweater   |   trousers   |   shorts   |   clown costume",
-        "•  cowboy boots   |   dance shoes   |   clown shoes   |   football boots   |   ice skates",
-        "•  baseball cap   |   helmet   |   pirate hat   |   chef's hat   |   backpack   |   scarf   |   skateboard",
-    ]:
-        p = tf.add_paragraph()
-        p.space_before = Pt(8)
-        r = p.add_run()
-        r.text = line
-        r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(16.5), True, NAVY
+    # Bottom visual picture->word spelling strip (zero long text!)
+    strip = [
+        ("r1c3", "jacket"), ("r2c3", "shoes"), ("r2c1", "boots"), ("r3c1", "cap"),
+        ("r3c4", "hat"), ("r3c2", "helmet"), ("r4c3", "bag"), ("r4c6", "skateboard"),
+    ]
+    for i, (tk, word) in enumerate(strip):
+        x = Inches(0.55 + i * 1.54)
+        add_card(s12, x, Inches(6.02), Inches(1.44), Inches(1.12), fill=WHITE, border=TEAL, border_pt=2.0)
+        add_fit_picture(s12, tiles / f"{tk}.png", x + Inches(0.26), Inches(6.08), Inches(0.92), Inches(0.62), border=None)
+        add_pill(s12, word, x + Inches(0.06), Inches(6.74), Inches(1.32), Inches(0.32), fill=TEAL, font_pt=11.5)
     add_notes(s12, (
-        "SLIDE 12 — ACTIVITY 6A: DRAW & LABEL (17:25-17:35 | 10 mins)\n"
-        "• MANDATORY SUB-NOTES INSTRUCTION: Students MUST draw AND label the clothing items!\n"
-        "  Keep this slide projected the whole 10 minutes so every child can copy spellings cleanly.\n"
-        "• CIRCULATE & PRAISE: Walk around pointing to drawings: 'Awesome! Label your pink clown shoes!'\n"
-        "• 2-MINUTE WARNING (17:33): 'Two more minutes — check all 4 labels before Show & Tell!'"
+        "SLIDE 12 — WATCH & DRAW! (17:25-17:35 | 10 mins | ZERO TEXT INSTRUCTIONS!)\n"
+        "• Play Slide Show mode (or the Offline HTML5 Smartboard app!) so the brown woman's hand\n"
+        "  drawing animation loops continuously: Draw -> Color -> Arrows + Labels!\n"
+        "• Kids match pictures on the bottom strip to copy spellings onto their own drawings."
     ))
 
-    # SLIDE 13: Activity 6B — Show & Tell Gallery! (17:34-17:40 | 6 min)
+    # SLIDE 13: Activity 6B — Fashion Runway! (Minimal A1 Visual Cues)
     s13 = prs.slides.add_slide(blank)
     set_bg(s13)
-    add_badge(s13, "PAGE 17  •  ACTIVITY 6B  •  EVERYONE PRESENTS!  •  6 MIN", CORAL, width=Inches(5.4))
-    add_header(s13, "Show & Tell: Funniest Party Outfit!", "All 8-10 students present their drawing to the class!")
+    add_badge(s13, "PAGE 17  •  FASHION RUNWAY!  •  6 MIN", CORAL, width=Inches(4.3))
+    add_header(s13, "Fashion Runway!", "All 8-10 kids walk & show!")
 
-    frame = add_card(s13, Inches(0.55), Inches(1.94), Inches(12.23), Inches(1.05), fill=PLUM, border=YELLOW, border_pt=2.5, anchor=MSO_ANCHOR.MIDDLE)
-    p = frame.text_frame.paragraphs[0]
-    p.alignment = PP_ALIGN.CENTER
-    r = p.add_run()
-    r.text = "SAY:   \"Look! At the party, I'm wearing my ___ and my ___!\""
-    r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(22), True, WHITE
+    add_pill(s13, "SAY:   \"My red jacket!   My pink shoes!\"", Inches(0.55), Inches(1.96), Inches(12.23), Inches(0.95), fill=PLUM, text_color=WHITE, font_pt=26, border=YELLOW)
+    cards13 = [
+        ("1. WALK!", "Show your picture!", BLUE, SKY_BG),
+        ("2. ME TOO!", "Same item? Hands up!", TEAL, TEAL_BG),
+        ("3. CLAP!", "Funniest outfit wins!", CORAL, CORAL_BG),
+    ]
+    for i, (h, t, col, bg) in enumerate(cards13):
+        x = Inches(0.55 + i * 4.18)
+        c = add_card(s13, x, Inches(3.25), Inches(3.92), Inches(3.75), fill=bg, border=col, border_pt=2.8, anchor=MSO_ANCHOR.MIDDLE)
+        tf = c.text_frame
+        tf.word_wrap = True
+        p0 = tf.paragraphs[0]
+        p0.alignment = PP_ALIGN.CENTER
+        r0 = p0.add_run()
+        r0.text = h
+        r0.font.name, r0.font.size, r0.font.bold, r0.font.color.rgb = "Segoe UI", Pt(30), True, col
+        p1 = tf.add_paragraph()
+        p1.alignment = PP_ALIGN.CENTER
+        p1.space_before = Pt(14)
+        r1 = p1.add_run()
+        r1.text = t
+        r1.font.name, r1.font.size, r1.font.bold, r1.font.color.rgb = "Segoe UI", Pt(22), True, NAVY
+    add_notes(s13, "SLIDE 13 — FASHION RUNWAY! (6 mins | 8-10 kids)\n• Every child walks between desks holding up their drawing & names 2-4 items! Use Clap Meter in HTML5!")
 
-    _add_step_cards(s13, [
-        ("1. EVERYONE!", "Each student (all 8-10!) gets 30 seconds at the front to show & read!", BLUE, SKY_BG),
-        ("2. FIND A TWIN!", "Listen closely! Shout 'ME TOO!' if someone wore the SAME item!", TEAL, TEAL_BG),
-        ("3. FUNNIEST VOTE!", "After everyone presents — clap to vote for the FUNNIEST outfit!", CORAL, CORAL_BG),
-    ], top=Inches(3.25), height=Inches(3.75))
-    add_notes(s13, (
-        "SLIDE 13 — ACTIVITY 6B: SHOW & TELL GALLERY (17:34-17:40 | 6 mins | 8-10 STUDENTS)\n"
-        "• SMALL-CLASS SUPERPOWER: Every single student gets 30 seconds at the front — nobody gets skipped!\n"
-        "  (8 kids x 30s = 4 mins; 10 kids x 30s = 5 mins!)\n"
-        "• ACTIVE LISTENING (Teacher's Book Task 6): Seated kids raise hands & shout 'ME TOO!' whenever\n"
-        "  the presenter has a matching item (e.g., pink clown shoes, skateboard).\n"
-        "• CLASS VOTE (1 min): Applause vote for the funniest party outfit!"
-    ))
-
-    # SLIDE 14: Movers Speaking Part 3 Mini-Game — Odd One Out! (17:40-17:44 | 4 min)
+    # SLIDE 14: 4 Corners Picture Odd One Out! (PURE PICTURES!)
     s14 = prs.slides.add_slide(blank)
     set_bg(s14)
-    add_badge(s14, "MOVERS SPEAKING PART 3  •  GAME  •  4 MIN", PURPLE, width=Inches(4.5))
-    add_header(s14, "Odd One Out! Which Picture Is Different?", "Look at the 4 words in each row. Shout the odd one out — and say WHY!")
+    add_badge(s14, "4 CORNERS GAME  •  ODD ONE OUT!  •  4 MIN", PURPLE, width=Inches(4.6))
+    add_header(s14, "Odd One Out! 1 - 2 - 3 - 4", "Hold up 1, 2, 3, or 4 fingers!")
 
-    puzzles = [
-        (["Baseball Cap", "Pirate Hat", "Helmet", "Cowboy Boots"], "COWBOY BOOTS! (On your feet, not your head!)", PURPLE, PURPLE_BG),
-        (["Trainers", "Ice Skates", "Clown Shoes", "Backpack"], "BACKPACK! (You carry it — not on your feet!)", TEAL, TEAL_BG),
-        (["Warm Coat", "Red Scarf", "Sweater", "Shorts"], "SHORTS! (For sunny weather — not cold!)", CORAL, CORAL_BG),
+    rows14 = [
+        (["r3c1", "r3c4", "r3c2", "r2c1"], "4! BOOTS (FEET!)", PURPLE, PURPLE_BG),
+        (["r2c2", "r4c3", "r2c6", "r2c3"], "2! BAG (NOT FEET!)", TEAL, TEAL_BG),
+        (["r1c3", "r1c4", "r4c6", "r1c1"], "3! SKATEBOARD!", CORAL, CORAL_BG),
     ]
     clicks14 = []
-    for row_i, (words, ans, col, bg) in enumerate(puzzles):
-        y = Inches(1.98 + row_i * 1.72)
-        for j, w in enumerate(words):
-            add_pill(s14, w, Inches(0.55 + j * 1.98), y, Inches(1.86), Inches(1.22), fill=bg, text_color=NAVY, font_pt=17, border=col)
-        ans_card = add_card(s14, Inches(8.52), y, Inches(4.26), Inches(1.22), fill=col, border=YELLOW, border_pt=2.2, anchor=MSO_ANCHOR.MIDDLE)
-        tf = ans_card.text_frame
-        tf.word_wrap = True
-        tf.margin_left = tf.margin_right = Inches(0.14)
-        r = tf.paragraphs[0].add_run()
-        r.text = ans
-        r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(16.5), True, WHITE
-        clicks14.append(ans_card)
+    for ri, (pks, ans, col, bg) in enumerate(rows14):
+        y = Inches(1.94 + ri * 1.74)
+        for j, pk in enumerate(pks):
+            x = Inches(0.55 + j * 2.02)
+            add_card(s14, x, y, Inches(1.88), Inches(1.54), fill=bg, border=col, border_pt=2.2)
+            add_fit_picture(s14, tiles / f"{pk}.png", x + Inches(0.24), y + Inches(0.10), Inches(1.40), Inches(1.06), border=None)
+            add_pill(s14, str(j + 1), x + Inches(0.62), y + Inches(1.16), Inches(0.64), Inches(0.32), fill=col, font_pt=13)
+        clicks14.append(add_pill(s14, ans, Inches(8.68), y + Inches(0.28), Inches(4.10), Inches(0.98), fill=col, font_pt=20, border=YELLOW))
     add_click_animations(s14, clicks14)
-    add_notes(s14, (
-        "SLIDE 14 — MOVERS SPEAKING PART 3: ODD ONE OUT! (17:40-17:44 | 4 mins)\n"
-        "• TEACHER'S BOOK MOVERS EXAM TIP: Introduces Movers Speaking Part 3 (spot the different one\n"
-        "  out of 4 and give a simple reason!).\n"
-        "• Click 1 -> COWBOY BOOTS | Click 2 -> BACKPACK | Click 3 -> SHORTS (bridges to Activity 7!)\n"
-        "• SMALL-CLASS CUSHION (+3-4 mins if ahead of schedule): Give each child 2 minutes to draw\n"
-        "  4 quick boxes in their notebook (3 matching clothes + 1 odd one out) and stump the class!"
-    ))
+    add_notes(s14, "SLIDE 14 — PURE-PICTURE ODD ONE OUT (Movers Part 3 | 4 mins)\n• Kids hold up 1-4 fingers! Click 1-3 to reveal!")
 
-    # SLIDE 15: Page 17 Activity 7 + Page 15 Quick Review (17:44-17:47 | 3 min)
+    # SLIDE 15: Page 17 Activity 7 — Weather Mime!
     s15 = prs.slides.add_slide(blank)
     set_bg(s15)
-    add_badge(s15, "PAGE 17  •  ACTIVITY 7 & PAGE 15 REVIEW  •  3 MIN", TEAL, width=Inches(4.9))
-    add_header(s15, "Best Clothes for the Weather & Sport!", "Use the Page 17 speech bubbles + click for extra ideas!")
-    add_fit_picture(s15, act7_img, Inches(1.35), Inches(1.86), Inches(10.63), Inches(2.55), border=TEAL, border_pt=2.4)
-
-    extras = [
-        ("1. Cold weather idea:", "\"I wear a warm hat, scarf and boots!\"", BLUE, SKY_BG),
-        ("2. Sunny weather idea:", "\"I wear shorts and a cool T-shirt!\"", AMBER, AMBER_BG),
-        ("3. Sport idea:", "\"I wear my red football boots!\"", CORAL, CORAL_BG),
-    ]
+    add_badge(s15, "PAGE 17  •  WEATHER MIME!  •  3 MIN", TEAL, width=Inches(4.2))
+    add_header(s15, "Weather Mime!", "Look -> Shout 1 word -> MIME it!")
+    add_fit_picture(s15, assets_dir / "page17_act7_bubbles.png", Inches(1.35), Inches(1.88), Inches(10.63), Inches(2.50), border=TEAL, border_pt=2.4)
+    wcards = [("1. COLD!", "coat • scarf • boots", BLUE, SKY_BG), ("2. SUNNY!", "cap • T-shirt • shorts", AMBER, AMBER_BG), ("3. SPORT!", "boots • helmet • skates", CORAL, CORAL_BG)]
     clicks15 = []
-    for i, (head, quote, col, bg) in enumerate(extras):
+    for i, (h, t, col, bg) in enumerate(wcards):
         x = Inches(0.55 + i * 4.18)
-        card = add_card(s15, x, Inches(4.58), Inches(3.92), Inches(1.36), fill=bg, border=col, border_pt=2.2)
-        tf = card.text_frame
-        tf.word_wrap = True
-        tf.margin_left = tf.margin_right = Inches(0.18)
-        tf.margin_top = Inches(0.10)
-        r0 = tf.paragraphs[0].add_run()
-        r0.text = head
-        r0.font.name, r0.font.size, r0.font.bold, r0.font.color.rgb = "Segoe UI", Pt(16), True, col
-        p1 = tf.add_paragraph()
-        p1.space_before = Pt(4)
+        c = add_card(s15, x, Inches(4.62), Inches(3.92), Inches(1.42), fill=bg, border=col, border_pt=2.4, anchor=MSO_ANCHOR.MIDDLE)
+        p0 = c.text_frame.paragraphs[0]
+        p0.alignment = PP_ALIGN.CENTER
+        r0 = p0.add_run()
+        r0.text = h
+        r0.font.name, r0.font.size, r0.font.bold, r0.font.color.rgb = "Segoe UI", Pt(24), True, col
+        p1 = c.text_frame.add_paragraph()
+        p1.alignment = PP_ALIGN.CENTER
         r1 = p1.add_run()
-        r1.text = quote
-        r1.font.name, r1.font.size, r1.font.bold, r1.font.color.rgb = "Segoe UI", Pt(17), True, NAVY
-        clicks15.append(card)
-
-    banner = add_card(s15, Inches(0.55), Inches(6.14), Inches(12.23), Inches(0.88), fill=PLUM, border=YELLOW, border_pt=2.4, anchor=MSO_ANCHOR.MIDDLE)
-    p = banner.text_frame.paragraphs[0]
-    p.alignment = PP_ALIGN.CENTER
-    r = p.add_run()
-    r.text = "BONUS TIME-FILLER:  Flip back to Page 15 for a quick class review!"
-    r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(19.5), True, WHITE
+        r1.text = t
+        r1.font.name, r1.font.size, r1.font.bold, r1.font.color.rgb = "Segoe UI", Pt(18), True, NAVY
+        clicks15.append(c)
+    add_pill(s15, "BONUS: Page 15 Quick Flip!", Inches(0.55), Inches(6.22), Inches(12.23), Inches(0.80), fill=PLUM, font_pt=20, border=YELLOW)
     add_click_animations(s15, clicks15)
-    add_notes(s15, (
-        "SLIDE 15 — ACTIVITY 7 & PAGE 15 REVIEW (17:44-17:47 | 3 mins)\n"
-        "• Read the 3 Page 17 speech bubbles aloud; click 1-3 for extra speaking ideas.\n"
-        "• TEACHER'S BOOK VALUES CHAT (OK briefly in Italian): 'Why is wearing different clothes &\n"
-        "  favourite colours great? It makes life fun and interesting!'\n"
-        "• SUB-NOTES BONUS: Flip to Page 15 if needed — or jump to Slide 16 'Fashion Detective!'"
-    ))
+    add_notes(s15, "SLIDE 15 — WEATHER MIME (3 mins)\n• Tap Weather Spinner in HTML5 or Click 1-3 here; kids shiver/mime coat, cap, or football!")
 
-    # SLIDE 16: Small-Class Bonus Closer — Fashion Detective! (17:47-17:48+ | Cushion 3-5 min)
+    # SLIDE 16: Spy Eyes! (Visual Fashion Detective)
     s16 = prs.slides.add_slide(blank)
     set_bg(s16)
-    add_badge(s16, "SMALL-CLASS BONUS GAME  •  8-10 STUDENTS  •  3-5 MIN", CORAL, width=Inches(5.3))
-    add_header(s16, "Fashion Detective! Who Am I Describing?", "Listen to 3 clues about ONE classmate in this room — guess WHO!")
-
-    clues = [
-        ("CLUE 1:", "\"This student is wearing a [color] [T-shirt / sweater / jacket]...\"", PURPLE, PURPLE_BG),
-        ("CLUE 2:", "\"They are wearing [color] [trousers / jeans / shorts]...\"", BLUE, SKY_BG),
-        ("CLUE 3:", "\"Their [shoes / trainers] are [color]!  WHO IS IT?!\"", TEAL, TEAL_BG),
-    ]
-    clicks16 = []
-    for i, (lbl, txt, col, bg) in enumerate(clues):
-        y = Inches(1.98 + i * 1.32)
-        card = add_card(s16, Inches(0.55), y, Inches(12.23), Inches(1.12), fill=bg, border=col, border_pt=2.4, anchor=MSO_ANCHOR.MIDDLE)
-        tf = card.text_frame
-        tf.word_wrap = True
-        tf.margin_left = Inches(0.24)
-        r0 = tf.paragraphs[0].add_run()
-        r0.text = f"{lbl}   "
-        r0.font.name, r0.font.size, r0.font.bold, r0.font.color.rgb = "Segoe UI", Pt(21), True, col
-        r1 = tf.paragraphs[0].add_run()
-        r1.text = txt
-        r1.font.name, r1.font.size, r1.font.bold, r1.font.color.rgb = "Segoe UI", Pt(21), True, NAVY
-        clicks16.append(card)
-
-    win = add_card(s16, Inches(0.55), Inches(6.05), Inches(12.23), Inches(0.96), fill=PLUM, border=YELLOW, border_pt=2.6, anchor=MSO_ANCHOR.MIDDLE)
-    p = win.text_frame.paragraphs[0]
-    p.alignment = PP_ALIGN.CENTER
-    r = p.add_run()
-    r.text = "FIRST TO GUESS RIGHT BECOMES THE NEXT FASHION DETECTIVE! (Play 3-5 quick rounds!)"
-    r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(19), True, WHITE
+    add_badge(s16, "BONUS GAME  •  SPY EYES!  •  8-10 KIDS", CORAL, width=Inches(4.3))
+    add_header(s16, "Spy Eyes! Who Is It?", "Listen to 3 color + clothes clues -> Guess WHO!")
+    clues16 = [("CLUE 1:   COLOR + TOP!", PURPLE), ("CLUE 2:   COLOR + TROUSERS!", BLUE), ("CLUE 3:   COLOR + SHOES!  WHO?!", TEAL)]
+    clicks16 = [add_pill(s16, txt, Inches(1.1), Inches(2.10 + i * 1.32), Inches(11.13), Inches(1.06), fill=col, font_pt=28, border=YELLOW) for i, (txt, col) in enumerate(clues16)]
+    add_pill(s16, "WINNER = NEXT SPY!", Inches(2.5), Inches(6.14), Inches(8.33), Inches(0.86), fill=PLUM, font_pt=24, border=YELLOW)
     add_click_animations(s16, clicks16)
-    add_notes(s16, (
-        "SLIDE 16 — FASHION DETECTIVE! SMALL-CLASS CUSHION GAME (3-5 mins, flexible)\n"
-        "• WHY THIS IS GOLD FOR 8-10 STUDENTS: Zero prep, 100% offline, stretches smoothly from 2 mins\n"
-        "  up to 8 mins if your small group finishes Page 17 early!\n"
-        "• HOW TO PLAY:\n"
-        "  - Round 1 (Teacher models): Secretly pick 1 child in the room. Click Clues 1, 2, 3 one by one\n"
-        "    filling in their real clothes ('This student is wearing a blue sweater... white trainers!').\n"
-        "  - First student to shout the right classmate's name becomes the NEXT Fashion Detective!\n"
-        "  - Let 3-5 kids take turns describing a secret classmate using the on-screen sentence frames."
-    ))
+    add_notes(s16, "SLIDE 16 — VISUAL SPY EYES! (3-5 mins)\n• In the Offline HTML5 Smartboard App, tap Color + Clothing Icons to build clues with ZERO reading!")
 
-    # SLIDE 17: Pack Up & High-Five Exit Ticket (17:48-17:50 | 2 min)
+    # SLIDE 17: High-Five Flash! Exit Ticket
     s17 = prs.slides.add_slide(blank)
     set_bg(s17, PLUM)
-    add_badge(s17, "WRAP-UP & DISMISSAL  •  17:48 - 17:50 (2 MIN)", TEAL, width=Inches(4.7))
-    add_header(s17, "Awesome Job Today!", "Pack up quietly and get ready for our High-Five Exit Ticket!", dark=True)
-
-    _add_step_cards(s17, [
-        ("1. CLOSE BOOK", "Put your Fun Skills 3 book inside your backpack.", TEAL, TEAL_BG),
-        ("2. PENCILS AWAY", "Pack all your colored pencils and tidy your desk!", BLUE, SKY_BG),
-        ("3. HIGH-FIVE EXIT!", "Tell me 1 clothing item + 1 color on your way out!", CORAL, CORAL_BG),
-    ], top=Inches(2.15), height=Inches(3.20))
-
-    foot = add_card(s17, Inches(0.55), Inches(5.65), Inches(12.23), Inches(1.20), fill=WHITE, border=YELLOW, border_pt=3.0, anchor=MSO_ANCHOR.MIDDLE)
-    p = foot.text_frame.paragraphs[0]
-    p.alignment = PP_ALIGN.CENTER
-    r = p.add_run()
-    r.text = "EXIT TICKET EXAMPLE:   \"Red jacket!\"   •   \"Pink clown shoes!\"   •   \"Blue helmet!\"   •   \"Yellow boots!\""
-    r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(20), True, PLUM
-    add_notes(s17, (
-        "SLIDE 17 — PACK UP & HIGH-FIVE EXIT TICKET (17:48-17:50 | 2 mins)\n"
-        "• PACK UP (17:48): 'Zaini pronti! Close your books, tidy your desks, line up quietly!'\n"
-        "• EXIT TICKET: Stand at the door; all 8-10 kids name 1 clothing item + color for a high-five.\n"
-        "• DISMISSAL (17:50): Escort the class back downstairs to the 1st-floor meeting point next to\n"
-        "  the caretakers' (bidelli) desk for parent pickup. Great job!"
-    ))
+    add_badge(s17, "BYE BYE!  •  17:48 - 17:50", TEAL, width=Inches(3.4))
+    add_header(s17, "High-Five Flash!", "Pack up -> Name 1 picture -> HIGH FIVE!", dark=True)
+    for i, (h, tk, col, bg) in enumerate([("1. BOOK AWAY", "r4c3", TEAL, TEAL_BG), ("2. PENCILS AWAY", "r4c1", BLUE, SKY_BG), ("3. HIGH FIVE!", "r2c3", CORAL, CORAL_BG)]):
+        x = Inches(0.55 + i * 4.18)
+        add_card(s17, x, Inches(2.15), Inches(3.92), Inches(4.75), fill=bg, border=col, border_pt=3.0)
+        add_fit_picture(s17, tiles / f"{tk}.png", x + Inches(0.76), Inches(2.65), Inches(2.40), Inches(2.35), border=None)
+        add_pill(s17, h, x + Inches(0.32), Inches(5.45), Inches(3.28), Inches(0.92), fill=col, font_pt=24)
+    add_notes(s17, "SLIDE 17 — HIGH-FIVE FLASH EXIT (17:48-17:50)\n• Use '⚡ FLASH CARD!' in HTML5 for each child on the way out -> Escort to 1st floor bidelli desk!")

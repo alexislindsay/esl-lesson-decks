@@ -1,141 +1,75 @@
-"""Slides 8-9: Page 17 Pre-Teaching Word Bank (Split cleanly into 2 readable screens)."""
+"""Slides 8-9: Page 17 Picture-First Flashcard Grids (Real Cropped Textbook Tiles)."""
 
-from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.dml.color import RGBColor
 from pptx.util import Inches, Pt
 from theme import (
     AMBER, AMBER_BG, BLUE, CORAL, CORAL_BG, NAVY, PLUM, PURPLE, PURPLE_BG,
-    SKY_BG, TEAL, TEAL_BG, WHITE,
-    add_badge, add_card, add_header, add_notes, add_pill, set_bg,
+    TEAL, TEAL_BG, WHITE,
+    add_badge, add_card, add_fit_picture, add_header, add_notes, add_pill, set_bg,
 )
 
 
-def _add_numbered_list(slide, x, y, w, h, title, items, col, bg, font_pt=19):
-    card = add_card(slide, x, y, w, h, fill=bg, border=col, border_pt=2.5)
-    tf = card.text_frame
-    tf.word_wrap = True
-    tf.margin_left = tf.margin_right = Inches(0.22)
-    tf.margin_top = Inches(0.16)
-    p0 = tf.paragraphs[0]
-    r0 = p0.add_run()
-    r0.text = title
-    r0.font.name, r0.font.size, r0.font.bold, r0.font.color.rgb = "Segoe UI", Pt(20), True, col
-    for item in items:
-        p = tf.add_paragraph()
-        p.space_before = Pt(9)
-        r = p.add_run()
-        r.text = item
-        r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(font_pt), True, NAVY
+def _tile_row(slide, tiles_dir, y, h, items, col, bg):
+    for i, (tk, word) in enumerate(items):
+        x = Inches(0.55 + i * 2.06)
+        add_card(slide, x, y, Inches(1.94), h, fill=bg, border=col, border_pt=2.2)
+        add_fit_picture(slide, tiles_dir / f"{tk}.png", x + Inches(0.14), y + Inches(0.10), Inches(1.66), h - Inches(0.68), border=None)
+        add_pill(slide, word, x + Inches(0.10), y + h - Inches(0.52), Inches(1.74), Inches(0.42), fill=col, font_pt=13)
 
 
-def build_p17_vocab_slides(prs):
+def build_p17_vocab_slides(prs, assets_dir):
     blank = prs.slide_layouts[6]
+    tiles = assets_dir / "tiles"
 
-    # SLIDE 8: Word Bank Part 1 — Throw 1 Outfits & Colors (16:58-17:03 | 5 min)
+    # SLIDE 8: Row 1 Outfits (6 Real Cropped Pictures!) + Big Color Bar
     s8 = prs.slides.add_slide(blank)
     set_bg(s8)
-    add_badge(s8, "PAGE 17 WORD BANK  •  PART 1 OF 2  •  5 MIN", PURPLE, width=Inches(4.7))
-    add_header(s8, "Word Bank 1: Outfits & Colors!", "Point to Throw 1 on Page 17. Say COLOR + CLOTHING ITEM!")
+    add_badge(s8, "PAGE 17  •  PICTURE FLASHCARDS 1  •  5 MIN", PURPLE, width=Inches(4.6))
+    add_header(s8, "Picture Flash! Outfits & Colors", "Point & Shout: COLOR + CLOTHES!")
 
-    _add_numbered_list(
-        s8, Inches(0.55), Inches(1.95), Inches(6.00), Inches(3.70),
-        "THROW 1 — Outfits (Dice 1 to 3):",
-        [
-            "1.  blue and yellow hockey shirt & trousers",
-            "2.  white sports T-shirt & shorts",
-            "3.  red pirate jacket",
-        ],
-        PURPLE, PURPLE_BG, font_pt=20,
-    )
-    _add_numbered_list(
-        s8, Inches(6.78), Inches(1.95), Inches(6.00), Inches(3.70),
-        "THROW 1 — Outfits (Dice 4 to 6):",
-        [
-            "4.  green and purple clown costume",
-            "5.  green T-shirt & black shorts",
-            "6.  white jacket & black-and-white trousers",
-        ],
-        BLUE, SKY_BG, font_pt=20,
-    )
-
-    # Colors Box across bottom
-    cbox = add_card(s8, Inches(0.55), Inches(5.88), Inches(12.23), Inches(1.22), fill=WHITE, border=PLUM, border_pt=2.4)
-    tb = s8.shapes.add_textbox(Inches(0.75), Inches(5.96), Inches(11.8), Inches(0.36))
-    r = tb.text_frame.paragraphs[0].add_run()
-    r.text = "COLORS BOX — Always add a COLOR word before the clothing item!"
-    r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "Segoe UI", Pt(15), True, PLUM
-
-    swatches = [
-        ("red", CORAL, WHITE), ("blue", BLUE, WHITE), ("yellow", (250, 204, 21), NAVY),
-        ("green", (22, 163, 74), WHITE), ("pink", (236, 72, 153), WHITE),
-        ("purple", PURPLE, WHITE), ("orange", (234, 88, 12), WHITE),
-        ("brown", (146, 64, 14), WHITE), ("black", NAVY, WHITE), ("white", WHITE, NAVY),
+    row1 = [
+        ("r1c1", "blue shirt"), ("r1c2", "white T-shirt"), ("r1c3", "red jacket"),
+        ("r1c4", "clown costume"), ("r1c5", "green T-shirt"), ("r1c6", "white jacket"),
     ]
-    from pptx.dml.color import RGBColor
+    _tile_row(s8, tiles, Inches(2.05), Inches(3.40), row1, PURPLE, PURPLE_BG)
+
+    add_card(s8, Inches(0.55), Inches(5.78), Inches(12.23), Inches(1.26), fill=WHITE, border=PLUM, border_pt=2.4)
+    swatches = [
+        ("red", CORAL, WHITE), ("blue", BLUE, WHITE), ("yellow", RGBColor(250, 204, 21), NAVY),
+        ("green", RGBColor(22, 163, 74), WHITE), ("pink", RGBColor(236, 72, 153), WHITE),
+        ("purple", PURPLE, WHITE), ("orange", RGBColor(234, 88, 12), WHITE),
+        ("brown", RGBColor(146, 64, 14), WHITE), ("black", NAVY, WHITE), ("white", WHITE, NAVY),
+    ]
     for i, (name, bg, fg) in enumerate(swatches):
-        bg_rgb = bg if isinstance(bg, RGBColor) else RGBColor(*bg)
         bdr = NAVY if name == "white" else None
-        add_pill(s8, name, Inches(0.72 + i * 1.19), Inches(6.40), Inches(1.10), Inches(0.52), fill=bg_rgb, text_color=fg, font_pt=14, border=bdr)
+        add_pill(s8, name, Inches(0.72 + i * 1.19), Inches(6.14), Inches(1.10), Inches(0.58), fill=bg, text_color=fg, font_pt=14.5, border=bdr)
 
     add_notes(s8, (
-        "SLIDE 8 — PAGE 17 WORD BANK, PART 1 (16:58-17:03 | 5 mins)\n"
-        "• CRITICAL SUB-NOTES STEP: Before rolling dice in Activity 5, drill the Page 17 pictures\n"
-        "  with color words! Splitting the word bank into 2 clean slides prevents overload.\n"
-        "• DRILL THROW 1 (3 mins): Point to Row 1 squares 1-6 in the book.\n"
-        "  Say: 'Number 3 — what is it?' -> Class repeats: 'A RED PIRATE JACKET!'\n"
-        "  Point to Colors Box: quick choral chant of all 10 colors!"
+        "SLIDE 8 — PICTURE FLASH 1 (16:58-17:03 | 5 mins | A1 PICTURE-FIRST)\n"
+        "• Zero wall of text! Point to each cropped textbook picture -> kids shout 'red jacket!' etc.\n"
+        "• In the Offline HTML5 Smartboard App, use the '⚡ ZAP ONE!' memory game button!"
     ))
 
-    # SLIDE 9: Word Bank Part 2 — Throws 2, 3 & 4 (17:03-17:08 | 5 min)
+    # SLIDE 9: Rows 2, 3, 4 (18 Real Cropped Pictures + 2-Word Labels!)
     s9 = prs.slides.add_slide(blank)
     set_bg(s9)
-    add_badge(s9, "PAGE 17 WORD BANK  •  PART 2 OF 2  •  5 MIN", TEAL, width=Inches(4.7))
-    add_header(s9, "Word Bank 2: Shoes, Hats & Props!", "Read and repeat Throws 2, 3, and 4 before we roll!")
+    add_badge(s9, "PAGE 17  •  PICTURE FLASHCARDS 2  •  5 MIN", TEAL, width=Inches(4.6))
+    add_header(s9, "Picture Flash! Shoes, Hats & Props", "Point & Shout: 2 words!")
 
-    _add_numbered_list(
-        s9, Inches(0.55), Inches(1.95), Inches(3.92), Inches(5.10),
-        "THROW 2: Shoes & Boots",
-        [
-            "1. brown cowboy boots",
-            "2. purple dance shoes",
-            "3. pink clown shoes",
-            "4. yellow boots",
-            "5. red football boots",
-            "6. white ice skates",
-        ],
-        CORAL, CORAL_BG, font_pt=18,
-    )
-    _add_numbered_list(
-        s9, Inches(4.71), Inches(1.95), Inches(3.92), Inches(5.10),
-        "THROW 3: Hats & Helmets",
-        [
-            "1. black baseball cap",
-            "2. blue helmet",
-            "3. red sports helmet",
-            "4. black pirate hat",
-            "5. red spotted hat",
-            "6. white chef's hat",
-        ],
-        TEAL, TEAL_BG, font_pt=18,
-    )
-    _add_numbered_list(
-        s9, Inches(8.87), Inches(1.95), Inches(3.92), Inches(5.10),
-        "THROW 4: Bags & Props",
-        [
-            "1. brown bag",
-            "2. red scarf",
-            "3. yellow backpack",
-            "4. red sports bag",
-            "5. baseball bat & ball",
-            "6. skateboard",
-        ],
-        AMBER, AMBER_BG, font_pt=18,
-    )
+    _tile_row(s9, tiles, Inches(1.92), Inches(1.62), [
+        ("r2c1", "brown boots"), ("r2c2", "purple shoes"), ("r2c3", "pink shoes"),
+        ("r2c4", "yellow boots"), ("r2c5", "red boots"), ("r2c6", "ice skates"),
+    ], CORAL, CORAL_BG)
+    _tile_row(s9, tiles, Inches(3.68), Inches(1.62), [
+        ("r3c1", "black cap"), ("r3c2", "blue helmet"), ("r3c3", "red helmet"),
+        ("r3c4", "pirate hat"), ("r3c5", "red hat"), ("r3c6", "chef's hat"),
+    ], TEAL, TEAL_BG)
+    _tile_row(s9, tiles, Inches(5.44), Inches(1.62), [
+        ("r4c1", "brown bag"), ("r4c2", "red scarf"), ("r4c3", "yellow bag"),
+        ("r4c4", "red bag"), ("r4c5", "bat & ball"), ("r4c6", "skateboard"),
+    ], AMBER, AMBER_BG)
     add_notes(s9, (
-        "SLIDE 9 — PAGE 17 WORD BANK, PART 2 (17:03-17:08 | 5 mins)\n"
-        "• DRILL THROWS 2, 3 & 4 (4 mins): Point down each column on Page 17 and have the whole\n"
-        "  class chant 'color + item' together:\n"
-        "  - 'Throw 2, number 3?' -> 'PINK CLOWN SHOES!'  'Number 6?' -> 'WHITE ICE SKATES!'\n"
-        "  - 'Throw 3, number 4?' -> 'BLACK PIRATE HAT!'  'Number 6?' -> 'WHITE CHEF'S HAT!'\n"
-        "  - 'Throw 4, number 3?' -> 'YELLOW BACKPACK!'   'Number 6?' -> 'SKATEBOARD!'\n"
-        "• QUICK GAME (1 min): Call out 'Throw 2, number 5!' -> first student to shout 'red football boots!' wins a point!"
+        "SLIDE 9 — PICTURE FLASH 2 (17:03-17:08 | 5 mins | A1 PICTURE-FIRST)\n"
+        "• Every single item from Page 17 shown as its actual picture + 2 words!\n"
+        "• Point randomly & play speed shout-outs (or use tabbed '⚡ ZAP ONE!' in HTML5 Smartboard App!)."
     ))
