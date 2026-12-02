@@ -202,13 +202,15 @@ function render() {
   el.innerHTML = `<div class="top-row"><div class="badge" style="background:${s.badgeBg}">${s.badge}</div><div style="font-weight:900;font-size:15px;opacity:.75;">${idx+1} / ${SLIDES.length}</div></div>
     <h1>${s.title}</h1><div class="sub">${s.subtitle}</div><div class="body">${body}</div><div id="modalHost"></div>`;
   document.getElementById('counter').textContent = `${idx+1} / ${SLIDES.length}`;
-  document.getElementById('notes').textContent = s.notes || '';
+  document.getElementById('notesTitle').textContent = `📋 Slide ${idx+1}/${SLIDES.length}: ${s.title}`;
+  document.getElementById('notesBody').textContent = s.notes || '';
   if (notesWin && !notesWin.closed) { notesWin.document.getElementById('t').textContent = `Slide ${idx+1}: ${s.title}`; notesWin.document.getElementById('n').textContent = s.notes || ''; }
 }
 
 function next() { const s = SLIDES[idx]; if (step < (s.clicks||0)) { step++; sfxDing(); render(); return; } if (idx < SLIDES.length - 1) { idx++; step = 0; zappedIdx = -1; render(); } }
 function prev() { if (step > 0) { step--; render(); return; } if (idx > 0) { idx--; step = SLIDES[idx].clicks || 0; render(); } }
-function toggleNotes() { document.getElementById('notes').classList.toggle('open'); }
+function toggleNotes() { document.getElementById('notesOverlay').classList.toggle('open'); }
+function closeNotes() { document.getElementById('notesOverlay').classList.remove('open'); }
 function toggleFs() { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
 function openNotesWindow() {
   if (notesWin && !notesWin.closed) { notesWin.focus(); return; }
@@ -218,6 +220,7 @@ function openNotesWindow() {
   notesWin.document.close(); render();
 }
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeNotes(); return; }
   if (['ArrowRight','Space','PageDown'].includes(e.code)) { e.preventDefault(); next(); }
   else if (['ArrowLeft','PageUp'].includes(e.code)) { e.preventDefault(); prev(); }
   else if (e.key.toLowerCase() === 'n') toggleNotes();
