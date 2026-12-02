@@ -25,7 +25,7 @@ function renderPart2(s) {
   if (s.kind === 'dice_demo') {
     const shown = s.demoRolls.map((v, i) => i < demoStep ? v : null);
     return `<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:14px;flex:1;min-height:0;align-items:stretch;">
-      <div class="p17-wrap"><img src="${IMGS.p17}"/>${gridBoxes(shown, s.grid)}</div>
+      <div style="display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;"><div class="p17-wrap"><img src="${IMGS.p17}"/>${gridBoxes(shown, s.grid)}</div></div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;gap:8px;">
           <button class="big-btn" style="flex:1;" onclick="runDemoRoll()">🎲 ${demoStep<4 ? `ROLL THROW ${demoStep+1}!` : 'REPLAY DEMO!'}</button>
@@ -37,7 +37,7 @@ function renderPart2(s) {
   if (s.kind === 'dice_game') {
     const nxt = liveRolls.findIndex(v => v === null);
     return `<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:14px;flex:1;min-height:0;align-items:stretch;">
-      <div class="p17-wrap" style="border-color:#0d9488;"><img src="${IMGS.p17}"/>${gridBoxes(liveRolls, s.grid)}</div>
+      <div style="display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;"><div class="p17-wrap" style="border-color:#0d9488;"><img src="${IMGS.p17}"/>${gridBoxes(liveRolls, s.grid)}</div></div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;gap:8px;">
           <button class="big-btn" style="flex:1;" onclick="openLiveSpin()">🎲 ${nxt>=0 ? `SPIN THROW ${nxt+1}!` : 'SPIN NEW!'}</button>

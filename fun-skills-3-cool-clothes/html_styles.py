@@ -34,8 +34,8 @@ h1{font-size:clamp(22px,2.5vw,36px);color:#581c87;line-height:1.1;}
 .die-3d{width:170px;height:170px;border-radius:28px;background:linear-gradient(145deg,#fff,#e2e8f0);border:6px solid #fde047;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 -8px 0 #cbd5e1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:20px;gap:10px;}
 .die-3d.spin{animation:dieTumble .28s linear infinite;}
 .pip{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fb7185,#be123c);}
-.p17-wrap{position:relative;display:inline-block;max-height:100%;max-width:100%;margin:0 auto;border:3.5px solid #7c3aed;border-radius:14px;background:#fff;overflow:hidden;}
-.p17-wrap img{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);object-fit:contain;}
+.p17-wrap{position:relative;aspect-ratio:363/285;height:100%;max-height:100%;max-width:100%;width:auto;align-self:center;justify-self:center;border:3.5px solid #7c3aed;border-radius:14px;background:#fff;overflow:hidden;}
+.p17-wrap img{display:block;width:100%;height:100%;object-fit:fill;}
 .p17-hi{position:absolute;border:4.5px solid #7c3aed;border-radius:10px;background:rgba(253,224,71,.18);pointer-events:none;animation:glowPulse 1.1s infinite;}
 .outfit-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex:1;}
 .slot-card{border:3px dashed #94a3b8;border-radius:14px;background:#fff;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0;}
