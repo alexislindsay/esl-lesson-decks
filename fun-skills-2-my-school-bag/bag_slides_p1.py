@@ -56,7 +56,7 @@ def build_slides_part1() -> str:
     plan_tiles = [
         (1, "👋", "1. Hello &amp; Rules", "7m", "#fef3c7", "#f59e0b", "#78350f"),
         (3, "🧝", "2. Pass the Elf", "7m", "#d1fae5", "#10b981", "#064e3b"),
-        (4, "🎨", "3. Colour Touch", "6m", "#fce7f3", "#ec4899", "#831843"),
+        (4, "🍎", "3. Colours &amp; Fruits", "6m", "#fce7f3", "#ec4899", "#831843"),
         (5, "🎒", "4. School Bag &amp; Game", "9m", "#e0f2fe", "#0ea5e9", "#0c4a6e"),
         (7, "✏️", "5. 1. DRAW! &amp; Write", "15m", "#f3e8ff", "#a855f7", "#581c87"),
         (8, "🧍👋", "6. Stand Up &amp; Bye", "11m", "#ffedd5", "#f97316", "#7c2d12"),
@@ -162,19 +162,22 @@ def build_slides_part1() -> str:
       </div>
     </section>
 
-    <!-- SLIDE 5: COLOUR TOUCH + ELF CATEGORIES -->
-    <section class="slide" data-step="Step 3: Colour Touch &amp; Categories" data-target="6 min · 41→35 min left">
+    <!-- SLIDE 5: COLOUR TOUCH + FELT FRUIT PASS! (18-20 STUDENTS) -->
+    <section class="slide" data-step="Step 3: Colour Touch &amp; Felt Fruits!" data-target="6 min · 41→35 min left">
       <div id="colour-spotlight" class="spotlight">
-        <div id="colour-spotlight-prompt" class="f-disp" style="font-size:42px;font-weight:800;">👆 Tap a Colour!</div>
-        <div id="colour-spotlight-sub" style="font-size:18px;font-weight:800;color:#64748b;margin-top:4px;">Touch Something [Colour]!</div>
+        <div id="colour-spotlight-prompt" class="f-disp" style="font-size:40px;font-weight:800;">👆 Tap a Colour or Fruit!</div>
+        <div id="colour-spotlight-sub" style="font-size:17px;font-weight:800;color:#64748b;margin-top:4px;">Round 1: Touch the Colour! · Round 2: Pass 3–4 Felt Fruits!</div>
       </div>
       <div class="col-row">{col_btns}</div>
-      <div style="background:#f1f5f9;border:2px solid #cbd5e1;border-radius:16px;padding:8px;">
-        <div style="text-align:center;font-size:11px;font-weight:900;text-transform:uppercase;color:#64748b;margin-bottom:6px;">🧝 Elf Toss Category Switcher (Tap to Switch)</div>
+      <div style="background:#fef3c7;border:2.5px solid #f59e0b;border-radius:16px;padding:8px 10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+          <span style="font-size:12px;font-weight:900;text-transform:uppercase;color:#92400e;">🍓 Pass 3–4 Felt Fruits (Music Stops → Hold Up &amp; Say Colour + Fruit!)</span>
+          <button onclick="toggleHouseBeat()" class="beat-btn house-beat-btn" style="background:#f59e0b;color:#fff;">🥁 Play / Stop Beat</button>
+        </div>
         <div class="grid-3" style="flex:none;">
-          <button onclick="selectCategory('🎨 COLOURS','#fef3c7','#92400e')" class="f-disp" style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:8px;font-weight:800;font-size:16px;color:#78350f;">🎨 Colours</button>
-          <button onclick="selectCategory('🎒 SCHOOL OBJECTS','#e0f2fe','#075985')" class="f-disp" style="background:#e0f2fe;border:2px solid #38bdf8;border-radius:12px;padding:8px;font-weight:800;font-size:16px;color:#0c4a6e;">🎒 School Objects</button>
-          <button onclick="selectCategory('🚌 TRANSPORT','#d1fae5','#065f46')" class="f-disp" style="background:#d1fae5;border:2px solid #34d399;border-radius:12px;padding:8px;font-weight:800;font-size:16px;color:#064e3b;">🚌 Transport</button>
+          <button onclick="selectCategory('🍎 COLOUR + FRUIT!','#fee2e2','#991b1b','Hold it up! &quot;A RED apple! / A YELLOW banana!&quot;')" class="f-disp" style="background:#fff;border:2px solid #ef4444;border-radius:12px;padding:7px;font-weight:800;font-size:15px;color:#991b1b;">🍎 Felt Fruit Pass!</button>
+          <button onclick="selectCategory('🎨 TOUCH A COLOUR!','#fef3c7','#92400e','Tap any colour above → Touch it at your desk!')" class="f-disp" style="background:#fff;border:2px solid #f59e0b;border-radius:12px;padding:7px;font-weight:800;font-size:15px;color:#78350f;">🎨 Colour Touch</button>
+          <button onclick="selectCategory('🐾 BONUS: ANIMALS!','#d1fae5','#065f46','Catch the Elf &amp; name an animal!')" class="f-disp" style="background:#fff;border:2px solid #10b981;border-radius:12px;padding:7px;font-weight:800;font-size:15px;color:#064e3b;">🐾 Bonus: Animals</button>
         </div>
       </div>
     </section>

@@ -103,12 +103,12 @@ function selectColour(name, bg, fg) {
   p.textContent = `Touch Something ${name}!`; sub.textContent = `🏃 Point to or touch ${name}!`;
   playDing();
 }
-function selectCategory(lbl, bg, fg) {
+function selectCategory(lbl, bg, fg, subText) {
   const box = document.getElementById('colour-spotlight');
   const p = document.getElementById('colour-spotlight-prompt');
   const sub = document.getElementById('colour-spotlight-sub');
   box.style.background = bg; box.style.borderColor = fg; p.style.color = fg; sub.style.color = fg;
-  p.textContent = lbl; sub.textContent = '🧝 Catch the Elf & name one!';
+  p.textContent = lbl; sub.textContent = subText || '🧝 Catch the Elf & name one!';
   playDing();
 }
 
