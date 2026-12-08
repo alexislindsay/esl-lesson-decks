@@ -4,7 +4,8 @@ import base64
 from pathlib import Path
 from bag_anim_gen import build_school_bag_gif
 from bag_scripts import JS
-from bag_slides import build_slides_html
+from bag_slides_p1 import build_slides_part1
+from bag_slides_p2 import build_slides_part2
 from bag_styles import CSS
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -24,7 +25,7 @@ def main():
     draw_gif_uri = _data_uri(gif_path, "image/gif")
     hello_uri = _data_uri(ASSETS_DIR / "hello_chant.mp3", "audio/mpeg")
     goodbye_uri = _data_uri(ASSETS_DIR / "goodbye_chant.mp3", "audio/mpeg")
-    slides_html = build_slides_html(draw_gif_uri)
+    slides_html = build_slides_part1() + build_slides_part2(draw_gif_uri)
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -62,7 +63,7 @@ def main():
         <div style="display:flex;align-items:center;gap:8px;">
           <button id="prev-btn" onclick="changeSlide(-1)" class="f-disp" style="background:#fff;border:2px solid #94a3b8;color:#1e293b;font-weight:800;font-size:15px;padding:7px 14px;border-radius:12px;">◀ PREV</button>
           <div style="display:flex;flex-direction:column;align-items:center;padding:0 4px;">
-            <span id="slide-counter-badge" class="f-disp" style="font-size:13px;font-weight:800;color:#4338ca;">Slide 1 / 8</span>
+            <span id="slide-counter-badge" class="f-disp" style="font-size:13px;font-weight:800;color:#4338ca;">Slide 1 / 10</span>
             <div id="slide-dots" style="display:flex;gap:6px;margin-top:3px;"></div>
           </div>
           <button id="next-btn" onclick="changeSlide(1)" class="f-disp" style="background:#4f46e5;color:#fff;font-weight:800;font-size:15px;padding:7px 18px;border-radius:12px;">NEXT ▶</button>

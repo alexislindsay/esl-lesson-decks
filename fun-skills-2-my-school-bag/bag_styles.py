@@ -46,12 +46,24 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
 @keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
 /* Shared Grids & Cards */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; min-height: 0; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 1; min-height: 0; }
 .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .plan-card { border-radius: 18px; border: 3px solid transparent; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
 .plan-card:hover { filter: brightness(.97); }
 .plan-badge { margin-top: 4px; font-weight: 900; font-size: 12px; padding: 2px 9px; border-radius: 999px; }
+
+/* Slide 3 Classroom Commands & Slide 6 Vocab Intro Cards */
+.cmd-card { border-radius: 20px; border: 3px solid transparent; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,.06); }
+.cmd-ico { font-size: clamp(34px, 5vh, 48px); line-height: 1; }
+.cmd-lbl { font-weight: 800; font-size: clamp(14px, 1.8vw, 19px); line-height: 1.15; }
+.cmd-card.lit { transform: scale(1.06); box-shadow: 0 0 0 4px #4f46e5, 0 10px 22px rgba(79,70,229,.28); z-index: 2; }
+.vocab-card { background: #fff; border: 3px solid #fbbf24; border-radius: 18px; padding: 8px 10px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.06); color: #1e293b; }
+.vocab-card:hover { background: #fffbeb; border-color: #f59e0b; }
+.vocab-ico { font-size: clamp(28px, 4vh, 40px); line-height: 1; }
+.vocab-word { font-weight: 800; font-size: clamp(16px, 2.2vw, 22px); text-align: left; line-height: 1.1; }
+.vocab-card.lit { background: #fef3c7; border-color: #d97706; transform: scale(1.05); box-shadow: 0 0 0 4px rgba(245,158,11,.45); z-index: 2; }
 
 /* Embedded Audio Player Bar */
 .audio-bar { background: #312e81; color: #fff; border-radius: 16px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.15); flex-wrap: wrap; }

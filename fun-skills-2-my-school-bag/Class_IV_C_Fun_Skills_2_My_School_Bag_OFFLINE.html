@@ -50,12 +50,24 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
 @keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
 /* Shared Grids & Cards */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; min-height: 0; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 1; min-height: 0; }
 .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .plan-card { border-radius: 18px; border: 3px solid transparent; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
 .plan-card:hover { filter: brightness(.97); }
 .plan-badge { margin-top: 4px; font-weight: 900; font-size: 12px; padding: 2px 9px; border-radius: 999px; }
+
+/* Slide 3 Classroom Commands & Slide 6 Vocab Intro Cards */
+.cmd-card { border-radius: 20px; border: 3px solid transparent; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,.06); }
+.cmd-ico { font-size: clamp(34px, 5vh, 48px); line-height: 1; }
+.cmd-lbl { font-weight: 800; font-size: clamp(14px, 1.8vw, 19px); line-height: 1.15; }
+.cmd-card.lit { transform: scale(1.06); box-shadow: 0 0 0 4px #4f46e5, 0 10px 22px rgba(79,70,229,.28); z-index: 2; }
+.vocab-card { background: #fff; border: 3px solid #fbbf24; border-radius: 18px; padding: 8px 10px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.06); color: #1e293b; }
+.vocab-card:hover { background: #fffbeb; border-color: #f59e0b; }
+.vocab-ico { font-size: clamp(28px, 4vh, 40px); line-height: 1; }
+.vocab-word { font-weight: 800; font-size: clamp(16px, 2.2vw, 22px); text-align: left; line-height: 1.1; }
+.vocab-card.lit { background: #fef3c7; border-color: #d97706; transform: scale(1.05); box-shadow: 0 0 0 4px rgba(245,158,11,.45); z-index: 2; }
 
 /* Embedded Audio Player Bar */
 .audio-bar { background: #312e81; color: #fff; border-radius: 16px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.15); flex-wrap: wrap; }
@@ -157,7 +169,7 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
         <h1 style="font-size:28px;color:#312e81;">🎒 Today's English Plan</h1>
         <p style="font-size:13px;font-weight:700;color:#64748b;">Class IV C · Fun Skills 2 · Wednesday, 9 December · 55 Minutes</p>
       </div>
-      <div class="grid-3"><button onclick="goToSlide(1)" class="plan-card" style="background:#fef3c7;border-color:#f59e0b;color:#78350f;"><div style="font-size:34px;line-height:1;">👋</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">1. Hello &amp; Date</div><span class="plan-badge" style="background:#f59e0b;color:#fff;">5m</span></button><button onclick="goToSlide(2)" class="plan-card" style="background:#d1fae5;border-color:#10b981;color:#064e3b;"><div style="font-size:34px;line-height:1;">🧝</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">2. Pass the Elf</div><span class="plan-badge" style="background:#10b981;color:#fff;">8m</span></button><button onclick="goToSlide(3)" class="plan-card" style="background:#fce7f3;border-color:#ec4899;color:#831843;"><div style="font-size:34px;line-height:1;">🎨</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">3. Colour Touch</div><span class="plan-badge" style="background:#ec4899;color:#fff;">7m</span></button><button onclick="goToSlide(4)" class="plan-card" style="background:#e0f2fe;border-color:#0ea5e9;color:#0c4a6e;"><div style="font-size:34px;line-height:1;">🎒</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">4. Bag Brainstorm</div><span class="plan-badge" style="background:#0ea5e9;color:#fff;">6m</span></button><button onclick="goToSlide(5)" class="plan-card" style="background:#f3e8ff;border-color:#a855f7;color:#581c87;"><div style="font-size:34px;line-height:1;">✏️</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">5. 1. DRAW! &amp; Write</div><span class="plan-badge" style="background:#a855f7;color:#fff;">16m</span></button><button onclick="goToSlide(6)" class="plan-card" style="background:#ffedd5;border-color:#f97316;color:#7c2d12;"><div style="font-size:34px;line-height:1;">🧍👋</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">6. Stand Up &amp; Bye</div><span class="plan-badge" style="background:#f97316;color:#fff;">13m</span></button></div>
+      <div class="grid-3"><button onclick="goToSlide(1)" class="plan-card" style="background:#fef3c7;border-color:#f59e0b;color:#78350f;"><div style="font-size:34px;line-height:1;">👋</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">1. Hello &amp; Rules</div><span class="plan-badge" style="background:#f59e0b;color:#fff;">7m</span></button><button onclick="goToSlide(3)" class="plan-card" style="background:#d1fae5;border-color:#10b981;color:#064e3b;"><div style="font-size:34px;line-height:1;">🧝</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">2. Pass the Elf</div><span class="plan-badge" style="background:#10b981;color:#fff;">7m</span></button><button onclick="goToSlide(4)" class="plan-card" style="background:#fce7f3;border-color:#ec4899;color:#831843;"><div style="font-size:34px;line-height:1;">🎨</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">3. Colour Touch</div><span class="plan-badge" style="background:#ec4899;color:#fff;">6m</span></button><button onclick="goToSlide(5)" class="plan-card" style="background:#e0f2fe;border-color:#0ea5e9;color:#0c4a6e;"><div style="font-size:34px;line-height:1;">🎒</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">4. School Bag &amp; Game</div><span class="plan-badge" style="background:#0ea5e9;color:#fff;">9m</span></button><button onclick="goToSlide(7)" class="plan-card" style="background:#f3e8ff;border-color:#a855f7;color:#581c87;"><div style="font-size:34px;line-height:1;">✏️</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">5. 1. DRAW! &amp; Write</div><span class="plan-badge" style="background:#a855f7;color:#fff;">15m</span></button><button onclick="goToSlide(8)" class="plan-card" style="background:#ffedd5;border-color:#f97316;color:#7c2d12;"><div style="font-size:34px;line-height:1;">🧍👋</div><div class="f-disp" style="font-weight:800;font-size:15px;margin-top:4px;">6. Stand Up &amp; Bye</div><span class="plan-badge" style="background:#f97316;color:#fff;">11m</span></button></div>
       
     <div class="audio-bar">
       <div style="display:flex;align-items:center;gap:8px;min-width:0;">
@@ -177,7 +189,7 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
     </section>
 
     <!-- SLIDE 2: WELCOME & ROUTINE -->
-    <section class="slide" data-step="Step 1: Welcome &amp; Routine" data-target="5 min · 55→50 min left">
+    <section class="slide" data-step="Step 1: Welcome &amp; Routine" data-target="4 min · 55→51 min left">
       <div class="banner" style="background:#fef3c7;border-color:#f59e0b;">
         <div>
           <h2 style="font-size:28px;color:#78350f;">Welcome, Class IV C! 👋</h2>
@@ -214,11 +226,28 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
       </div>
     </section>
 
-    <!-- SLIDE 3: PASS THE ELF! -->
-    <section class="slide" data-step="Step 2: Pass the Elf!" data-target="8 min · 50→42 min left">
+    <!-- SLIDE 3: CLASSROOM COMMANDS (NEW! DAY 1 TPR INTRO) -->
+    <section class="slide" data-step="Step 1B: Classroom Commands!" data-target="3 min · 51→48 min left">
+      <div class="banner" style="background:#e0e7ff;border-color:#6366f1;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:32px;">🚦</span>
+          <div>
+            <h2 style="font-size:24px;color:#1e1b4b;">Classroom Commands!</h2>
+            <p style="font-size:13px;font-weight:800;color:#4338ca;">Listen, look &amp; DO the action together!</p>
+          </div>
+        </div>
+        <button onclick="randomCommand()" class="f-disp" style="background:#4f46e5;color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:12px;box-shadow:0 3px 8px rgba(79,70,229,.3);">
+          🎲 Quick Action!
+        </button>
+      </div>
+      <div class="grid-4"><button onclick="highlightCmd(this)" class="cmd-card" style="background:#d1fae5;border-color:#10b981;color:#064e3b;"><span class="cmd-ico">🧍</span><span class="f-disp cmd-lbl">Stand up!</span></button><button onclick="highlightCmd(this)" class="cmd-card" style="background:#e0f2fe;border-color:#0ea5e9;color:#0c4a6e;"><span class="cmd-ico">🪑</span><span class="f-disp cmd-lbl">Sit down!</span></button><button onclick="highlightCmd(this)" class="cmd-card" style="background:#fef3c7;border-color:#f59e0b;color:#78350f;"><span class="cmd-ico">👂</span><span class="f-disp cmd-lbl">Listen!</span></button><button onclick="highlightCmd(this)" class="cmd-card" style="background:#fce7f3;border-color:#ec4899;color:#831843;"><span class="cmd-ico">👀</span><span class="f-disp cmd-lbl">Look!</span></button><button onclick="highlightCmd(this)" class="cmd-card" style="background:#f3e8ff;border-color:#a855f7;color:#581c87;"><span class="cmd-ico">🤫</span><span class="f-disp cmd-lbl">Quiet!</span></button><button onclick="highlightCmd(this)" class="cmd-card" style="background:#ffedd5;border-color:#f97316;color:#7c2d12;"><span class="cmd-ico">✋</span><span class="f-disp cmd-lbl">Hands up!</span></button><button onclick="highlightCmd(this)" class="cmd-card" style="background:#e0e7ff;border-color:#6366f1;color:#1e1b4b;"><span class="cmd-ico">📖</span><span class="f-disp cmd-lbl">Open your book!</span></button><button onclick="highlightCmd(this)" class="cmd-card" style="background:#fee2e2;border-color:#ef4444;color:#7f1d1d;"><span class="cmd-ico">✏️</span><span class="f-disp cmd-lbl">Draw &amp; Write!</span></button></div>
+    </section>
+
+    <!-- SLIDE 4: PASS THE ELF! -->
+    <section class="slide" data-step="Step 2: Pass the Elf!" data-target="7 min · 48→41 min left">
       <div class="banner" style="background:#d1fae5;border-color:#10b981;">
         <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:34px;">🧝</span><h2 style="font-size:26px;color:#064e3b;">Pass the Elf! Names &amp; Spelling</h2></div>
-        <span class="f-disp" style="background:#059669;color:#fff;font-weight:800;font-size:14px;padding:4px 12px;border-radius:10px;">8 min</span>
+        <span class="f-disp" style="background:#059669;color:#fff;font-weight:800;font-size:14px;padding:4px 12px;border-radius:10px;">7 min</span>
       </div>
       <div class="grid-3">
         <div style="background:#fff;border:4px solid #6ee7b7;border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;">
@@ -240,8 +269,8 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
       </div>
     </section>
 
-    <!-- SLIDE 4: COLOUR TOUCH + ELF CATEGORIES -->
-    <section class="slide" data-step="Step 3: Colour Touch &amp; Categories" data-target="7 min · 42→35 min left">
+    <!-- SLIDE 5: COLOUR TOUCH + ELF CATEGORIES -->
+    <section class="slide" data-step="Step 3: Colour Touch &amp; Categories" data-target="6 min · 41→35 min left">
       <div id="colour-spotlight" class="spotlight">
         <div id="colour-spotlight-prompt" class="f-disp" style="font-size:42px;font-weight:800;">👆 Tap a Colour!</div>
         <div id="colour-spotlight-sub" style="font-size:18px;font-weight:800;color:#64748b;margin-top:4px;">Touch Something [Colour]!</div>
@@ -256,15 +285,32 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
         </div>
       </div>
     </section>
-
-    <!-- SLIDE 5: 30-SECOND BAG BRAINSTORM (3D FLIP-OVER PICTURE CARDS!) -->
-    <section class="slide" data-step="Step 4: 30-Second Bag Brainstorm" data-target="6 min · 35→29 min left">
-      <div class="banner" style="background:#e0f2fe;border-color:#38bdf8;">
+    
+    <!-- SLIDE 6: MEET MY SCHOOL BAG! (NEW! TARGET LANGUAGE INTRO BEFORE GAME) -->
+    <section class="slide" data-step="Step 4A: Meet My School Bag!" data-target="4 min · 35→31 min left">
+      <div class="banner" style="background:#fef3c7;border-color:#f59e0b;">
         <div style="display:flex;align-items:center;gap:10px;">
           <span style="font-size:34px;">🎒</span>
           <div>
-            <h2 style="font-size:24px;color:#0c4a6e;">30-Second Bag Brainstorm</h2>
-            <p style="font-size:13px;font-weight:800;color:#0369a1;">Students say it → Tap card to flip &amp; reveal the word!</p>
+            <h2 style="font-size:24px;color:#78350f;">Meet My School Bag!</h2>
+            <p style="font-size:13px;font-weight:800;color:#92400e;">Listen, repeat &amp; hold it up! (Tap any card to spotlight)</p>
+          </div>
+        </div>
+        <span class="f-disp" style="background:#f59e0b;color:#fff;font-weight:800;font-size:13px;padding:6px 12px;border-radius:10px;">
+          🗣️ Repeat!
+        </span>
+      </div>
+      <div class="grid-3"><button class="vocab-card" onclick="highlightVocab(this)"><span class="vocab-ico">📖</span><span class="f-disp vocab-word">book</span></button><button class="vocab-card" onclick="highlightVocab(this)"><span class="vocab-ico">🖊️</span><span class="f-disp vocab-word">pen</span></button><button class="vocab-card" onclick="highlightVocab(this)"><span class="vocab-ico">✏️</span><span class="f-disp vocab-word">pencil</span></button><button class="vocab-card" onclick="highlightVocab(this)"><span class="vocab-ico">🧼</span><span class="f-disp vocab-word">rubber / eraser</span></button><button class="vocab-card" onclick="highlightVocab(this)"><span class="vocab-ico">📏</span><span class="f-disp vocab-word">ruler</span></button><button class="vocab-card" onclick="highlightVocab(this)"><span class="vocab-ico">🖍️</span><span class="f-disp vocab-word">crayon</span></button><button class="vocab-card" onclick="highlightVocab(this)"><span class="vocab-ico">📓</span><span class="f-disp vocab-word">notebook</span></button><button class="vocab-card" onclick="highlightVocab(this)"><span class="vocab-ico">👝</span><span class="f-disp vocab-word">pencil case</span></button><button class="vocab-card" onclick="highlightVocab(this)"><span class="vocab-ico">🎒</span><span class="f-disp vocab-word">bag</span></button></div>
+    </section>
+
+    <!-- SLIDE 7: 30-SECOND BAG BRAINSTORM (3D FLIP-OVER PICTURE CARDS!) -->
+    <section class="slide" data-step="Step 4B: 30-Second Bag Brainstorm" data-target="5 min · 31→26 min left">
+      <div class="banner" style="background:#e0f2fe;border-color:#38bdf8;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:34px;">⏱️</span>
+          <div>
+            <h2 style="font-size:24px;color:#0c4a6e;">30-Second Bag Brainstorm!</h2>
+            <p style="font-size:13px;font-weight:800;color:#0369a1;">Shout it out! Tap the picture to flip &amp; check the word!</p>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;background:#fff;padding:6px 10px;border-radius:12px;border:2px solid #7dd3fc;">
@@ -278,15 +324,15 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
       <div class="flip-grid"><button class="flip-card" onclick="flipBagCard(this)" aria-label="Flip card book"><div class="flip-inner"><div class="flip-face flip-front"><span class="tap-dot">?</span><span class="front-ico">📖</span></div><div class="flip-face flip-back"><span class="back-chk">✅</span><span class="back-ico">📖</span><span class="back-word">book</span></div></div></button><button class="flip-card" onclick="flipBagCard(this)" aria-label="Flip card pen"><div class="flip-inner"><div class="flip-face flip-front"><span class="tap-dot">?</span><span class="front-ico">🖊️</span></div><div class="flip-face flip-back"><span class="back-chk">✅</span><span class="back-ico">🖊️</span><span class="back-word">pen</span></div></div></button><button class="flip-card" onclick="flipBagCard(this)" aria-label="Flip card pencil"><div class="flip-inner"><div class="flip-face flip-front"><span class="tap-dot">?</span><span class="front-ico">✏️</span></div><div class="flip-face flip-back"><span class="back-chk">✅</span><span class="back-ico">✏️</span><span class="back-word">pencil</span></div></div></button><button class="flip-card" onclick="flipBagCard(this)" aria-label="Flip card rubber / eraser"><div class="flip-inner"><div class="flip-face flip-front"><span class="tap-dot">?</span><span class="front-ico">🧼</span></div><div class="flip-face flip-back"><span class="back-chk">✅</span><span class="back-ico">🧼</span><span class="back-word">rubber / eraser</span></div></div></button><button class="flip-card" onclick="flipBagCard(this)" aria-label="Flip card ruler"><div class="flip-inner"><div class="flip-face flip-front"><span class="tap-dot">?</span><span class="front-ico">📏</span></div><div class="flip-face flip-back"><span class="back-chk">✅</span><span class="back-ico">📏</span><span class="back-word">ruler</span></div></div></button><button class="flip-card" onclick="flipBagCard(this)" aria-label="Flip card crayon"><div class="flip-inner"><div class="flip-face flip-front"><span class="tap-dot">?</span><span class="front-ico">🖍️</span></div><div class="flip-face flip-back"><span class="back-chk">✅</span><span class="back-ico">🖍️</span><span class="back-word">crayon</span></div></div></button><button class="flip-card" onclick="flipBagCard(this)" aria-label="Flip card notebook"><div class="flip-inner"><div class="flip-face flip-front"><span class="tap-dot">?</span><span class="front-ico">📓</span></div><div class="flip-face flip-back"><span class="back-chk">✅</span><span class="back-ico">📓</span><span class="back-word">notebook</span></div></div></button><button class="flip-card" onclick="flipBagCard(this)" aria-label="Flip card pencil case"><div class="flip-inner"><div class="flip-face flip-front"><span class="tap-dot">?</span><span class="front-ico">👝</span></div><div class="flip-face flip-back"><span class="back-chk">✅</span><span class="back-ico">👝</span><span class="back-word">pencil case</span></div></div></button><button class="flip-card" onclick="flipBagCard(this)" aria-label="Flip card bag"><div class="flip-inner"><div class="flip-face flip-front"><span class="tap-dot">?</span><span class="front-ico">🎒</span></div><div class="flip-face flip-back"><span class="back-chk">✅</span><span class="back-ico">🎒</span><span class="back-word">bag</span></div></div></button></div>
     </section>
 
-    <!-- SLIDE 6: 1. DRAW! MY SCHOOL BAG (EMBEDDED BROWN-HAND ANIMATED GIF!) -->
-    <section class="slide" data-step="Step 5: 1. DRAW! My School Bag" data-target="16 min · 29→13 min left">
+    <!-- SLIDE 8: 1. DRAW! MY SCHOOL BAG (EMBEDDED BROWN-HAND ANIMATED GIF!) -->
+    <section class="slide" data-step="Step 5: 1. DRAW! My School Bag" data-target="15 min · 26→11 min left">
       <div class="notebook">
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:12px;">
             <span class="f-disp" style="background:#7c3aed;color:#fff;font-weight:800;font-size:22px;padding:5px 18px;border-radius:999px;">1. DRAW! ✏️</span>
             <h2 style="font-size:26px;color:#3b0764;">My School Bag</h2>
           </div>
-          <span class="f-disp" style="background:#f3e8ff;color:#6b21a8;font-weight:800;font-size:13px;padding:4px 12px;border-radius:10px;border:1.5px solid #d8b4fe;">16 min</span>
+          <span class="f-disp" style="background:#f3e8ff;color:#6b21a8;font-weight:800;font-size:13px;padding:4px 12px;border-radius:10px;border:1.5px solid #d8b4fe;">15 min</span>
         </div>
         <div class="draw-layout">
           <div class="gif-frame">
@@ -308,8 +354,8 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
       </div>
     </section>
 
-    <!-- SLIDE 7: STAND UP IF IT'S TRUE! -->
-    <section class="slide" data-step="Step 6: Stand Up If It's True!" data-target="8 min · 13→5 min left">
+    <!-- SLIDE 9: STAND UP IF IT'S TRUE! -->
+    <section class="slide" data-step="Step 6: Stand Up If It's True!" data-target="7 min · 11→4 min left">
       <div class="grid-2">
         <div style="background:#10b981;color:#fff;border:3px solid #047857;border-radius:16px;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:8px;">
           <span style="font-size:24px;">✅</span><span class="f-disp" style="font-weight:800;font-size:17px;">In your drawing? → 🧍 STAND UP!</span>
@@ -328,8 +374,8 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
       </div>
     </section>
 
-    <!-- SLIDE 8: GOODBYE & PACK UP! -->
-    <section class="slide" data-step="Step 7: Goodbye &amp; Pack Up!" data-target="5 min · 5→0 min left">
+    <!-- SLIDE 10: GOODBYE & PACK UP! -->
+    <section class="slide" data-step="Step 7: Goodbye &amp; Pack Up!" data-target="4 min · 4→0 min left">
       <h2 style="text-align:center;font-size:32px;color:#312e81;">👋 Goodbye &amp; Pack Up!</h2>
       <div style="flex:1;background:#fff;border:4px solid #818cf8;border-radius:24px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;">
         <div class="f-disp" style="background:#fbbf24;color:#0f172a;font-weight:800;font-size:20px;padding:5px 20px;border-radius:999px;">🥁 "1, 2, 3, let's go!"</div>
@@ -367,7 +413,7 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
         <div style="display:flex;align-items:center;gap:8px;">
           <button id="prev-btn" onclick="changeSlide(-1)" class="f-disp" style="background:#fff;border:2px solid #94a3b8;color:#1e293b;font-weight:800;font-size:15px;padding:7px 14px;border-radius:12px;">◀ PREV</button>
           <div style="display:flex;flex-direction:column;align-items:center;padding:0 4px;">
-            <span id="slide-counter-badge" class="f-disp" style="font-size:13px;font-weight:800;color:#4338ca;">Slide 1 / 8</span>
+            <span id="slide-counter-badge" class="f-disp" style="font-size:13px;font-weight:800;color:#4338ca;">Slide 1 / 10</span>
             <div id="slide-dots" style="display:flex;gap:6px;margin-top:3px;"></div>
           </div>
           <button id="next-btn" onclick="changeSlide(1)" class="f-disp" style="background:#4f46e5;color:#fff;font-weight:800;font-size:15px;padding:7px 18px;border-radius:12px;">NEXT ▶</button>
@@ -455,10 +501,23 @@ function resetMainTimer() {
   btn.textContent = '▶ Start'; btn.style.background = '#10b981';
 }
 
-/* Slide 2 Weather */
+/* Slide 2 Weather & Slide 3 Classroom Commands & Slide 6 Vocab Spotlight */
 function selectWeather(btn) {
   document.querySelectorAll('.weather-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected'); playDing();
+}
+function highlightCmd(btn) {
+  document.querySelectorAll('.cmd-card').forEach(c => c.classList.remove('lit'));
+  btn.classList.add('lit'); playDing();
+}
+function randomCommand() {
+  const cards = Array.from(document.querySelectorAll('.cmd-card'));
+  if (!cards.length) return;
+  highlightCmd(cards[Math.floor(Math.random() * cards.length)]);
+}
+function highlightVocab(btn) {
+  document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('lit'));
+  btn.classList.add('lit'); playDing();
 }
 
 /* Slide 4 Colour & Category Spotlight */

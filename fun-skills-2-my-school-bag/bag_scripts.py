@@ -75,10 +75,23 @@ function resetMainTimer() {
   btn.textContent = '▶ Start'; btn.style.background = '#10b981';
 }
 
-/* Slide 2 Weather */
+/* Slide 2 Weather & Slide 3 Classroom Commands & Slide 6 Vocab Spotlight */
 function selectWeather(btn) {
   document.querySelectorAll('.weather-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected'); playDing();
+}
+function highlightCmd(btn) {
+  document.querySelectorAll('.cmd-card').forEach(c => c.classList.remove('lit'));
+  btn.classList.add('lit'); playDing();
+}
+function randomCommand() {
+  const cards = Array.from(document.querySelectorAll('.cmd-card'));
+  if (!cards.length) return;
+  highlightCmd(cards[Math.floor(Math.random() * cards.length)]);
+}
+function highlightVocab(btn) {
+  document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('lit'));
+  btn.classList.add('lit'); playDing();
 }
 
 /* Slide 4 Colour & Category Spotlight */
