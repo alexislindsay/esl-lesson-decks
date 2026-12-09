@@ -16,27 +16,43 @@ button { font-family: inherit; cursor: pointer; border: none; transition: transf
 button:active { transform: scale(.96); }
 button:disabled { opacity: .4; cursor: default; transform: none; }
 
-/* Outer Smart Board Dead-Zone Margin */
+/* Outer Smart Board Dead-Zone Margin (Extra bottom clearance above pen tray / taskbar!) */
 .viewport {
   width: 100vw; height: 100vh;
-  padding: 6vh 7vw 11vh 7vw;
+  padding: 5vh 8vw 14vh 8vw;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
+  position: relative;
 }
 .safe-zone {
-  width: 100%; height: 100%; max-width: 960px; max-height: 76vh;
+  width: 100%; height: 100%; max-width: 940px; max-height: 74vh;
   background: #fff; border-radius: 28px; border: 4px solid #cbd5e1;
   box-shadow: 0 24px 60px rgba(0,0,0,.45);
   display: flex; flex-direction: column; justify-content: space-between;
   overflow: hidden; transform-origin: center center; transition: transform .2s ease-out;
+  position: relative;
 }
 
-/* Header & Progress */
-.top-bar { padding: 10px 20px 8px; background: #f8fafc; border-bottom: 2px solid #e2e8f0; flex-shrink: 0; }
-.top-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.tag-class { background: #4f46e5; color: #fff; font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 8px; }
-.step-lbl { font-weight: 800; color: #1e293b; font-size: 15px; }
-.target-pill { font-weight: 800; font-size: 13px; color: #4f46e5; background: #eef2ff; padding: 2px 10px; border-radius: 8px; border: 1.5px solid #c7d2fe; }
-.prog-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+/* Chest-Height Side Navigation Arrows (Vertically Centered — NEVER cut off at bottom!) */
+.side-nav {
+  position: fixed; top: 44%; transform: translateY(-50%); z-index: 30;
+  width: 58px; height: 96px; border-radius: 20px;
+  background: #4f46e5; color: #fff; border: 3px solid #fde047;
+  font-family: var(--font-display); font-size: 30px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 26px rgba(0,0,0,.4);
+}
+.side-nav.left { left: max(10px, 1.5vw); background: #334155; border-color: #94a3b8; }
+.side-nav.right { right: max(10px, 1.5vw); }
+.side-nav:disabled { opacity: .25; }
+
+/* Header & Top Control Bar (ALL controls safely at TOP, zero bottom cutoff risk!) */
+.top-bar { padding: 8px 16px 7px; background: #f1f5f9; border-bottom: 2px solid #cbd5e1; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; }
+.top-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.top-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tag-class { background: #4f46e5; color: #fff; font-weight: 800; font-size: 12.5px; padding: 2px 9px; border-radius: 8px; }
+.step-lbl { font-weight: 800; color: #1e293b; font-size: 14.5px; }
+.target-pill { font-weight: 800; font-size: 12.5px; color: #4f46e5; background: #eef2ff; padding: 2px 9px; border-radius: 8px; border: 1.5px solid #c7d2fe; }
+.prog-track { width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
 .prog-fill { height: 100%; background: #10b981; border-radius: 999px; transition: width .5s, background .3s; }
 
 /* Main Stage & Slides */

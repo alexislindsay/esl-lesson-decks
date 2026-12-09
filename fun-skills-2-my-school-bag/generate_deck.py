@@ -40,8 +40,33 @@ def main():
   <audio id="audio-goodbye" preload="auto" src="{goodbye_uri}"></audio>
 
   <div class="viewport">
+    <!-- HUGE CHEST-HEIGHT LEFT & RIGHT ARROWS (Never near bottom cutoff!) -->
+    <button id="side-prev" class="side-nav left" onclick="changeSlide(-1)" aria-label="Previous Slide">◀</button>
+    <button id="side-next" class="side-nav right" onclick="changeSlide(1)" aria-label="Next Slide">▶</button>
+
     <div id="safe-zone" class="safe-zone">
+      <!-- ALL CONTROLS SAFELY AT THE TOP (Zero bottom-edge cutoff risk!) -->
       <div class="top-bar">
+        <div class="top-controls">
+          <div class="dock-pill">
+            <span id="timer-display" class="f-disp" style="font-size:17px;font-weight:800;width:50px;text-align:center;font-variant-numeric:tabular-nums;">55:00</span>
+            <button id="timer-toggle-btn" onclick="toggleMainTimer()" class="f-disp" style="background:#10b981;color:#fff;font-weight:800;font-size:12.5px;padding:5px 9px;border-radius:8px;">▶ Start</button>
+            <button onclick="resetMainTimer()" style="background:#e2e8f0;color:#334155;font-weight:800;font-size:12.5px;padding:5px 7px;border-radius:8px;" title="Reset 55:00">↺</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button id="prev-btn" onclick="changeSlide(-1)" class="f-disp" style="background:#fff;border:2px solid #94a3b8;color:#1e293b;font-weight:800;font-size:14px;padding:6px 12px;border-radius:11px;">◀ PREV</button>
+            <div style="display:flex;flex-direction:column;align-items:center;padding:0 3px;">
+              <span id="slide-counter-badge" class="f-disp" style="font-size:12.5px;font-weight:800;color:#4338ca;">Slide 1 / 10</span>
+              <div id="slide-dots" style="display:flex;gap:5px;margin-top:2px;"></div>
+            </div>
+            <button id="next-btn" onclick="changeSlide(1)" class="f-disp" style="background:#4f46e5;color:#fff;font-weight:800;font-size:14px;padding:6px 15px;border-radius:11px;">NEXT ▶</button>
+          </div>
+          <div class="dock-pill" title="Adjust Smart Board Scale">
+            <button onclick="adjustZoom(-0.05)" class="f-disp" style="background:#e2e8f0;color:#1e293b;font-weight:800;font-size:12.5px;padding:4px 8px;border-radius:8px;">A-</button>
+            <button id="zoom-reset-btn" onclick="setZoom(1.0)" class="f-disp" style="background:#eef2ff;color:#3730a3;font-weight:800;font-size:12.5px;padding:4px 7px;border-radius:8px;">100%</button>
+            <button onclick="adjustZoom(0.05)" class="f-disp" style="background:#e2e8f0;color:#1e293b;font-weight:800;font-size:12.5px;padding:4px 8px;border-radius:8px;">A+</button>
+          </div>
+        </div>
         <div class="top-meta">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;">
             <span class="tag-class f-disp">IV C · FS2</span>
@@ -53,27 +78,6 @@ def main():
       </div>
 
       <main class="main-stage">{slides_html}</main>
-
-      <footer class="dock">
-        <div class="dock-pill">
-          <span id="timer-display" class="f-disp" style="font-size:19px;font-weight:800;width:54px;text-align:center;font-variant-numeric:tabular-nums;">55:00</span>
-          <button id="timer-toggle-btn" onclick="toggleMainTimer()" class="f-disp" style="background:#10b981;color:#fff;font-weight:800;font-size:13px;padding:6px 10px;border-radius:8px;">▶ Start</button>
-          <button onclick="resetMainTimer()" style="background:#e2e8f0;color:#334155;font-weight:800;font-size:13px;padding:6px 8px;border-radius:8px;" title="Reset 55:00">↺</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button id="prev-btn" onclick="changeSlide(-1)" class="f-disp" style="background:#fff;border:2px solid #94a3b8;color:#1e293b;font-weight:800;font-size:15px;padding:7px 14px;border-radius:12px;">◀ PREV</button>
-          <div style="display:flex;flex-direction:column;align-items:center;padding:0 4px;">
-            <span id="slide-counter-badge" class="f-disp" style="font-size:13px;font-weight:800;color:#4338ca;">Slide 1 / 10</span>
-            <div id="slide-dots" style="display:flex;gap:6px;margin-top:3px;"></div>
-          </div>
-          <button id="next-btn" onclick="changeSlide(1)" class="f-disp" style="background:#4f46e5;color:#fff;font-weight:800;font-size:15px;padding:7px 18px;border-radius:12px;">NEXT ▶</button>
-        </div>
-        <div class="dock-pill" title="Adjust Smart Board Scale">
-          <button onclick="adjustZoom(-0.05)" class="f-disp" style="background:#e2e8f0;color:#1e293b;font-weight:800;font-size:13px;padding:4px 9px;border-radius:8px;">A-</button>
-          <button id="zoom-reset-btn" onclick="setZoom(1.0)" class="f-disp" style="background:#eef2ff;color:#3730a3;font-weight:800;font-size:13px;padding:4px 8px;border-radius:8px;">100%</button>
-          <button onclick="adjustZoom(0.05)" class="f-disp" style="background:#e2e8f0;color:#1e293b;font-weight:800;font-size:13px;padding:4px 9px;border-radius:8px;">A+</button>
-        </div>
-      </footer>
     </div>
   </div>
   <script>{JS}</script>

@@ -24,6 +24,8 @@ function updateSlideView() {
   document.getElementById('slide-counter-badge').textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
   document.getElementById('prev-btn').disabled = currentSlide === 0;
   document.getElementById('next-btn').disabled = currentSlide === slides.length - 1;
+  document.getElementById('side-prev').disabled = currentSlide === 0;
+  document.getElementById('side-next').disabled = currentSlide === slides.length - 1;
   buildDots();
 }
 function changeSlide(d) { goToSlide(currentSlide + d); }
