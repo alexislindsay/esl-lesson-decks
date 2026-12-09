@@ -35,11 +35,11 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
 .side-nav.right { right: max(10px, 1.4vw); }
 .side-nav:disabled { opacity: .25; pointer-events: none; }
 
-/* Slide 6 Embedded Draw-4-Favourites GIF Overlay + Click-to-Zoom Lightbox */
+/* Slide 6 Embedded Draw-4-Favourites GIF Overlay + Click-to-Zoom Lightbox (sits cleanly below Card 4!) */
 .draw-pip {
-  position: absolute; left: 59%; top: 61.5%; width: 35.5%; height: 31%;
-  border-radius: 14px; border: 3.5px solid #f59e0b; background: #fffdf5;
-  overflow: hidden; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.22);
+  position: absolute; left: 59%; top: 72.5%; width: 32%; height: 23.5%;
+  border-radius: 12px; border: 3px solid #f59e0b; background: #fffdf5;
+  overflow: hidden; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.2);
   padding: 0;
 }
 .draw-pip img { width: 100%; height: 100%; object-fit: contain; display: block; }
