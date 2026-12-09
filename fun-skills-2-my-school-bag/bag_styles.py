@@ -32,9 +32,9 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
   position: relative;
 }
 
-/* Chest-Height Side Navigation Arrows (Vertically Centered — NEVER cut off at bottom!) */
+/* Chest-Height Side Navigation Arrows (No translateY conflict with :active scale!) */
 .side-nav {
-  position: fixed; top: 44%; transform: translateY(-50%); z-index: 30;
+  position: fixed; top: calc(44% - 48px); z-index: 9999; pointer-events: auto;
   width: 58px; height: 96px; border-radius: 20px;
   background: #4f46e5; color: #fff; border: 3px solid #fde047;
   font-family: var(--font-display); font-size: 30px; font-weight: 900;
@@ -43,7 +43,7 @@ button:disabled { opacity: .4; cursor: default; transform: none; }
 }
 .side-nav.left { left: max(10px, 1.5vw); background: #334155; border-color: #94a3b8; }
 .side-nav.right { right: max(10px, 1.5vw); }
-.side-nav:disabled { opacity: .25; }
+.side-nav:disabled { opacity: .25; pointer-events: none; }
 
 /* Header & Top Control Bar (ALL controls safely at TOP, zero bottom cutoff risk!) */
 .top-bar { padding: 8px 16px 7px; background: #f1f5f9; border-bottom: 2px solid #cbd5e1; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; }

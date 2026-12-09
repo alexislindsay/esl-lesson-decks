@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from agenda_scripts import JS
 from agenda_styles import CSS
+from bobbie_anim_gen import build_favourites_gif
 
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
@@ -38,6 +39,9 @@ def _song_ribbon(key: str, label: str) -> str:
 
 
 def main():
+    hand_path = BASE_DIR.parent / "fun-skills-2-my-school-bag" / "assets" / "brown_hand_pencil.png"
+    gif_path = build_favourites_gif(hand_path, ASSETS_DIR / "draw_4_favourites.gif")
+    draw_gif_uri = _uri(gif_path, "image/gif")
     slides = [
         {"title": title, "img": _uri(ASSETS_DIR / "slides" / f"slide_{i:02d}.jpg", "image/jpeg")}
         for i, title in enumerate(SLIDE_TITLES, 1)
@@ -45,6 +49,7 @@ def main():
     hello_uri = _uri(ASSETS_DIR / "hello_chant.mp3", "audio/mpeg")
     goodbye_uri = _uri(ASSETS_DIR / "goodbye_chant.mp3", "audio/mpeg")
     slides_json = json.dumps(slides, ensure_ascii=False)
+    gif_json = json.dumps(draw_gif_uri)
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -100,7 +105,14 @@ def main():
     </div>
   </div>
 
-  <script>const SLIDES = {slides_json};\n{JS}</script>
+  <div id="gif-lightbox" class="gif-lightbox" onclick="if(event.target===this)closeGifLightbox()">
+    <div class="gif-lightbox-box">
+      <img src="{draw_gif_uri}" alt="Draw 4 Favourites Demo"/>
+      <button class="gif-close" onclick="closeGifLightbox()">✕ Close</button>
+    </div>
+  </div>
+
+  <script>const SLIDES = {slides_json};\nconst DRAW_GIF = {gif_json};\n{JS}</script>
 </body>
 </html>"""
 

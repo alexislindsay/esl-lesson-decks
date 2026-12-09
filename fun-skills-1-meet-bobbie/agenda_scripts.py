@@ -28,6 +28,11 @@ function render() {
       `<button class="hotspot" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;" onclick="goTo(${target})" title="${lbl}"></button>`
     ).join('') +
     `<button class="hotspot" style="left:69.5%;top:12%;width:24%;height:28%;" onclick="toggleSong('hello')" title="Play / Pause Hello Song"></button>`;
+  } else if (cur === 5) {
+    hs.innerHTML =
+      `<button class="draw-pip" onclick="openGifLightbox()" title="Tap to zoom drawing demo">` +
+      `<img src="${DRAW_GIF}" alt="Brown hand drawing 4 favourite fruits"/>` +
+      `<span class="zoom-tag">🔍 Tap Bigger</span></button>`;
   } else if (cur === 7) {
     hs.innerHTML =
       `<button class="hotspot" style="left:65.5%;top:17%;width:28%;height:33%;" onclick="toggleSong('goodbye')" title="Play / Pause Goodbye Song"></button>` +
@@ -57,7 +62,11 @@ function goTo(i) {
 function changeSlide(d) { goTo(cur + d); }
 function toggleAgenda() { if (cur === 0) goTo(lastNonAgenda); else goTo(0); }
 
+function openGifLightbox() { document.getElementById('gif-lightbox').classList.add('open'); }
+function closeGifLightbox() { document.getElementById('gif-lightbox').classList.remove('open'); }
+
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeGifLightbox(); return; }
   if (['ArrowRight','PageDown','Space'].includes(e.code)) { e.preventDefault(); changeSlide(1); }
   if (['ArrowLeft','PageUp'].includes(e.code)) { e.preventDefault(); changeSlide(-1); }
 });

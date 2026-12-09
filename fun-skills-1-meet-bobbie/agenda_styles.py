@@ -23,9 +23,9 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
   transform-origin: center center; transition: transform .2s ease-out;
 }
 
-/* Chest-Height Side Navigation Arrows (5'5" Sweet Spot — NEVER near bottom cutoff!) */
+/* Chest-Height Side Navigation Arrows (No translateY conflict with :active scale!) */
 .side-nav {
-  position: fixed; top: 44%; transform: translateY(-50%); z-index: 30;
+  position: fixed; top: calc(44% - 48px); z-index: 9999; pointer-events: auto;
   width: 58px; height: 96px; border-radius: 20px;
   background: #4f46e5; color: #fff; border: 3px solid #fde047;
   font-size: 30px; font-weight: 900; display: flex; align-items: center; justify-content: center;
@@ -33,6 +33,35 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
 }
 .side-nav.left { left: max(10px, 1.4vw); background: #334155; border-color: #94a3b8; }
 .side-nav.right { right: max(10px, 1.4vw); }
+.side-nav:disabled { opacity: .25; pointer-events: none; }
+
+/* Slide 6 Embedded Draw-4-Favourites GIF Overlay + Click-to-Zoom Lightbox */
+.draw-pip {
+  position: absolute; left: 59%; top: 61.5%; width: 35.5%; height: 31%;
+  border-radius: 14px; border: 3.5px solid #f59e0b; background: #fffdf5;
+  overflow: hidden; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.22);
+  padding: 0;
+}
+.draw-pip img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.draw-pip .zoom-tag {
+  position: absolute; bottom: 4px; right: 6px; background: rgba(88,28,135,.88);
+  color: #fde047; font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+}
+.gif-lightbox {
+  display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(15,23,42,.75);
+  align-items: center; justify-content: center; padding: 24px;
+}
+.gif-lightbox.open { display: flex; }
+.gif-lightbox-box {
+  position: relative; width: min(760px, 90vw); aspect-ratio: 640 / 380;
+  background: #fffdf5; border: 5px solid #fde047; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,.6);
+}
+.gif-lightbox-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gif-close {
+  position: absolute; top: 10px; right: 10px; background: #e11d48; color: #fff;
+  font-weight: 900; font-size: 16px; padding: 7px 14px; border-radius: 12px;
+}
 
 /* Top Control Bar */
 .top-bar {
