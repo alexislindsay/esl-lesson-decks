@@ -126,9 +126,9 @@ def main():
     _pic(s, "eraser", 0.78, 2.55, h=1.32)
     _box(s, 6.83, 2.05, 5.95, 2.35, fill=RGBColor(236, 253, 245), border=GREEN, text="OTHER LETTERS (B, C, P, R...) -> A!\na pencil  •  a ruler  •  a book", pt=22, col=GREEN, pad_l=1.85, align=PP_ALIGN.LEFT)
     _pic(s, "pencil", 7.05, 2.55, h=1.32)
-    _box(s, 0.55, 4.65, 5.95, 2.35, fill=WHITE, border=GREEN, text="1 THING (Singular):\nThis is a ruler.  /  It's a ruler.", pt=22, col=NAVY, pad_l=1.85, align=PP_ALIGN.LEFT)
+    _box(s, 0.55, 4.65, 5.95, 2.35, fill=WHITE, border=GREEN, text="\"What's this?\" (1 Thing):\nThis is a ruler.  /  It's a ruler.", pt=21, col=NAVY, pad_l=1.85, align=PP_ALIGN.LEFT)
     _pic(s, "ruler", 0.78, 5.15, h=1.32)
-    _box(s, 6.83, 4.65, 5.95, 2.35, fill=RGBColor(240, 249, 255), border=BLUE, text="2+ THINGS (Plural -s!):\nThese are crayons.  /  They're crayons.", pt=21, col=NAVY, pad_l=1.85, align=PP_ALIGN.LEFT)
+    _box(s, 6.83, 4.65, 5.95, 2.35, fill=RGBColor(240, 249, 255), border=BLUE, text="\"What are these?\" (2+):\nThese are crayons.  /  They're crayons.", pt=20, col=NAVY, pad_l=1.85, align=PP_ALIGN.LEFT)
     _pic(s, "crayons3", 7.05, 5.12, h=1.38)
 
     # SLIDE 5: NOW Check & Label YOUR Day 1 School Bag Drawing (With Drawing Visual!)
@@ -148,11 +148,10 @@ def main():
     _hdr(s, "HOUR 1  •  STEP 5  •  14 MIN", "Story Read-Along: \"That's My Bag!\"", "Follow along on your printed B&W half-sheet script!")
     _pic(s, "books2", 11.20, 0.35, h=1.35)
     script = (
-        "A: Hi!\n"
-        "B: Hi! How are you?\n"
-        "A: I'm fine, thanks! How about you?\n"
-        "B: I'm fine also!\n"
-        "C: Look! I've got a ________ (colour) bag!  1. This is a _____.  2. This is an _____.  3. These are _____.\n"
+        "A: Hi!     B: Hi! How are you?     A: I'm fine, thanks! How about you?     B: I'm fine also!\n"
+        "C: Look! I've got a ________ (colour) bag! Inside the bag:\n"
+        "A: \"What's this?\"  ->  C: 1. This is a _____.   2. This is an _____.\n"
+        "B: \"What are these?\"  ->  C: 3. These are _____.\n"
         "D: Hey, that's my ________ (colour) bag!  Put the ________ IN the bag, please!\n"
         "C: Yes! Here you are!     |     D: Thank you!     |     ALL: Goodbye!"
     )
@@ -193,7 +192,7 @@ def main():
     s = prs.slides.add_slide(b); _bg(s)
     _hdr(s, "HOUR 2  •  STEP 9  •  15 MIN", "Worksheet Check-Up: Read & Match!", "Matches your unified B&W handout (Part 2: Match  +  Part 3: Read & Write!)")
     ans1 = "PART 2 (READ & MATCH — 3 Sing / 3 Plur):\n• These are crayons.   • These are apples.\n• This is a ruler.        • This is an eraser.\n• These are books.     • This is a pencil."
-    ans2 = "PART 3 (READ & WRITE — Inverted!):\n1. They're pencils.     4. They're erasers.\n2. It's a book.            5. It's a crayon.\n3. It's an apple.         6. They're rulers."
+    ans2 = "PART 3 (READ & WRITE — Inverted!):\n1. They're pencils.     4. They're erasers.\n2. It's a book.            5. It's a crayon.\n3. It's an apple.         6. They're rulers.\n\nPART 4: \"In my bag, I've got ...\""
     _box(s, 0.55, 2.05, 5.95, 5.00, fill=WHITE, border=GREEN, text=ans1, pt=22, col=NAVY, align=PP_ALIGN.LEFT)
     _box(s, 6.83, 2.05, 5.95, 5.00, fill=WHITE, border=BLUE, text=ans2, pt=22, col=NAVY, align=PP_ALIGN.LEFT)
 

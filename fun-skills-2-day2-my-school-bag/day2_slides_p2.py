@@ -64,7 +64,9 @@ def build_day2_slides_p2() -> str:
         <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>Hi! How are you?</span></div>
         <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>I'm fine, thanks! How about you?</span></div>
         <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>I'm fine also!</span></div>
-        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a {_blank('col1','colour')} bag! &nbsp; 1. This is a {_blank('a','1 item')} &nbsp; 2. This is an {_blank('an','vowel')} &nbsp; 3. These are {_blank('pl','2+ items')}</span></div>
+        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a {_blank('col1','colour')} bag! Inside the bag:</span></div>
+        <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span><b>"What's this?"</b> &nbsp;→&nbsp; <b style="color:#0284c7;">C:</b> 1. This is a {_blank('a','1 item')} &nbsp; 2. This is an {_blank('an','vowel')}</span></div>
+        <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span><b>"What are these?"</b> &nbsp;→&nbsp; <b style="color:#0284c7;">C:</b> 3. These are {_blank('pl','2+ items')}</span></div>
         <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Hey, that's my {_blank('col2','colour')} bag! &nbsp; <b>Put the</b> {_blank('put','item')} <b>IN the bag, please!</b></span></div>
         <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Yes! Here you are!</span></div>
         <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Thank you!</span></div>
@@ -87,7 +89,7 @@ def build_day2_slides_p2() -> str:
         <div style="display:flex;align-items:center;gap:10px;">
           <span id="ws-icon" style="font-size:36px;">📏</span>
           <div>
-            <div style="font-size:10.5px;font-weight:900;color:#4f46e5;">BUILD COMBOS IN 30s!</div>
+            <div id="ws-q" style="font-size:11.5px;font-weight:900;color:#4f46e5;">❓ "What's this?"</div>
             <div id="ws-prompt" class="fd" style="font-size:19px;font-weight:800;color:#1e1b4b;">1 ruler</div>
           </div>
           <span id="ws-feedback" class="fd" style="font-weight:800;font-size:14px;color:#059669;"></span>

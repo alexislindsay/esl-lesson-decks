@@ -163,7 +163,7 @@ function toggleRush30() {
   }
 }
 function resetRush30() { clearInterval(rushIv); rushIv = null; rushS = 30; document.getElementById('rush-disp').textContent = '00:30'; document.getElementById('rush-btn').textContent = 'Start 30s'; scores = {1:0,2:0}; document.getElementById('t1-sc').textContent = '0'; document.getElementById('t2-sc').textContent = '0'; loadBuilderQ(); }
-function loadBuilderQ() { const q = wsQs[wsIdx]; document.getElementById('ws-icon').textContent = q.ico; document.getElementById('ws-prompt').textContent = q.lbl; clearBuilder(); }
+function loadBuilderQ() { const q = wsQs[wsIdx]; document.getElementById('ws-icon').textContent = q.ico; document.getElementById('ws-prompt').textContent = q.lbl; document.getElementById('ws-q').textContent = q.art === '— (none)' ? '❓ "What are these?"' : '❓ "What\'s this?"'; clearBuilder(); }
 function dragChip(ev, el) { ev.dataTransfer.setData('text/plain', JSON.stringify({slotIdx: Number(el.dataset.slot), val: el.dataset.val})); }
 function placeChip(el) { placePiece(Number(el.dataset.slot), el.dataset.val); }
 function allowDrop(ev, el) { ev.preventDefault(); el.classList.add('over'); }

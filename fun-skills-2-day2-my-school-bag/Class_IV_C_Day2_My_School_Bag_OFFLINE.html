@@ -241,13 +241,13 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
         </div>
       </div>
       <div id="gp2" class="g2" style="display:none;">
-        <div class="card" style="background:#ecfdf5;border-color:#10b981;"><span class="fd" style="background:#059669;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">☝️ 1 THING (Singular)</span><div style="font-size:60px;">📏</div><div class="fd" style="background:#fff;border:2px solid #10b981;border-radius:14px;padding:10px 18px;font-size:23px;font-weight:800;">This is <u>a</u> ruler.<br/>It's <u>a</u> ruler.</div></div>
-        <div class="card" style="background:#f0f9ff;border-color:#0284c7;"><span class="fd" style="background:#0284c7;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">🖐️ 2+ THINGS (Plural -s!)</span><div style="font-size:56px;">🖍️🖍️🖍️</div><div class="fd" style="background:#fff;border:2px solid #0284c7;border-radius:14px;padding:10px 18px;font-size:23px;font-weight:800;">These are crayon<u>s</u>.<br/>They're crayon<u>s</u>.</div></div>
+        <div class="card" style="background:#ecfdf5;border-color:#10b981;"><span class="fd" style="background:#059669;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">☝️ 1 THING — ❓ "What's this?"</span><div style="font-size:56px;">📏</div><div class="fd" style="background:#fff;border:2px solid #10b981;border-radius:14px;padding:10px 18px;font-size:23px;font-weight:800;">This is <u>a</u> ruler.<br/>It's <u>a</u> ruler.</div></div>
+        <div class="card" style="background:#f0f9ff;border-color:#0284c7;"><span class="fd" style="background:#0284c7;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">🖐️ 2+ THINGS — ❓ "What are these?"</span><div style="font-size:52px;">🖍️🖍️🖍️</div><div class="fd" style="background:#fff;border:2px solid #0284c7;border-radius:14px;padding:10px 18px;font-size:23px;font-weight:800;">These are crayon<u>s</u>.<br/>They're crayon<u>s</u>.</div></div>
       </div>
       <div id="gp3" class="g3" style="display:none;">
-        <button class="card" style="border-color:#ec4899;" data-ans="It's an eraser!" data-col="#ec4899" onclick="revQC(this)"><div style="font-size:56px;">🧼</div><div class="fd" style="font-size:17px;color:#64748b;">1 eraser → ?</div><span class="qc fd" style="background:#ec4899;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
-        <button class="card" style="border-color:#0284c7;" data-ans="They're books!" data-col="#0284c7" onclick="revQC(this)"><div style="font-size:56px;">📚📚</div><div class="fd" style="font-size:17px;color:#64748b;">2 books → ?</div><span class="qc fd" style="background:#0284c7;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
-        <button class="card" style="border-color:#10b981;" data-ans="It's a pencil!" data-col="#10b981" onclick="revQC(this)"><div style="font-size:56px;">✏️</div><div class="fd" style="font-size:17px;color:#64748b;">1 pencil → ?</div><span class="qc fd" style="background:#10b981;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#ec4899;" data-ans="It's an eraser!" data-col="#ec4899" onclick="revQC(this)"><span style="font-size:13px;font-weight:900;color:#db2777;">❓ "What's this?"</span><div style="font-size:52px;">🧼</div><div class="fd" style="font-size:16px;color:#64748b;">1 eraser → ?</div><span class="qc fd" style="background:#ec4899;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#0284c7;" data-ans="They're books!" data-col="#0284c7" onclick="revQC(this)"><span style="font-size:13px;font-weight:900;color:#0284c7;">❓ "What are these?"</span><div style="font-size:52px;">📚📚</div><div class="fd" style="font-size:16px;color:#64748b;">2 books → ?</div><span class="qc fd" style="background:#0284c7;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#10b981;" data-ans="It's a pencil!" data-col="#10b981" onclick="revQC(this)"><span style="font-size:13px;font-weight:900;color:#059669;">❓ "What's this?"</span><div style="font-size:52px;">✏️</div><div class="fd" style="font-size:16px;color:#64748b;">1 pencil → ?</div><span class="qc fd" style="background:#10b981;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
       </div>
     </section>
 
@@ -292,7 +292,9 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
         <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>Hi! How are you?</span></div>
         <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>I'm fine, thanks! How about you?</span></div>
         <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>I'm fine also!</span></div>
-        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'col1')">________</button><span class="blank-sub">colour</span></span> bag! &nbsp; 1. This is a <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'a')">________</button><span class="blank-sub">1 item</span></span> &nbsp; 2. This is an <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'an')">________</button><span class="blank-sub">vowel</span></span> &nbsp; 3. These are <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'pl')">________</button><span class="blank-sub">2+ items</span></span></span></div>
+        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'col1')">________</button><span class="blank-sub">colour</span></span> bag! Inside the bag:</span></div>
+        <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span><b>"What's this?"</b> &nbsp;→&nbsp; <b style="color:#0284c7;">C:</b> 1. This is a <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'a')">________</button><span class="blank-sub">1 item</span></span> &nbsp; 2. This is an <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'an')">________</button><span class="blank-sub">vowel</span></span></span></div>
+        <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span><b>"What are these?"</b> &nbsp;→&nbsp; <b style="color:#0284c7;">C:</b> 3. These are <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'pl')">________</button><span class="blank-sub">2+ items</span></span></span></div>
         <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Hey, that's my <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'col2')">________</button><span class="blank-sub">colour</span></span> bag! &nbsp; <b>Put the</b> <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'put')">________</button><span class="blank-sub">item</span></span> <b>IN the bag, please!</b></span></div>
         <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Yes! Here you are!</span></div>
         <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Thank you!</span></div>
@@ -315,7 +317,7 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
         <div style="display:flex;align-items:center;gap:10px;">
           <span id="ws-icon" style="font-size:36px;">📏</span>
           <div>
-            <div style="font-size:10.5px;font-weight:900;color:#4f46e5;">BUILD COMBOS IN 30s!</div>
+            <div id="ws-q" style="font-size:11.5px;font-weight:900;color:#4f46e5;">❓ "What's this?"</div>
             <div id="ws-prompt" class="fd" style="font-size:19px;font-weight:800;color:#1e1b4b;">1 ruler</div>
           </div>
           <span id="ws-feedback" class="fd" style="font-weight:800;font-size:14px;color:#059669;"></span>
@@ -588,7 +590,7 @@ function toggleRush30() {
   }
 }
 function resetRush30() { clearInterval(rushIv); rushIv = null; rushS = 30; document.getElementById('rush-disp').textContent = '00:30'; document.getElementById('rush-btn').textContent = 'Start 30s'; scores = {1:0,2:0}; document.getElementById('t1-sc').textContent = '0'; document.getElementById('t2-sc').textContent = '0'; loadBuilderQ(); }
-function loadBuilderQ() { const q = wsQs[wsIdx]; document.getElementById('ws-icon').textContent = q.ico; document.getElementById('ws-prompt').textContent = q.lbl; clearBuilder(); }
+function loadBuilderQ() { const q = wsQs[wsIdx]; document.getElementById('ws-icon').textContent = q.ico; document.getElementById('ws-prompt').textContent = q.lbl; document.getElementById('ws-q').textContent = q.art === '— (none)' ? '❓ "What are these?"' : '❓ "What\'s this?"'; clearBuilder(); }
 function dragChip(ev, el) { ev.dataTransfer.setData('text/plain', JSON.stringify({slotIdx: Number(el.dataset.slot), val: el.dataset.val})); }
 function placeChip(el) { placePiece(Number(el.dataset.slot), el.dataset.val); }
 function allowDrop(ev, el) { ev.preventDefault(); el.classList.add('over'); }
