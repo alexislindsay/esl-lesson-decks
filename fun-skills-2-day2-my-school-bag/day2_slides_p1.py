@@ -83,13 +83,14 @@ def build_day2_slides_p1() -> str:
       </div>
       <div class="g2">
         <div id="left-half" class="card" style="background:#fef3c7;border-color:#f59e0b;gap:10px;">
-          <span class="fd" style="background:#f59e0b;color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;">⬅️ LEFT HALF ASKS</span>
-          <div class="fd" style="background:#fff;border:2px solid #f59e0b;border-radius:14px;padding:10px 14px;font-size:22px;font-weight:800;">"Hello, hello! How are you today?"</div>
-          <div class="fd" style="background:#fde68a;border:2px solid #d97706;border-radius:14px;padding:6px 14px;font-size:20px;font-weight:800;">"Fine also!" 😄</div>
+          <span class="fd" style="background:#f59e0b;color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;">⬅️ LEFT HALF OF ROOM</span>
+          <div class="fd" style="background:#fff;border:2px solid #f59e0b;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#d97706;">1.</span> "Hello, hello! How are you today?"</div>
+          <div class="fd" style="background:#fde68a;border:2px solid #d97706;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#92400e;">3.</span> "Fine also! How's the weather today?"</div>
         </div>
         <div id="right-half" class="card" style="background:#e0f2fe;border-color:#0284c7;gap:10px;">
-          <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;">RIGHT HALF ANSWERS ➡️</span>
-          <div class="fd" style="background:#fff;border:2px solid #0284c7;border-radius:14px;padding:12px 14px;font-size:22px;font-weight:800;">"I'm fine, thanks! How about you?"</div>
+          <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;">RIGHT HALF OF ROOM ➡️</span>
+          <div class="fd" style="background:#fff;border:2px solid #0284c7;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#0284c7;">2.</span> "Hello! I'm fine, thanks! How about you?"</div>
+          <div class="fd" style="background:#bae6fd;border:2px solid #0284c7;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#0369a1;">4.</span> "The weather today is <u class="w-fill" style="color:#0f172a;">[weather]</u>!"</div>
         </div>
       </div>
       <div style="text-align:center;"><button onclick="swapSides()" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:17px;padding:8px 24px;border-radius:14px;">🔄 Swap Sides!</button></div>

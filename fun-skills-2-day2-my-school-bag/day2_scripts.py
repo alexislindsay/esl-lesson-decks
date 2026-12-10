@@ -99,7 +99,13 @@ function resetTimer() { clearInterval(mainIv); mainIv = null; remS = totS; const
 /* Slide 2-5 Helpers */
 const dates = ['Friday, 11 December', 'Monday, 14 December', 'Wednesday, 16 December']; let dIdx = 0, swapped = false;
 function cycleDate() { dIdx = (dIdx + 1) % dates.length; document.getElementById('date-text').textContent = dates[dIdx]; }
-function setWeather(b) { document.querySelectorAll('.wbtn').forEach(x => x.classList.remove('on')); b.classList.add('on'); playDing(); }
+function setWeather(b) {
+  document.querySelectorAll('.wbtn').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  const word = (b.querySelector('.fd')?.textContent || 'sunny').toLowerCase();
+  document.querySelectorAll('.w-fill').forEach(el => el.textContent = word);
+  playDing();
+}
 function swapSides() {
   swapped = !swapped;
   const L = document.getElementById('left-half'), R = document.getElementById('right-half');
