@@ -20,8 +20,8 @@ def _draw_unified_page(page):
     page.insert_text((m + 12, 35), "CLASS IV C  •  MY SCHOOL BAG (SKIT & READING CHECK-UP)", fontsize=13.5, fontname="hebo", color=BLACK)
     page.insert_text((m + 12, 50), "Name: ___________________________     Group: _____     Date: Friday, 11 December", fontsize=9.5, fontname="hebo", color=DARK)
 
-    # --- SECTION 1: GROUP SKIT (WITH "WHAT'S THIS?" & "WHAT ARE THESE?") ---
-    y = 73
+    # --- SECTION 1: GROUP SKIT (EVERY SPEAKER BOLDED ON THEIR OWN LINE!) ---
+    y = 71
     page.insert_text((m + 12, y), "1. GROUP SKIT: \"THAT'S MY BAG!\"   (A: _______  B: _______  C: _______  D: _______)", fontsize=10, fontname="hebo", color=BLACK)
     page.draw_line((m + 10, y + 5), (A4_W - m - 10, y + 5), color=LINE, width=0.8)
 
@@ -30,31 +30,35 @@ def _draw_unified_page(page):
         ("B:", "Hi! How are you?"),
         ("A:", "I'm fine, thanks! How about you?"),
         ("B:", "I'm fine also!"),
-        ("C:", "Look! I've got a ______________ bag! Inside the bag:"),
-        ("A:", "What's this?    ->    C:  1. This is a _____________.    2. This is an _____________."),
-        ("B:", "What are these?    ->    C:  3. These are ________________________."),
-        ("D:", "Hey! That's my ______________ bag!  Put the ________________ IN the bag, please!"),
-        ("C:", "Yes! Here you are!       D: Thank you!       ALL: Goodbye! (Wave!)"),
+        ("C:", "Look! I've got a ______________ bag!"),
+        ("A:", "What's this inside the bag?"),
+        ("C:", "This is a ______________.   This is an ______________.   What are these?"),
+        ("D:", "These are ______________!   Hey, that's my ______________ bag!"),
+        ("", "Put the ______________ IN the bag, please!"),
+        ("C:", "Yes! Here you are!"),
+        ("D:", "Thank you!"),
+        ("ALL:", "Goodbye!  (Wave!)"),
     ]
-    y += 19
+    y += 18
     for idx, (spk, txt) in enumerate(lines):
-        page.insert_text((m + 12, y), spk, fontsize=10.5, fontname="hebo", color=BLACK)
-        page.insert_text((m + 38, y), txt, fontsize=10.5, fontname="helv", color=DARK)
+        if spk:
+            page.insert_text((m + 12, y), spk, fontsize=10.3, fontname="hebo", color=BLACK)
+        page.insert_text((m + 42, y), txt, fontsize=10.3, fontname="helv", color=DARK)
         if idx == 4:
-            page.insert_text((m + 140, y + 7.5), "colour", fontsize=7.2, fontname="hebi", color=GRAY)
-            y += 22
+            page.insert_text((m + 144, y + 7.2), "colour", fontsize=7.2, fontname="hebi", color=GRAY)
+            y += 20
         elif idx == 7:
-            page.insert_text((m + 132, y + 7.5), "colour", fontsize=7.2, fontname="hebi", color=GRAY)
-            y += 22
+            page.insert_text((m + 294, y + 7.2), "colour", fontsize=7.2, fontname="hebi", color=GRAY)
+            y += 20
         else:
-            y += 17.5
+            y += 15.8
 
     wb = fitz.Rect(m + 10, y + 1, A4_W - m - 10, y + 29)
     page.draw_rect(wb, color=BLACK, fill=PALE, width=0.9)
     page.insert_text((m + 18, y + 12.5), "WORD BANK  •  Colours: red, blue, green, yellow, pink, purple, orange, black", fontsize=8.2, fontname="hebo", color=BLACK)
     page.insert_text((m + 18, y + 24), "Items: book • pen • pencil • ruler • notebook • crayon • eraser • pencil case • desk • chair", fontsize=8.2, fontname="helv", color=DARK)
 
-    div_y = y + 38
+    div_y = y + 36
     page.draw_line((m, div_y), (A4_W - m, div_y), color=BLACK, width=1.4)
 
     # --- SECTION 2: 2-COLUMN READ & MATCH (3 SINGULAR + 3 PLURAL) ---

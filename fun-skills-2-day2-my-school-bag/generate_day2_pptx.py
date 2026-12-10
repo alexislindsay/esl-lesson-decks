@@ -148,14 +148,19 @@ def main():
     _hdr(s, "HOUR 1  •  STEP 5  •  14 MIN", "Story Read-Along: \"That's My Bag!\"", "Follow along on your printed B&W half-sheet script!")
     _pic(s, "books2", 11.20, 0.35, h=1.35)
     script = (
-        "A: Hi!     B: Hi! How are you?     A: I'm fine, thanks! How about you?     B: I'm fine also!\n"
-        "C: Look! I've got a ________ (colour) bag! Inside the bag:\n"
-        "A: \"What's this?\"  ->  C: 1. This is a _____.   2. This is an _____.\n"
-        "B: \"What are these?\"  ->  C: 3. These are _____.\n"
-        "D: Hey, that's my ________ (colour) bag!  Put the ________ IN the bag, please!\n"
-        "C: Yes! Here you are!     |     D: Thank you!     |     ALL: Goodbye!"
+        "A: Hi!\n"
+        "B: Hi! How are you?\n"
+        "A: I'm fine, thanks! How about you?\n"
+        "B: I'm fine also!\n"
+        "C: Look! I've got a ________ (colour) bag!\n"
+        "A: What's this inside the bag?\n"
+        "C: This is a ________.  This is an ________.  What are these?\n"
+        "D: These are ________!  Hey, that's my ________ (colour) bag!  Put the ________ IN the bag, please!\n"
+        "C: Yes! Here you are!\n"
+        "D: Thank you!\n"
+        "ALL: Goodbye!"
     )
-    _box(s, 0.55, 2.00, 12.23, 5.05, fill=WHITE, border=INDIGO, text=script, pt=20, col=NAVY, align=PP_ALIGN.LEFT)
+    _box(s, 0.55, 1.95, 12.23, 5.15, fill=WHITE, border=INDIGO, text=script, pt=17.5, col=NAVY, align=PP_ALIGN.LEFT)
 
     # SLIDE 7: 30-Second Team Combo Builder Game!
     s = prs.slides.add_slide(b); _bg(s)

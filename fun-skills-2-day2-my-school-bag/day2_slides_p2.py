@@ -59,15 +59,15 @@ def build_day2_slides_p2() -> str:
         <h2 style="font-size:21px;color:#0c4a6e;">📖 "That's My Bag!" — Tap Any Blank to Fill!</h2>
         <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:10px;">Matches Printed Half-Sheet!</span>
       </div>
-      <div class="card" style="flex:1;align-items:stretch;text-align:left;justify-content:space-between;padding:8px 18px;border-color:#a5b4fc;gap:2px;">
+      <div class="card" style="flex:1;align-items:stretch;text-align:left;justify-content:space-between;padding:7px 18px;border-color:#a5b4fc;gap:1px;">
         <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>Hi!</span></div>
         <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>Hi! How are you?</span></div>
         <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>I'm fine, thanks! How about you?</span></div>
         <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>I'm fine also!</span></div>
-        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a {_blank('col1','colour')} bag! Inside the bag:</span></div>
-        <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span><b>"What's this?"</b> &nbsp;→&nbsp; <b style="color:#0284c7;">C:</b> 1. This is a {_blank('a','1 item')} &nbsp; 2. This is an {_blank('an','vowel')}</span></div>
-        <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span><b>"What are these?"</b> &nbsp;→&nbsp; <b style="color:#0284c7;">C:</b> 3. These are {_blank('pl','2+ items')}</span></div>
-        <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Hey, that's my {_blank('col2','colour')} bag! &nbsp; <b>Put the</b> {_blank('put','item')} <b>IN the bag, please!</b></span></div>
+        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a {_blank('col1','colour')} bag!</span></div>
+        <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span><b>What's this inside the bag?</b></span></div>
+        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>This is a {_blank('a','1 item')}. &nbsp; This is an {_blank('an','vowel')}. &nbsp; <b>What are these?</b></span></div>
+        <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>These are {_blank('pl','2+ items')}! &nbsp; Hey, that's my {_blank('col2','colour')} bag! &nbsp; <b>Put the</b> {_blank('put','item')} <b>IN the bag, please!</b></span></div>
         <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Yes! Here you are!</span></div>
         <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Thank you!</span></div>
         <div class="script-line"><span class="spk" style="color:#4f46e5;">ALL:</span><span>Goodbye! 👋</span></div>
