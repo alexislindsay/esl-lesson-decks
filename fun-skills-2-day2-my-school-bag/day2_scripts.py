@@ -113,7 +113,8 @@ function swapSides() {
   L.innerHTML = R.innerHTML; L.style.background = R.style.background; L.style.borderColor = R.style.borderColor;
   R.innerHTML = tmp; R.style.background = tmpBg; R.style.borderColor = tmpBd; playDing();
 }
-function litVocab(b) { document.querySelectorAll('.v-card').forEach(x => x.classList.remove('lit')); b.classList.add('lit'); playDing(); }
+function flipVocab(b) { b.classList.toggle('flipped'); playDing(); }
+function flipAllVocab(show) { document.querySelectorAll('.flip-card').forEach(x => x.classList.toggle('flipped', show)); playDing(); }
 function pulseHL(id) { ['hl-a','hl-an','hl-s'].forEach(x => document.getElementById(x).classList.remove('pulse-hl')); document.getElementById(id).classList.add('pulse-hl'); playDing(); }
 let d5 = 300, d5Iv = null;
 function toggleDraw5() { const b = document.getElementById('draw5-btn'); if (d5Iv) { clearInterval(d5Iv); d5Iv = null; b.textContent = 'Resume'; } else { b.textContent = 'Pause'; d5Iv = setInterval(() => { if (d5 > 0) { d5--; document.getElementById('draw5-disp').textContent = fmtMMSS(d5); } else { clearInterval(d5Iv); d5Iv = null; playDing(); } }, 1000); } }
@@ -123,7 +124,15 @@ const banks = { col1:['blue','red','green','pink','orange','purple'], col2:['blu
 const bSt = {};
 function cycleBlank(btn, k) { bSt[k] = ((bSt[k] ?? -1) + 1) % banks[k].length; btn.textContent = banks[k][bSt[k]]; playDing(); }
 function setGTab(n) { [1,2,3].forEach(i => { document.getElementById(`gp${i}`).style.display = i===n?'grid':'none'; document.getElementById(`gt${i}`).classList.toggle('on', i===n); }); }
-function revQC(b, txt) { b.querySelector('.qc').textContent = `✅ ${txt}`; playDing(); }
+function revQC(b) {
+  const pill = b.querySelector('.qc');
+  const shown = b.dataset.shown === '1';
+  b.dataset.shown = shown ? '0' : '1';
+  pill.textContent = shown ? '👆 Tap' : `✅ ${b.dataset.ans}`;
+  pill.style.background = shown ? b.dataset.col : '#10b981';
+  b.style.background = shown ? '#fff' : '#ecfdf5';
+  playDing();
+}
 
 /* Slide 6 Team Match */
 let team = 1, scores = {1:0,2:0}, selL = null;
@@ -161,7 +170,8 @@ function loadBuilderQ() {
   document.getElementById('ws-prompt').textContent = q.lbl;
   clearBuilder();
 }
-function dragChip(ev, slotIdx, val) { ev.dataTransfer.setData('text/plain', JSON.stringify({slotIdx, val})); }
+function dragChip(ev, el) { ev.dataTransfer.setData('text/plain', JSON.stringify({slotIdx: Number(el.dataset.slot), val: el.dataset.val})); }
+function placeChip(el) { placePiece(Number(el.dataset.slot), el.dataset.val); }
 function allowDrop(ev, el) { ev.preventDefault(); el.classList.add('over'); }
 function leaveDrop(el) { el.classList.remove('over'); }
 function dropChip(ev, targetSlot) {

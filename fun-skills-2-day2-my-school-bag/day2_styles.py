@@ -68,11 +68,15 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
 .m-left.sel { border-color: #4f46e5; background: #eef2ff; box-shadow: 0 0 0 3px rgba(79,70,229,.35); }
 .m-left.ok { border-color: #10b981; background: #d1fae5; color: #064e3b; }
 
-/* Slide 3: Quick Vocab Refresher Cards (Matches Day 1 Meet My School Bag!) */
+/* Slide 3: 3D Flip Flashcards (Picture Front -> Tap to Flip -> Picture + Word Back!) */
 .v-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 10px; flex: 1; min-height: 0; }
-.v-card { background: #fff; border: 3px solid #f59e0b; border-radius: 18px; padding: 8px 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--fd); font-weight: 800; font-size: clamp(19px, 2.2vw, 26px); color: #0f172a; box-shadow: 0 3px 8px rgba(0,0,0,.06); }
-.v-card.lit { background: #fef3c7; border-color: #d97706; transform: scale(1.04); box-shadow: 0 0 0 4px rgba(245,158,11,.35); }
-.v-art { font-size: 13px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-left: auto; }
+.flip-card { background: transparent; padding: 0; perspective: 900px; width: 100%; height: 100%; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform .48s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 4px 10px rgba(0,0,0,.08); }
+.flip-front { background: #fff; border: 3.5px solid #f59e0b; flex-direction: column; gap: 2px; }
+.flip-back { background: #fef3c7; border: 3.5px solid #10b981; transform: rotateY(180deg); font-family: var(--fd); font-weight: 800; font-size: clamp(19px, 2.2vw, 26px); color: #064e3b; }
+.talk-svg { width: 88px; height: 64px; flex-shrink: 0; }
 
 /* Slide 9: Drag-and-Drop + Tap Sentence Builder */
 .builder-top { display: flex; align-items: center; justify-content: space-between; background: #eef2ff; border: 3px solid #818cf8; border-radius: 16px; padding: 8px 14px; gap: 10px; }

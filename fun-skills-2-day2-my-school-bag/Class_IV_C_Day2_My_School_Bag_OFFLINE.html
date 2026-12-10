@@ -72,11 +72,15 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
 .m-left.sel { border-color: #4f46e5; background: #eef2ff; box-shadow: 0 0 0 3px rgba(79,70,229,.35); }
 .m-left.ok { border-color: #10b981; background: #d1fae5; color: #064e3b; }
 
-/* Slide 3: Quick Vocab Refresher Cards (Matches Day 1 Meet My School Bag!) */
+/* Slide 3: 3D Flip Flashcards (Picture Front -> Tap to Flip -> Picture + Word Back!) */
 .v-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 10px; flex: 1; min-height: 0; }
-.v-card { background: #fff; border: 3px solid #f59e0b; border-radius: 18px; padding: 8px 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--fd); font-weight: 800; font-size: clamp(19px, 2.2vw, 26px); color: #0f172a; box-shadow: 0 3px 8px rgba(0,0,0,.06); }
-.v-card.lit { background: #fef3c7; border-color: #d97706; transform: scale(1.04); box-shadow: 0 0 0 4px rgba(245,158,11,.35); }
-.v-art { font-size: 13px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-left: auto; }
+.flip-card { background: transparent; padding: 0; perspective: 900px; width: 100%; height: 100%; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform .48s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 4px 10px rgba(0,0,0,.08); }
+.flip-front { background: #fff; border: 3.5px solid #f59e0b; flex-direction: column; gap: 2px; }
+.flip-back { background: #fef3c7; border: 3.5px solid #10b981; transform: rotateY(180deg); font-family: var(--fd); font-weight: 800; font-size: clamp(19px, 2.2vw, 26px); color: #064e3b; }
+.talk-svg { width: 88px; height: 64px; flex-shrink: 0; }
 
 /* Slide 9: Drag-and-Drop + Tap Sentence Builder */
 .builder-top { display: flex; align-items: center; justify-content: space-between; background: #eef2ff; border: 3px solid #818cf8; border-radius: 16px; padding: 8px 14px; gap: 10px; }
@@ -171,33 +175,42 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
         <div style="background:#f0f9ff;border:3px solid #bae6fd;border-radius:16px;padding:6px;display:flex;gap:6px;"><button class="wbtn" onclick="setWeather(this)"><span style="font-size:24px;">☀️</span><span class="fd" style="font-size:12px;font-weight:800;">Sunny</span></button><button class="wbtn" onclick="setWeather(this)"><span style="font-size:24px;">⛅</span><span class="fd" style="font-size:12px;font-weight:800;">Cloudy</span></button><button class="wbtn" onclick="setWeather(this)"><span style="font-size:24px;">🌧️</span><span class="fd" style="font-size:12px;font-weight:800;">Rainy</span></button><button class="wbtn" onclick="setWeather(this)"><span style="font-size:24px;">💨</span><span class="fd" style="font-size:12px;font-weight:800;">Windy</span></button><button class="wbtn" onclick="setWeather(this)"><span style="font-size:24px;">❄️</span><span class="fd" style="font-size:12px;font-weight:800;">Cold</span></button></div>
       </div>
       <div class="g2">
-        <div id="left-half" class="card" style="background:#fef3c7;border-color:#f59e0b;gap:10px;">
-          <span class="fd" style="background:#f59e0b;color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;">⬅️ LEFT HALF OF ROOM</span>
+        <div id="left-half" class="card" style="background:#fef3c7;border-color:#f59e0b;gap:8px;padding:10px 14px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;">
+            <span class="fd" style="background:#f59e0b;color:#fff;font-weight:900;font-size:18px;padding:4px 12px;border-radius:999px;">⬅️ A</span>
+            <svg class="talk-svg" viewBox="0 0 130 92" aria-hidden="true"><g><path d="M22 86 C22 68 32 62 40 60 L40 53 C30 50 24 41 24 30 C24 15 36 6 51 6 C65 6 75 16 75 29 L80 35 C81 37 79 39 76 39 L74 39 L74 44 L66 46 L74 49 L73 54 C72 58 66 60 58 60 L58 62 C68 65 76 72 76 86 Z" fill="#d97706" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/><line x1="88" y1="32" x2="114" y2="20" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/><line x1="90" y1="45" x2="120" y2="45" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/><line x1="88" y1="58" x2="114" y2="70" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/></g></svg>
+          </div>
           <div class="fd" style="background:#fff;border:2px solid #f59e0b;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#d97706;">1.</span> "Hello, hello! How are you today?"</div>
           <div class="fd" style="background:#fde68a;border:2px solid #d97706;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#92400e;">3.</span> "Fine also! How's the weather today?"</div>
         </div>
-        <div id="right-half" class="card" style="background:#e0f2fe;border-color:#0284c7;gap:10px;">
-          <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;">RIGHT HALF OF ROOM ➡️</span>
+        <div id="right-half" class="card" style="background:#e0f2fe;border-color:#0284c7;gap:8px;padding:10px 14px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;">
+            <svg class="talk-svg" viewBox="0 0 130 92" aria-hidden="true"><g transform="translate(130,0) scale(-1,1)"><path d="M22 86 C22 68 32 62 40 60 L40 53 C30 50 24 41 24 30 C24 15 36 6 51 6 C65 6 75 16 75 29 L80 35 C81 37 79 39 76 39 L74 39 L74 44 L66 46 L74 49 L73 54 C72 58 66 60 58 60 L58 62 C68 65 76 72 76 86 Z" fill="#0284c7" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/><line x1="88" y1="32" x2="114" y2="20" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/><line x1="90" y1="45" x2="120" y2="45" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/><line x1="88" y1="58" x2="114" y2="70" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/></g></svg>
+            <span class="fd" style="background:#0284c7;color:#fff;font-weight:900;font-size:18px;padding:4px 12px;border-radius:999px;">B ➡️</span>
+          </div>
           <div class="fd" style="background:#fff;border:2px solid #0284c7;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#0284c7;">2.</span> "Hi, hello! I'm fine, thanks! How about you?"</div>
           <div class="fd" style="background:#bae6fd;border:2px solid #0284c7;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#0369a1;">4.</span> "The weather today is <u class="w-fill" style="color:#0f172a;">[weather]</u>!"</div>
         </div>
       </div>
-      <div style="text-align:center;"><button onclick="swapSides()" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:17px;padding:8px 24px;border-radius:14px;">🔄 Swap Sides!</button></div>
+      <div style="text-align:center;"><button onclick="swapSides()" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:17px;padding:7px 22px;border-radius:14px;">🔄 Swap!</button></div>
     </section>
 
-    <!-- SLIDE 3: QUICK VOCABULARY REFRESHER (2-3 MIN FLASH!) -->
+    <!-- SLIDE 3: QUICK VOCABULARY FLIP-CARD FLASH (PICTURE -> TAP -> WORD!) -->
     <section class="slide" data-step="2. Quick Vocab Flash: My School Bag!" data-target="Hour 1 · 3 min">
       <div class="banner" style="background:#fef3c7;border-color:#f59e0b;">
         <div style="display:flex;align-items:center;gap:10px;">
           <span style="font-size:32px;">🎒</span>
           <div>
-            <h2 style="font-size:23px;color:#78350f;">Quick Flash: Meet My School Bag!</h2>
-            <p style="font-size:12.5px;font-weight:800;color:#92400e;">Listen, repeat &amp; hold up YOUR item! (Tap any card to spotlight)</p>
+            <h2 style="font-size:22px;color:#78350f;">Quick Flash: What's in the Bag?</h2>
+            <p style="font-size:12.5px;font-weight:800;color:#92400e;">Say the word first → tap the card to flip &amp; check!</p>
           </div>
         </div>
-        <span class="fd" style="background:#f59e0b;color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:10px;">⚡ Fast 2–3 min review!</span>
+        <div style="display:flex;gap:6px;">
+          <button onclick="flipAllVocab(true)" class="fd" style="background:#10b981;color:#fff;font-weight:800;font-size:12.5px;padding:5px 11px;border-radius:9px;">👁️ Flip All</button>
+          <button onclick="flipAllVocab(false)" class="fd" style="background:#fff;border:2px solid #f59e0b;color:#78350f;font-weight:800;font-size:12.5px;padding:5px 11px;border-radius:9px;">↺ Reset</button>
+        </div>
       </div>
-      <div class="v-grid"><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">📖</span><span>book</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">🖊️</span><span>pen</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">✏️</span><span>pencil</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">🧼</span><span>rubber / eraser</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">📏</span><span>ruler</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">🖍️</span><span>crayon</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">📓</span><span>notebook</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">👝</span><span>pencil case</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">🎒</span><span>bag</span></button></div>
+      <div class="v-grid"><button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner"><div class="flip-face flip-front"><span style="font-size:clamp(42px,6.2vh,56px);line-height:1;">📖</span><span style="font-size:11px;font-weight:900;color:#d97706;">👆 Tap</span></div><div class="flip-face flip-back"><span style="font-size:clamp(30px,4.5vh,40px);">📖</span><span>book</span></div></div></button><button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner"><div class="flip-face flip-front"><span style="font-size:clamp(42px,6.2vh,56px);line-height:1;">🖊️</span><span style="font-size:11px;font-weight:900;color:#d97706;">👆 Tap</span></div><div class="flip-face flip-back"><span style="font-size:clamp(30px,4.5vh,40px);">🖊️</span><span>pen</span></div></div></button><button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner"><div class="flip-face flip-front"><span style="font-size:clamp(42px,6.2vh,56px);line-height:1;">✏️</span><span style="font-size:11px;font-weight:900;color:#d97706;">👆 Tap</span></div><div class="flip-face flip-back"><span style="font-size:clamp(30px,4.5vh,40px);">✏️</span><span>pencil</span></div></div></button><button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner"><div class="flip-face flip-front"><span style="font-size:clamp(42px,6.2vh,56px);line-height:1;">🧼</span><span style="font-size:11px;font-weight:900;color:#d97706;">👆 Tap</span></div><div class="flip-face flip-back"><span style="font-size:clamp(30px,4.5vh,40px);">🧼</span><span>rubber / eraser</span></div></div></button><button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner"><div class="flip-face flip-front"><span style="font-size:clamp(42px,6.2vh,56px);line-height:1;">📏</span><span style="font-size:11px;font-weight:900;color:#d97706;">👆 Tap</span></div><div class="flip-face flip-back"><span style="font-size:clamp(30px,4.5vh,40px);">📏</span><span>ruler</span></div></div></button><button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner"><div class="flip-face flip-front"><span style="font-size:clamp(42px,6.2vh,56px);line-height:1;">🖍️</span><span style="font-size:11px;font-weight:900;color:#d97706;">👆 Tap</span></div><div class="flip-face flip-back"><span style="font-size:clamp(30px,4.5vh,40px);">🖍️</span><span>crayon</span></div></div></button><button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner"><div class="flip-face flip-front"><span style="font-size:clamp(42px,6.2vh,56px);line-height:1;">📓</span><span style="font-size:11px;font-weight:900;color:#d97706;">👆 Tap</span></div><div class="flip-face flip-back"><span style="font-size:clamp(30px,4.5vh,40px);">📓</span><span>notebook</span></div></div></button><button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner"><div class="flip-face flip-front"><span style="font-size:clamp(42px,6.2vh,56px);line-height:1;">👝</span><span style="font-size:11px;font-weight:900;color:#d97706;">👆 Tap</span></div><div class="flip-face flip-back"><span style="font-size:clamp(30px,4.5vh,40px);">👝</span><span>pencil case</span></div></div></button><button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner"><div class="flip-face flip-front"><span style="font-size:clamp(42px,6.2vh,56px);line-height:1;">🎒</span><span style="font-size:11px;font-weight:900;color:#d97706;">👆 Tap</span></div><div class="flip-face flip-back"><span style="font-size:clamp(30px,4.5vh,40px);">🎒</span><span>bag</span></div></div></button></div>
     </section>
 
     <!-- SLIDE 4: GRAMMAR FIRST! (a vs. an & 1 vs. 2+ BEFORE CHECKING DRAWINGS!) -->
@@ -224,9 +237,9 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
         <div class="card" style="background:#f0f9ff;border-color:#0284c7;"><span class="fd" style="background:#0284c7;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">🖐️ 2+ THINGS (Plural -s!)</span><div style="font-size:56px;">🖍️🖍️🖍️</div><div class="fd" style="background:#fff;border:2px solid #0284c7;border-radius:14px;padding:10px 18px;font-size:23px;font-weight:800;">These are crayon<u>s</u>.<br/>They're crayon<u>s</u>.</div></div>
       </div>
       <div id="gp3" class="g3" style="display:none;">
-        <button class="card" style="border-color:#ec4899;" onclick="revQC(this,'It's an eraser!')"><div style="font-size:56px;">🧼</div><div class="fd" style="font-size:17px;color:#64748b;">1 eraser → ?</div><span class="qc fd" style="background:#ec4899;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
-        <button class="card" style="border-color:#0284c7;" onclick="revQC(this,'They're books!')"><div style="font-size:56px;">📚📚</div><div class="fd" style="font-size:17px;color:#64748b;">2 books → ?</div><span class="qc fd" style="background:#0284c7;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
-        <button class="card" style="border-color:#10b981;" onclick="revQC(this,'It's a pencil!')"><div style="font-size:56px;">✏️</div><div class="fd" style="font-size:17px;color:#64748b;">1 pencil → ?</div><span class="qc fd" style="background:#10b981;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#ec4899;" data-ans="It's an eraser!" data-col="#ec4899" onclick="revQC(this)"><div style="font-size:56px;">🧼</div><div class="fd" style="font-size:17px;color:#64748b;">1 eraser → ?</div><span class="qc fd" style="background:#ec4899;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#0284c7;" data-ans="They're books!" data-col="#0284c7" onclick="revQC(this)"><div style="font-size:56px;">📚📚</div><div class="fd" style="font-size:17px;color:#64748b;">2 books → ?</div><span class="qc fd" style="background:#0284c7;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#10b981;" data-ans="It's a pencil!" data-col="#10b981" onclick="revQC(this)"><div style="font-size:56px;">✏️</div><div class="fd" style="font-size:17px;color:#64748b;">1 pencil → ?</div><span class="qc fd" style="background:#10b981;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
       </div>
     </section>
 
@@ -375,9 +388,9 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
 
       <!-- 3 Component Banks (Draggable AND Tappable!) -->
       <div class="bank-row">
-        <div class="bank-col" style="border-color:#818cf8;"><div style="font-size:11px;font-weight:900;color:#4f46e5;text-align:center;">STARTERS</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,0,'This is')" onclick="placePiece(0,'This is')">This is</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,0,'These are')" onclick="placePiece(0,'These are')">These are</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,0,'It's')" onclick="placePiece(0,'It's')">It's</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,0,'They're')" onclick="placePiece(0,'They're')">They're</div></div>
-        <div class="bank-col" style="border-color:#f472b6;"><div style="font-size:11px;font-weight:900;color:#db2777;text-align:center;">ARTICLES</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,1,'a')" onclick="placePiece(1,'a')">a</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,1,'an')" onclick="placePiece(1,'an')">an</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,1,'— (none)')" onclick="placePiece(1,'— (none)')">— (none)</div></div>
-        <div class="bank-col" style="border-color:#34d399;"><div style="font-size:11px;font-weight:900;color:#059669;text-align:center;">OBJECTS</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><div class="drag-chip" draggable="true" ondragstart="dragChip(event,2,'ruler.')" onclick="placePiece(2,'ruler.')">ruler.</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,2,'eraser.')" onclick="placePiece(2,'eraser.')">eraser.</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,2,'crayons.')" onclick="placePiece(2,'crayons.')">crayons.</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,2,'pencil.')" onclick="placePiece(2,'pencil.')">pencil.</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,2,'books.')" onclick="placePiece(2,'books.')">books.</div><div class="drag-chip" draggable="true" ondragstart="dragChip(event,2,'apple.')" onclick="placePiece(2,'apple.')">apple.</div></div></div>
+        <div class="bank-col" style="border-color:#818cf8;"><div style="font-size:11px;font-weight:900;color:#4f46e5;text-align:center;">STARTERS</div><div class="drag-chip" draggable="true" data-slot="0" data-val="This is" ondragstart="dragChip(event,this)" onclick="placeChip(this)">This is</div><div class="drag-chip" draggable="true" data-slot="0" data-val="These are" ondragstart="dragChip(event,this)" onclick="placeChip(this)">These are</div><div class="drag-chip" draggable="true" data-slot="0" data-val="It's" ondragstart="dragChip(event,this)" onclick="placeChip(this)">It's</div><div class="drag-chip" draggable="true" data-slot="0" data-val="They're" ondragstart="dragChip(event,this)" onclick="placeChip(this)">They're</div></div>
+        <div class="bank-col" style="border-color:#f472b6;"><div style="font-size:11px;font-weight:900;color:#db2777;text-align:center;">ARTICLES</div><div class="drag-chip" draggable="true" data-slot="1" data-val="a" ondragstart="dragChip(event,this)" onclick="placeChip(this)">a</div><div class="drag-chip" draggable="true" data-slot="1" data-val="an" ondragstart="dragChip(event,this)" onclick="placeChip(this)">an</div><div class="drag-chip" draggable="true" data-slot="1" data-val="— (none)" ondragstart="dragChip(event,this)" onclick="placeChip(this)">— (none)</div></div>
+        <div class="bank-col" style="border-color:#34d399;"><div style="font-size:11px;font-weight:900;color:#059669;text-align:center;">OBJECTS</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><div class="drag-chip" draggable="true" data-slot="2" data-val="ruler." ondragstart="dragChip(event,this)" onclick="placeChip(this)">ruler.</div><div class="drag-chip" draggable="true" data-slot="2" data-val="eraser." ondragstart="dragChip(event,this)" onclick="placeChip(this)">eraser.</div><div class="drag-chip" draggable="true" data-slot="2" data-val="crayons." ondragstart="dragChip(event,this)" onclick="placeChip(this)">crayons.</div><div class="drag-chip" draggable="true" data-slot="2" data-val="pencil." ondragstart="dragChip(event,this)" onclick="placeChip(this)">pencil.</div><div class="drag-chip" draggable="true" data-slot="2" data-val="books." ondragstart="dragChip(event,this)" onclick="placeChip(this)">books.</div><div class="drag-chip" draggable="true" data-slot="2" data-val="apple." ondragstart="dragChip(event,this)" onclick="placeChip(this)">apple.</div></div></div>
       </div>
     </section>
 
@@ -511,7 +524,8 @@ function swapSides() {
   L.innerHTML = R.innerHTML; L.style.background = R.style.background; L.style.borderColor = R.style.borderColor;
   R.innerHTML = tmp; R.style.background = tmpBg; R.style.borderColor = tmpBd; playDing();
 }
-function litVocab(b) { document.querySelectorAll('.v-card').forEach(x => x.classList.remove('lit')); b.classList.add('lit'); playDing(); }
+function flipVocab(b) { b.classList.toggle('flipped'); playDing(); }
+function flipAllVocab(show) { document.querySelectorAll('.flip-card').forEach(x => x.classList.toggle('flipped', show)); playDing(); }
 function pulseHL(id) { ['hl-a','hl-an','hl-s'].forEach(x => document.getElementById(x).classList.remove('pulse-hl')); document.getElementById(id).classList.add('pulse-hl'); playDing(); }
 let d5 = 300, d5Iv = null;
 function toggleDraw5() { const b = document.getElementById('draw5-btn'); if (d5Iv) { clearInterval(d5Iv); d5Iv = null; b.textContent = 'Resume'; } else { b.textContent = 'Pause'; d5Iv = setInterval(() => { if (d5 > 0) { d5--; document.getElementById('draw5-disp').textContent = fmtMMSS(d5); } else { clearInterval(d5Iv); d5Iv = null; playDing(); } }, 1000); } }
@@ -521,7 +535,15 @@ const banks = { col1:['blue','red','green','pink','orange','purple'], col2:['blu
 const bSt = {};
 function cycleBlank(btn, k) { bSt[k] = ((bSt[k] ?? -1) + 1) % banks[k].length; btn.textContent = banks[k][bSt[k]]; playDing(); }
 function setGTab(n) { [1,2,3].forEach(i => { document.getElementById(`gp${i}`).style.display = i===n?'grid':'none'; document.getElementById(`gt${i}`).classList.toggle('on', i===n); }); }
-function revQC(b, txt) { b.querySelector('.qc').textContent = `✅ ${txt}`; playDing(); }
+function revQC(b) {
+  const pill = b.querySelector('.qc');
+  const shown = b.dataset.shown === '1';
+  b.dataset.shown = shown ? '0' : '1';
+  pill.textContent = shown ? '👆 Tap' : `✅ ${b.dataset.ans}`;
+  pill.style.background = shown ? b.dataset.col : '#10b981';
+  b.style.background = shown ? '#fff' : '#ecfdf5';
+  playDing();
+}
 
 /* Slide 6 Team Match */
 let team = 1, scores = {1:0,2:0}, selL = null;
@@ -559,7 +581,8 @@ function loadBuilderQ() {
   document.getElementById('ws-prompt').textContent = q.lbl;
   clearBuilder();
 }
-function dragChip(ev, slotIdx, val) { ev.dataTransfer.setData('text/plain', JSON.stringify({slotIdx, val})); }
+function dragChip(ev, el) { ev.dataTransfer.setData('text/plain', JSON.stringify({slotIdx: Number(el.dataset.slot), val: el.dataset.val})); }
+function placeChip(el) { placePiece(Number(el.dataset.slot), el.dataset.val); }
 function allowDrop(ev, el) { ev.preventDefault(); el.classList.add('over'); }
 function leaveDrop(el) { el.classList.remove('over'); }
 function dropChip(ev, targetSlot) {

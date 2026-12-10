@@ -93,12 +93,18 @@ def main():
         _box(s, x + 0.10, y + 1.04, 2.06, 0.50, fill=c, border=c, text=t, pt=13.5, col=WHITE)
     _box(s, 0.55, 6.52, 12.23, 0.68, fill=INDIGO, border=AMBER, text="HELLO CHANT: \"1, 2, 3, come on! Hello, hello, how are you? I'm fine, thanks! How about you?\"", pt=16.5, col=WHITE)
 
-    # SLIDE 2: Warm-Up Greeting Swap + Weather Graphic (1 -> 2 -> 3 -> 4 Ping-Pong!)
+    # SLIDE 2: Warm-Up Greeting Swap + Two Talking Heads Facing Each Other!
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 1  •  STEP 1  •  8 MIN", "Date, Weather & Room Greeting!", "Friday, 11 December  •  sunny / cloudy / rainy / windy / cold")
+    _hdr(s, "HOUR 1  •  STEP 1  •  8 MIN", "Date, Weather & Greeting!", "Friday, 11 December  •  sunny / cloudy / rainy / windy / cold")
     _pic(s, "weather", 9.85, 0.42, h=1.25)
-    _box(s, 0.55, 2.10, 5.95, 4.75, fill=RGBColor(254, 243, 199), border=AMBER, text="LEFT HALF OF ROOM:\n\n1. \"Hello, hello!\nHow are you today?\"\n\n3. \"Fine also!\nHow's the weather today?\"", pt=24, col=NAVY)
-    _box(s, 6.83, 2.10, 5.95, 4.75, fill=RGBColor(224, 242, 254), border=BLUE, text="RIGHT HALF OF ROOM:\n\n2. \"Hi, hello! I'm fine, thanks!\nHow about you?\"\n\n4. \"The weather today is\n[sunny / cloudy / rainy / cold]!\"", pt=24, col=NAVY)
+    _box(s, 0.55, 2.02, 5.95, 4.95, fill=RGBColor(254, 243, 199), border=AMBER)
+    _pic(s, "talk_right", 2.55, 2.15, h=1.32)
+    _box(s, 0.80, 3.60, 5.45, 1.48, fill=WHITE, border=AMBER, text="1. \"Hello, hello!\nHow are you today?\"", pt=23, col=NAVY)
+    _box(s, 0.80, 5.26, 5.45, 1.48, fill=RGBColor(253, 230, 138), border=AMBER, text="3. \"Fine also!\nHow's the weather today?\"", pt=23, col=NAVY)
+    _box(s, 6.83, 2.02, 5.95, 4.95, fill=RGBColor(224, 242, 254), border=BLUE)
+    _pic(s, "talk_left", 8.85, 2.15, h=1.32)
+    _box(s, 7.08, 3.60, 5.45, 1.48, fill=WHITE, border=BLUE, text="2. \"Hi, hello! I'm fine, thanks!\nHow about you?\"", pt=23, col=NAVY)
+    _box(s, 7.08, 5.26, 5.45, 1.48, fill=RGBColor(186, 230, 253), border=BLUE, text="4. \"The weather today is\n[sunny / cloudy / rainy / cold]!\"", pt=23, col=NAVY)
 
     # SLIDE 3: Quick Vocab Refresher (2-3 Min Flash!)
     s = prs.slides.add_slide(b); _bg(s)

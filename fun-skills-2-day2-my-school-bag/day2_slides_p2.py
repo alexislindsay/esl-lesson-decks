@@ -23,7 +23,7 @@ def build_day2_slides_p2() -> str:
 
     def _chips(slot_idx, vals):
         return "".join(
-            f'<div class="drag-chip" draggable="true" ondragstart="dragChip(event,{slot_idx},\'{v}\')" onclick="placePiece({slot_idx},\'{v}\')">{v}</div>'
+            f'<div class="drag-chip" draggable="true" data-slot="{slot_idx}" data-val="{v}" ondragstart="dragChip(event,this)" onclick="placeChip(this)">{v}</div>'
             for v in vals
         )
 

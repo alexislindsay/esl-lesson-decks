@@ -22,6 +22,20 @@ def _sq_tile(idx, ico, title, mins, col):
     )
 
 
+def _talk_svg(col: str, flip: bool = False) -> str:
+    tr = ' transform="translate(130,0) scale(-1,1)"' if flip else ""
+    return (
+        f'<svg class="talk-svg" viewBox="0 0 130 92" aria-hidden="true"><g{tr}>'
+        f'<path d="M22 86 C22 68 32 62 40 60 L40 53 C30 50 24 41 24 30 C24 15 36 6 51 6 C65 6 75 16 75 29 '
+        f'L80 35 C81 37 79 39 76 39 L74 39 L74 44 L66 46 L74 49 L73 54 C72 58 66 60 58 60 L58 62 C68 65 76 72 76 86 Z" '
+        f'fill="{col}" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>'
+        f'<line x1="88" y1="32" x2="114" y2="20" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>'
+        f'<line x1="90" y1="45" x2="120" y2="45" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>'
+        f'<line x1="88" y1="58" x2="114" y2="70" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>'
+        f'</g></svg>'
+    )
+
+
 def build_day2_slides_p1() -> str:
     h1_tiles = "".join([
         _sq_tile(1, "👋", "1. Hello", "8m", "#f59e0b"),
@@ -49,7 +63,10 @@ def build_day2_slides_p1() -> str:
         ("📓", "notebook"), ("👝", "pencil case"), ("🎒", "bag"),
     ]
     vocab_cards = "".join(
-        f'<button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">{e}</span><span>{w}</span></button>'
+        f'<button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner">'
+        f'<div class="flip-face flip-front"><span style="font-size:clamp(42px,6.2vh,56px);line-height:1;">{e}</span><span style="font-size:11px;font-weight:900;color:#d97706;">👆 Tap</span></div>'
+        f'<div class="flip-face flip-back"><span style="font-size:clamp(30px,4.5vh,40px);">{e}</span><span>{w}</span></div>'
+        f'</div></button>'
         for e, w in vocab_items
     )
 
@@ -92,31 +109,40 @@ def build_day2_slides_p1() -> str:
         <div style="background:#f0f9ff;border:3px solid #bae6fd;border-radius:16px;padding:6px;display:flex;gap:6px;">{weather_btns}</div>
       </div>
       <div class="g2">
-        <div id="left-half" class="card" style="background:#fef3c7;border-color:#f59e0b;gap:10px;">
-          <span class="fd" style="background:#f59e0b;color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;">⬅️ LEFT HALF OF ROOM</span>
+        <div id="left-half" class="card" style="background:#fef3c7;border-color:#f59e0b;gap:8px;padding:10px 14px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;">
+            <span class="fd" style="background:#f59e0b;color:#fff;font-weight:900;font-size:18px;padding:4px 12px;border-radius:999px;">⬅️ A</span>
+            {_talk_svg('#d97706', False)}
+          </div>
           <div class="fd" style="background:#fff;border:2px solid #f59e0b;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#d97706;">1.</span> "Hello, hello! How are you today?"</div>
           <div class="fd" style="background:#fde68a;border:2px solid #d97706;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#92400e;">3.</span> "Fine also! How's the weather today?"</div>
         </div>
-        <div id="right-half" class="card" style="background:#e0f2fe;border-color:#0284c7;gap:10px;">
-          <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;">RIGHT HALF OF ROOM ➡️</span>
+        <div id="right-half" class="card" style="background:#e0f2fe;border-color:#0284c7;gap:8px;padding:10px 14px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;">
+            {_talk_svg('#0284c7', True)}
+            <span class="fd" style="background:#0284c7;color:#fff;font-weight:900;font-size:18px;padding:4px 12px;border-radius:999px;">B ➡️</span>
+          </div>
           <div class="fd" style="background:#fff;border:2px solid #0284c7;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#0284c7;">2.</span> "Hi, hello! I'm fine, thanks! How about you?"</div>
           <div class="fd" style="background:#bae6fd;border:2px solid #0284c7;border-radius:14px;padding:9px 14px;font-size:20px;font-weight:800;width:100%;"><span style="color:#0369a1;">4.</span> "The weather today is <u class="w-fill" style="color:#0f172a;">[weather]</u>!"</div>
         </div>
       </div>
-      <div style="text-align:center;"><button onclick="swapSides()" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:17px;padding:8px 24px;border-radius:14px;">🔄 Swap Sides!</button></div>
+      <div style="text-align:center;"><button onclick="swapSides()" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:17px;padding:7px 22px;border-radius:14px;">🔄 Swap!</button></div>
     </section>
 
-    <!-- SLIDE 3: QUICK VOCABULARY REFRESHER (2-3 MIN FLASH!) -->
+    <!-- SLIDE 3: QUICK VOCABULARY FLIP-CARD FLASH (PICTURE -> TAP -> WORD!) -->
     <section class="slide" data-step="2. Quick Vocab Flash: My School Bag!" data-target="Hour 1 · 3 min">
       <div class="banner" style="background:#fef3c7;border-color:#f59e0b;">
         <div style="display:flex;align-items:center;gap:10px;">
           <span style="font-size:32px;">🎒</span>
           <div>
-            <h2 style="font-size:23px;color:#78350f;">Quick Flash: Meet My School Bag!</h2>
-            <p style="font-size:12.5px;font-weight:800;color:#92400e;">Listen, repeat &amp; hold up YOUR item! (Tap any card to spotlight)</p>
+            <h2 style="font-size:22px;color:#78350f;">Quick Flash: What's in the Bag?</h2>
+            <p style="font-size:12.5px;font-weight:800;color:#92400e;">Say the word first → tap the card to flip &amp; check!</p>
           </div>
         </div>
-        <span class="fd" style="background:#f59e0b;color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:10px;">⚡ Fast 2–3 min review!</span>
+        <div style="display:flex;gap:6px;">
+          <button onclick="flipAllVocab(true)" class="fd" style="background:#10b981;color:#fff;font-weight:800;font-size:12.5px;padding:5px 11px;border-radius:9px;">👁️ Flip All</button>
+          <button onclick="flipAllVocab(false)" class="fd" style="background:#fff;border:2px solid #f59e0b;color:#78350f;font-weight:800;font-size:12.5px;padding:5px 11px;border-radius:9px;">↺ Reset</button>
+        </div>
       </div>
       <div class="v-grid">{vocab_cards}</div>
     </section>
@@ -145,9 +171,9 @@ def build_day2_slides_p1() -> str:
         <div class="card" style="background:#f0f9ff;border-color:#0284c7;"><span class="fd" style="background:#0284c7;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">🖐️ 2+ THINGS (Plural -s!)</span><div style="font-size:56px;">🖍️🖍️🖍️</div><div class="fd" style="background:#fff;border:2px solid #0284c7;border-radius:14px;padding:10px 18px;font-size:23px;font-weight:800;">These are crayon<u>s</u>.<br/>They're crayon<u>s</u>.</div></div>
       </div>
       <div id="gp3" class="g3" style="display:none;">
-        <button class="card" style="border-color:#ec4899;" onclick="revQC(this,'It\'s an eraser!')"><div style="font-size:56px;">🧼</div><div class="fd" style="font-size:17px;color:#64748b;">1 eraser → ?</div><span class="qc fd" style="background:#ec4899;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
-        <button class="card" style="border-color:#0284c7;" onclick="revQC(this,'They\'re books!')"><div style="font-size:56px;">📚📚</div><div class="fd" style="font-size:17px;color:#64748b;">2 books → ?</div><span class="qc fd" style="background:#0284c7;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
-        <button class="card" style="border-color:#10b981;" onclick="revQC(this,'It\'s a pencil!')"><div style="font-size:56px;">✏️</div><div class="fd" style="font-size:17px;color:#64748b;">1 pencil → ?</div><span class="qc fd" style="background:#10b981;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#ec4899;" data-ans="It's an eraser!" data-col="#ec4899" onclick="revQC(this)"><div style="font-size:56px;">🧼</div><div class="fd" style="font-size:17px;color:#64748b;">1 eraser → ?</div><span class="qc fd" style="background:#ec4899;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#0284c7;" data-ans="They're books!" data-col="#0284c7" onclick="revQC(this)"><div style="font-size:56px;">📚📚</div><div class="fd" style="font-size:17px;color:#64748b;">2 books → ?</div><span class="qc fd" style="background:#0284c7;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#10b981;" data-ans="It's a pencil!" data-col="#10b981" onclick="revQC(this)"><div style="font-size:56px;">✏️</div><div class="fd" style="font-size:17px;color:#64748b;">1 pencil → ?</div><span class="qc fd" style="background:#10b981;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
       </div>
     </section>
 

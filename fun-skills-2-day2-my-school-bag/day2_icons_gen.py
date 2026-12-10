@@ -144,7 +144,22 @@ def build_all_icons(out_dir: Path):
     d.line([(36, 98), (184, 98)], fill=INK, width=6)
     d.rounded_rectangle((158, 86, 182, 110), radius=6, fill=YELLOW, outline=INK, width=5)
     im.save(out_dir / "pencil_case.png")
-    print(f"Generated 14 PNG icons in {out_dir}")
+
+    # 15-16. Human Talking Head Silhouettes Facing Each Other (Right & Left)
+    for fname, flip, col in [("talk_right.png", False, (217, 119, 6, 255)), ("talk_left.png", True, (2, 132, 199, 255))]:
+        im, d = _new(260, 184)
+        pts = [(44, 172), (46, 138), (64, 124), (80, 118), (80, 106), (56, 94), (48, 60),
+               (62, 26), (102, 12), (138, 26), (150, 56), (160, 72), (148, 78),
+               (148, 86), (130, 92), (148, 98), (144, 112), (118, 118), (118, 126), (146, 140), (152, 172)]
+        d.polygon(pts, fill=col, outline=INK)
+        d.line(pts + [pts[0]], fill=INK, width=7, joint="curve")
+        d.line([(176, 62), (228, 38)], fill=INK, width=10)
+        d.line([(180, 90), (240, 90)], fill=INK, width=10)
+        d.line([(176, 118), (228, 142)], fill=INK, width=10)
+        if flip:
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        im.save(out_dir / fname)
+    print(f"Generated 16 PNG icons in {out_dir}")
 
 
 if __name__ == "__main__":
