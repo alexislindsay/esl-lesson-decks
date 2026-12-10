@@ -4,7 +4,12 @@ Consolidated repository of self-contained, offline-ready ESL / Cambridge English
 
 ## Included Lessons
 
-1. **`fun-skills-1-meet-bobbie/`** — *Classes III A & III B · Cambridge Fun Skills 1 · First English Lesson Agenda (55 Min)*
+1. **`fun-skills-2-day2-my-school-bag/`** — *Class IV C · Cambridge Fun Skills 2 · Day 2: My School Bag (110 Min Double Lesson)*
+   - `Class_IV_C_Day2_Skit_Script_PRINTABLE.pdf` & `Class_IV_C_Day2_Checkup_Worksheet_PRINTABLE.pdf` — Print-shop-ready A4 handouts
+   - `Class_IV_C_Day2_My_School_Bag_OFFLINE.html` — 100% zero-Wi-Fi Pure-CSS HTML5 deck (square-grid 2-hour agenda, embedded Hello/Goodbye MP3s, drag-and-drop Sentence Builder)
+   - `Class_IV_C_Day2_My_School_Bag.pptx` & `_BACKUP.pdf` — Android-Smartboard-safe native PowerPoint & PDF backups
+
+2. **`fun-skills-1-meet-bobbie/`** — *Classes III A & III B · Cambridge Fun Skills 1 · First English Lesson Agenda (55 Min)*
    - `Classes_III_A_B_Fun_Skills_1_Meet_Bobbie_OFFLINE.html` — 100% zero-Wi-Fi Smart Board Safe-Zone HTML5 deck preserving the exact Google Slides design with embedded Hello & Goodbye MP3 songs, clickable agenda tiles, top controls & chest-height side arrows
 
 2. **`fun-skills-2-my-school-bag/`** — *Class IV C · Cambridge Fun Skills 2 · Day 1: My School Bag*
