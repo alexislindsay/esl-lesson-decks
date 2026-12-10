@@ -1,4 +1,4 @@
-"""Generate unified 1-page B&W A4 handout: Skit (with What's this/these) + Match + Inverted Write + Open-Ended."""
+"""Generate unified 1-page B&W A4 handout: Skit + 8-item Match (Ex #1) + 8-item Inverted Write (Ex #1) + Finish Conversation."""
 
 from pathlib import Path
 import fitz
@@ -14,16 +14,16 @@ WHITE = (1.0, 1.0, 1.0)
 
 
 def _draw_unified_page(page):
-    m = 26
-    page.draw_rect(fitz.Rect(m, 16, A4_W - m, A4_H - 16), color=BLACK, width=1.5)
-    page.draw_rect(fitz.Rect(m, 16, A4_W - m, 56), color=BLACK, fill=PALE, width=1.2)
-    page.insert_text((m + 12, 35), "CLASS IV C  •  MY SCHOOL BAG (SKIT & READING CHECK-UP)", fontsize=13.5, fontname="hebo", color=BLACK)
-    page.insert_text((m + 12, 50), "Name: ___________________________     Group: _____     Date: Friday, 11 December", fontsize=9.5, fontname="hebo", color=DARK)
+    m = 24
+    page.draw_rect(fitz.Rect(m, 14, A4_W - m, A4_H - 14), color=BLACK, width=1.5)
+    page.draw_rect(fitz.Rect(m, 14, A4_W - m, 52), color=BLACK, fill=PALE, width=1.2)
+    page.insert_text((m + 12, 32), "CLASS IV C  •  MY SCHOOL BAG (SKIT & READING CHECK-UP)", fontsize=13.2, fontname="hebo", color=BLACK)
+    page.insert_text((m + 12, 46.5), "Name: ___________________________     Group: _____     Date: Friday, 11 December", fontsize=9.2, fontname="hebo", color=DARK)
 
     # --- SECTION 1: GROUP SKIT (EVERY SPEAKER BOLDED ON THEIR OWN LINE!) ---
-    y = 71
-    page.insert_text((m + 12, y), "1. GROUP SKIT: \"THAT'S MY BAG!\"   (A: _______  B: _______  C: _______  D: _______)", fontsize=10, fontname="hebo", color=BLACK)
-    page.draw_line((m + 10, y + 5), (A4_W - m - 10, y + 5), color=LINE, width=0.8)
+    y = 67
+    page.insert_text((m + 12, y), "1. GROUP SKIT: \"THAT'S MY BAG!\"   (A: _______  B: _______  C: _______  D: _______)", fontsize=9.8, fontname="hebo", color=BLACK)
+    page.draw_line((m + 10, y + 4.5), (A4_W - m - 10, y + 4.5), color=LINE, width=0.8)
 
     lines = [
         ("A:", "Hi!"),
@@ -39,74 +39,91 @@ def _draw_unified_page(page):
         ("D:", "Thank you!"),
         ("ALL:", "Goodbye!  (Wave!)"),
     ]
-    y += 18
+    y += 16.5
     for idx, (spk, txt) in enumerate(lines):
         if spk:
-            page.insert_text((m + 12, y), spk, fontsize=10.3, fontname="hebo", color=BLACK)
-        page.insert_text((m + 42, y), txt, fontsize=10.3, fontname="helv", color=DARK)
+            page.insert_text((m + 12, y), spk, fontsize=10, fontname="hebo", color=BLACK)
+        page.insert_text((m + 40, y), txt, fontsize=10, fontname="helv", color=DARK)
         if idx == 4:
-            page.insert_text((m + 144, y + 7.2), "colour", fontsize=7.2, fontname="hebi", color=GRAY)
-            y += 20
+            page.insert_text((m + 139, y + 6.8), "colour", fontsize=7.0, fontname="hebi", color=GRAY)
+            y += 19
         elif idx == 7:
-            page.insert_text((m + 294, y + 7.2), "colour", fontsize=7.2, fontname="hebi", color=GRAY)
-            y += 20
+            page.insert_text((m + 286, y + 6.8), "colour", fontsize=7.0, fontname="hebi", color=GRAY)
+            y += 19
         else:
-            y += 15.8
+            y += 14.8
 
-    wb = fitz.Rect(m + 10, y + 1, A4_W - m - 10, y + 29)
+    wb = fitz.Rect(m + 10, y, A4_W - m - 10, y + 26)
     page.draw_rect(wb, color=BLACK, fill=PALE, width=0.9)
-    page.insert_text((m + 18, y + 12.5), "WORD BANK  •  Colours: red, blue, green, yellow, pink, purple, orange, black", fontsize=8.2, fontname="hebo", color=BLACK)
-    page.insert_text((m + 18, y + 24), "Items: book • pen • pencil • ruler • notebook • crayon • eraser • pencil case • desk • chair", fontsize=8.2, fontname="helv", color=DARK)
+    page.insert_text((m + 16, y + 11), "WORD BANK  •  Colours: red, blue, green, yellow, pink, purple, orange, black", fontsize=8.0, fontname="hebo", color=BLACK)
+    page.insert_text((m + 16, y + 22), "Items: book • pen • pencil • ruler • notebook • crayon • eraser • pencil case • desk • chair", fontsize=8.0, fontname="helv", color=DARK)
 
-    div_y = y + 36
+    div_y = y + 33
     page.draw_line((m, div_y), (A4_W - m, div_y), color=BLACK, width=1.4)
 
-    # --- SECTION 2: 2-COLUMN READ & MATCH (3 SINGULAR + 3 PLURAL) ---
-    y2 = div_y + 18
-    page.insert_text((m + 12, y2), "2. READ & MATCH!   Draw a line from the starter to each matching word.", fontsize=10.8, fontname="hebo", color=BLACK)
-    y2 += 9
-    left_starters = [(y2 + 6, "This is a"), (y2 + 56, "This is an"), (y2 + 106, "These are")]
-    right_nouns = ["crayons.", "ruler.", "apples.", "eraser.", "books.", "pencil."]
+    # --- SECTION 2: 8-ITEM 2-COLUMN READ & MATCH (4 SING / 4 PLUR + #1 PRE-MATCHED!) ---
+    y2 = div_y + 16
+    page.insert_text((m + 12, y2), "2. READ & MATCH!   Draw a line from the starter to each word.  (Number 1 is an example!)", fontsize=10.2, fontname="hebo", color=BLACK)
+    y2 += 8
 
-    lx = m + 42
+    left_starters = [(y2 + 10, "This is a"), (y2 + 66, "This is an"), (y2 + 122, "These are")]
+    right_nouns = ["1. ruler.  (Ex.)", "2. crayons.", "3. eraser.", "4. books.", "5. pencil.", "6. apples.", "7. desk.", "8. chairs."]
+
+    lx = m + 36
     for by, txt in left_starters:
-        page.draw_rect(fitz.Rect(lx, by, lx + 146, by + 31), color=BLACK, fill=PALE, width=1.3)
-        page.insert_text((lx + 38, by + 20), txt, fontsize=12.5, fontname="hebo", color=BLACK)
-        page.draw_circle((lx + 154, by + 15.5), 3.2, color=BLACK, fill=BLACK)
+        page.draw_rect(fitz.Rect(lx, by, lx + 140, by + 30), color=BLACK, fill=PALE, width=1.3)
+        page.insert_text((lx + 36, by + 19.5), txt, fontsize=12, fontname="hebo", color=BLACK)
+        page.draw_circle((lx + 148, by + 15), 3.0, color=BLACK, fill=BLACK)
 
-    rx = A4_W - m - 194
+    rx = A4_W - m - 196
     for i, word in enumerate(right_nouns):
-        ry = y2 + i * 24.5
-        page.draw_circle((rx - 8, ry + 10), 3.2, color=BLACK, fill=BLACK)
-        page.draw_rect(fitz.Rect(rx, ry, rx + 152, ry + 20), color=BLACK, fill=WHITE, width=1.0)
-        page.insert_text((rx + 22, ry + 13.8), word, fontsize=11, fontname="hebo", color=BLACK)
+        ry = y2 + i * 20.5
+        page.draw_circle((rx - 8, ry + 9), 3.0, color=BLACK, fill=BLACK)
+        fill_c = PALE if i == 0 else WHITE
+        page.draw_rect(fitz.Rect(rx, ry, rx + 160, ry + 17.5), color=BLACK, fill=fill_c, width=1.0)
+        page.insert_text((rx + 14, ry + 12.2), word, fontsize=10.2, fontname="hebo", color=BLACK)
 
-    # --- SECTION 3: READ & WRITE (100% INVERTED SINGULAR <-> PLURAL!) ---
-    y3 = y2 + 162
-    page.draw_line((m + 10, y3 - 11), (A4_W - m - 10, y3 - 11), color=LINE, width=0.8)
-    page.insert_text((m + 12, y3), "3. READ & WRITE!   Answer 'What's this? / What are these?'   (It's a  /  It's an  /  They're)", fontsize=10.5, fontname="hebo", color=BLACK)
-    y3 += 9
+    # Pre-drawn example line: "This is a" -> "1. ruler. (Ex.)"
+    page.draw_line((lx + 151, y2 + 25), (rx - 11, y2 + 9), color=BLACK, width=1.5, dashes="[4 2]")
+    page.insert_text((lx + 198, y2 + 13), "Example", fontsize=7.8, fontname="hebi", color=GRAY)
+
+    # --- SECTION 3: 8-ITEM INVERTED READ & WRITE (2-COL GRID + #1 PRE-FILLED EXAMPLE!) ---
+    y3 = y2 + 180
+    page.draw_line((m + 10, y3 - 10), (A4_W - m - 10, y3 - 10), color=LINE, width=0.8)
+    page.insert_text((m + 12, y3), "3. READ & WRITE!   Use:  It's a  /  It's an  /  They're   (Number 1 is an example!)", fontsize=10.2, fontname="hebo", color=BLACK)
+    y3 += 8
+
     prompts3 = [
-        "1.  (3 pencils)    ____________________________________   pencils.",
-        "2.  (1 book)       ____________________________________   book.",
-        "3.  (1 apple)      ____________________________________   apple.",
-        "4.  (2 erasers)    ____________________________________   erasers.",
-        "5.  (1 crayon)     ____________________________________   crayon.",
-        "6.  (2 rulers)     ____________________________________   rulers.",
+        ("1. (2 rulers)", "They're", "rulers. (Ex.)", True),
+        ("2. (1 crayon)", "____________", "crayon.", False),
+        ("3. (2 erasers)", "____________", "erasers.", False),
+        ("4. (1 book)", "____________", "book.", False),
+        ("5. (3 pencils)", "____________", "pencils.", False),
+        ("6. (1 apple)", "____________", "apple.", False),
+        ("7. (2 desks)", "____________", "desks.", False),
+        ("8. (1 chair)", "____________", "chair.", False),
     ]
-    for i, txt in enumerate(prompts3):
-        ry = y3 + i * 23.5
-        page.draw_rect(fitz.Rect(m + 12, ry, A4_W - m - 12, ry + 19.5), color=LINE, fill=WHITE, width=0.85)
-        page.insert_text((m + 22, ry + 13.5), txt, fontsize=10.5, fontname="helv", color=BLACK)
+    col_w = (A4_W - 2 * m - 30) / 2
+    for i, (qty, mid, noun, is_ex) in enumerate(prompts3):
+        cx = m + 12 + (i // 4) * (col_w + 8)
+        ry = y3 + (i % 4) * 23.5
+        page.draw_rect(fitz.Rect(cx, ry, cx + col_w, ry + 19.5), color=LINE, fill=(PALE if is_ex else WHITE), width=0.85)
+        page.insert_text((cx + 7, ry + 13.5), qty, fontsize=9.5, fontname="hebo", color=BLACK)
+        if is_ex:
+            page.insert_text((cx + 80, ry + 13.5), f"{mid}  {noun}", fontsize=9.8, fontname="hebi", color=DARK)
+        else:
+            page.insert_text((cx + 80, ry + 13.5), f"{mid}  {noun}", fontsize=9.8, fontname="helv", color=BLACK)
 
-    # --- SECTION 4: OPEN-ENDED COMPLETE SENTENCE ("WHAT'S IN YOUR BAG?") ---
-    y4 = y3 + 155
+    # --- SECTION 4: FINISH THE CONVERSATION! (MODEL DIALOGUE + BLANK RESPONSE!) ---
+    y4 = y3 + 112
     page.draw_line((m + 10, y4 - 10), (A4_W - m - 10, y4 - 10), color=BLACK, width=1.1)
-    page.insert_text((m + 12, y4), "4. WHAT'S IN YOUR BAG?   Write ONE complete sentence!   (Use: a / an / -s)", fontsize=10.8, fontname="hebo", color=BLACK)
-    box4 = fitz.Rect(m + 12, y4 + 7, A4_W - m - 12, A4_H - 26)
+    page.insert_text((m + 12, y4), "4. FINISH THE CONVERSATION!   Read the example, then answer in a complete sentence!", fontsize=10.2, fontname="hebo", color=BLACK)
+    box4 = fitz.Rect(m + 12, y4 + 7, A4_W - m - 12, A4_H - 22)
     page.draw_rect(box4, color=BLACK, fill=WHITE, width=1.1)
-    page.insert_text((m + 22, y4 + 31), "In my bag, I've got  ________________________________________________________", fontsize=11, fontname="hebo", color=BLACK)
-    page.insert_text((m + 22, y4 + 59), "____________________________________________________________________________ .", fontsize=11, fontname="helv", color=DARK)
+    page.insert_text((m + 20, y4 + 24), "A:  What's on your desk?", fontsize=10.2, fontname="hebo", color=BLACK)
+    page.insert_text((m + 20, y4 + 41), "B:  I've got a book, an apple, and pens on my desk.  What's in your bag?", fontsize=10.2, fontname="hebi", color=DARK)
+    page.insert_text((m + 20, y4 + 65), "A:  ________________________________________________________________________", fontsize=10.5, fontname="hebo", color=BLACK)
+    page.insert_text((m + 38, y4 + 89), "________________________________________________________________________ .", fontsize=10.5, fontname="helv", color=DARK)
 
 
 def main():
@@ -116,7 +133,7 @@ def main():
     out = OUT_DIR / "Class_IV_C_Day2_ALL_IN_ONE_BW_PRINTABLE.pdf"
     doc.save(str(out), deflate=True)
     doc.close()
-    print(f"Created unified 4-section handout {out.name} ({out.stat().st_size:,} B)")
+    print(f"Created 8+8 unified handout {out.name} ({out.stat().st_size:,} B)")
 
 
 if __name__ == "__main__":

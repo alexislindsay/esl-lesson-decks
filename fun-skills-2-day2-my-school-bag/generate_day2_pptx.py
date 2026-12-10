@@ -193,13 +193,13 @@ def main():
         _box(s, x + 0.14, 3.65, 2.64, 1.92, fill=RGBColor(248, 250, 252), border=c, text=t, pt=19, col=c)
     _box(s, 0.55, 6.00, 12.23, 0.95, fill=INDIGO, border=AMBER, text="GROUPS:   Group 1  •  Group 2  •  Group 3  •  Group 4  •  Group 5  •  Group 6", pt=21, col=WHITE)
 
-    # SLIDE 10: Reading Worksheet Check-Up Key (2-Col Match + Flipped Singular/Plural Read & Write!)
+    # SLIDE 10: Reading Worksheet Check-Up Key (8+8 with Examples + Finish Conversation!)
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 2  •  STEP 9  •  15 MIN", "Worksheet Check-Up: Read & Match!", "Matches your unified B&W handout (Part 2: Match  +  Part 3: Read & Write!)")
-    ans1 = "PART 2 (READ & MATCH — 3 Sing / 3 Plur):\n• These are crayons.   • These are apples.\n• This is a ruler.        • This is an eraser.\n• These are books.     • This is a pencil."
-    ans2 = "PART 3 (READ & WRITE — Inverted!):\n1. They're pencils.     4. They're erasers.\n2. It's a book.            5. It's a crayon.\n3. It's an apple.         6. They're rulers.\n\nPART 4: \"In my bag, I've got ...\""
-    _box(s, 0.55, 2.05, 5.95, 5.00, fill=WHITE, border=GREEN, text=ans1, pt=22, col=NAVY, align=PP_ALIGN.LEFT)
-    _box(s, 6.83, 2.05, 5.95, 5.00, fill=WHITE, border=BLUE, text=ans2, pt=22, col=NAVY, align=PP_ALIGN.LEFT)
+    _hdr(s, "HOUR 2  •  STEP 9  •  15 MIN", "Worksheet Check-Up: Read & Match!", "Matches your unified B&W handout (8 + 8 with Examples  +  Finish the Conversation!)")
+    ans1 = "PART 2 (READ & MATCH — 8 Items):\n1. This is a ruler. (Ex.)   5. This is a pencil.\n2. These are crayons.    6. These are apples.\n3. This is an eraser.      7. This is a desk.\n4. These are books.      8. These are chairs."
+    ans2 = "PART 3 (READ & WRITE — 8 Inverted):\n1. They're rulers. (Ex.)   5. They're pencils.\n2. It's a crayon.            6. It's an apple.\n3. They're erasers.       7. They're desks.\n4. It's a book.              8. It's a chair.\n\nPART 4: Finish the Conversation! (What's in your bag?)"
+    _box(s, 0.55, 2.05, 5.95, 5.00, fill=WHITE, border=GREEN, text=ans1, pt=19, col=NAVY, align=PP_ALIGN.LEFT)
+    _box(s, 6.83, 2.05, 5.95, 5.00, fill=WHITE, border=BLUE, text=ans2, pt=19, col=NAVY, align=PP_ALIGN.LEFT)
 
     # SLIDE 10: Goodbye & Wrap-Up + Celebration Stars & Bag
     s = prs.slides.add_slide(b); _bg(s, INDIGO)

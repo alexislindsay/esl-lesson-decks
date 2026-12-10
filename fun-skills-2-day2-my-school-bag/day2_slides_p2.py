@@ -28,28 +28,30 @@ def build_day2_slides_p2() -> str:
         for i in range(1, 7)
     )
 
-    # Slide 10: B&W Reading Comprehension Check-Up (3 Sing/3 Plur Match + 100% Inverted Read & Write!)
+    # Slide 10: B&W Reading Check-Up (8-Item Match + 8-Item Inverted Write — #1 Pre-Completed Example!)
     ws_p1 = [
-        ("these", "crayons."), ("a", "ruler."), ("these", "apples."),
-        ("an", "eraser."), ("these", "books."), ("a", "pencil."),
+        ("a", "1. ruler. (Ex.)", True), ("these", "2. crayons.", False), ("an", "3. eraser.", False), ("these", "4. books.", False),
+        ("a", "5. pencil.", False), ("these", "6. apples.", False), ("a", "7. desk.", False), ("these", "8. chairs.", False),
     ]
     ws_p1_html = "".join(
-        f'<button class="m-left" data-pair="{p}" onclick="pickLeft(this)"><span>{t}</span></button>'
-        for p, t in ws_p1
+        f'<button class="m-left {"ok" if ex else ""}" data-pair="{p}" onclick="pickLeft(this)"><span>{t}{" ✅" if ex else ""}</span></button>'
+        for p, t, ex in ws_p1
     )
     ws_p2 = [
-        ("1.  (3 pencils)  ______  pencils.", "They're pencils."),
-        ("2.  (1 book)  ______  book.", "It's a book."),
-        ("3.  (1 apple)  ______  apple.", "It's an apple."),
-        ("4.  (2 erasers)  ______  erasers.", "They're erasers."),
-        ("5.  (1 crayon)  ______  crayon.", "It's a crayon."),
-        ("6.  (2 rulers)  ______  rulers.", "They're rulers."),
+        ("1. (2 rulers)  They're rulers.", "They're rulers. (Ex.)", True),
+        ("2. (1 crayon)  ____ crayon.", "It's a crayon.", False),
+        ("3. (2 erasers)  ____ erasers.", "They're erasers.", False),
+        ("4. (1 book)  ____ book.", "It's a book.", False),
+        ("5. (3 pencils)  ____ pencils.", "They're pencils.", False),
+        ("6. (1 apple)  ____ apple.", "It's an apple.", False),
+        ("7. (2 desks)  ____ desks.", "They're desks.", False),
+        ("8. (1 chair)  ____ chair.", "It's a chair.", False),
     ]
     ws_p2_html = "".join(
-        f'<button class="card" style="flex-direction:row;justify-content:space-between;padding:7px 15px;border-color:#0284c7;" data-ans="{ans}" onclick="revWs2(this)">'
-        f'<span class="fd" style="font-size:18px;font-weight:800;color:#1e293b;">{q}</span>'
-        f'<span class="w2a fd" style="background:#0284c7;color:#fff;padding:4px 13px;border-radius:10px;font-size:15px;font-weight:800;">👆 Tap Answer</span></button>'
-        for q, ans in ws_p2
+        f'<button class="card" style="flex-direction:row;justify-content:space-between;padding:7px 12px;border-color:{"#10b981" if ex else "#0284c7"};background:{"#ecfdf5" if ex else "#fff"};" data-ans="{ans}" data-on="{"1" if ex else "0"}" onclick="revWs2(this)">'
+        f'<span class="fd" style="font-size:15.5px;font-weight:800;color:#1e293b;">{q}</span>'
+        f'<span class="w2a fd" style="background:{"#10b981" if ex else "#0284c7"};color:#fff;padding:4px 10px;border-radius:9px;font-size:13.5px;font-weight:800;">{"✅ " + ans if ex else "👆 Tap"}</span></button>'
+        for q, ans, ex in ws_p2
     )
 
     return f"""
@@ -179,7 +181,7 @@ def build_day2_slides_p2() -> str:
           <button onclick="pickRight('these')" class="card" style="flex:1;background:#e0f2fe;border-color:#0284c7;"><span style="font-size:11px;font-weight:900;color:#0369a1;">🖐️ 2+ PLURAL</span><span class="fd" style="font-size:21px;font-weight:800;color:#0c4a6e;">These are</span></button>
         </div>
       </div>
-      <div id="wp2" style="display:none;flex-direction:column;gap:8px;flex:1;min-height:0;justify-content:space-between;">{ws_p2_html}</div>
+      <div id="wp2" style="display:none;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-height:0;">{ws_p2_html}</div>
     </section>
 
     <!-- SLIDE 11: GOODBYE & WRAP-UP (EMBEDDED GOODBYE SONG!) -->
