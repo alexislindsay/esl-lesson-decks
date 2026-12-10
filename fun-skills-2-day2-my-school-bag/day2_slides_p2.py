@@ -1,25 +1,21 @@
-"""Slides 6-10: Team Match Game, Tidy TPR, Skit Stage, DRAG-AND-DROP Sentence Builder, Goodbye."""
+"""Slides 6-11: Story Script (1 Speaker/Line), 30s Team Combo Builder, Tidy TPR, Skit Stage, Worksheet Check, Goodbye."""
 
 from day2_slides_p1 import audio_ribbon
 
 
-def build_day2_slides_p2() -> str:
-    match_left = [
-        ("a", "✏️", "1 pencil"), ("these", "🖍️🖍️🖍️", "3 crayons"), ("an", "🧼", "1 eraser"),
-        ("these", "📚📚", "2 books"), ("an", "🍎", "1 apple"), ("these", "📏📏📏📏", "4 rulers"),
-    ]
-    left_html = "".join(
-        f'<button class="m-left" data-pair="{p}" onclick="pickLeft(this)"><span>{e}</span><span>{t}</span></button>'
-        for p, e, t in match_left
-    )
-    groups_html = "".join(
-        f'<button class="fd" onclick="starGroup(this,{i})" style="background:#fff;border:2px solid #cbd5e1;border-radius:11px;padding:8px 4px;font-weight:800;font-size:14px;">Group {i}</button>'
-        for i in range(1, 7)
+def _blank(bank_key: str, sub_lbl: str) -> str:
+    return (
+        f'<span class="blank-wrap">'
+        f'<button class="blank-btn" onclick="cycleBlank(this,\'{bank_key}\')">________</button>'
+        f'<span class="blank-sub">{sub_lbl}</span></span>'
     )
 
+
+def build_day2_slides_p2() -> str:
+    # Slide 7: 30-Second Team Combo Builder banks (Drag OR Tap!)
     starters = ["This is", "These are", "It's", "They're"]
     articles = ["a", "an", "— (none)"]
-    objects = ["ruler.", "eraser.", "crayons.", "pencil.", "books.", "apple."]
+    objects = ["ruler.", "eraser.", "crayons.", "pencil.", "books.", "apple.", "desk.", "chair."]
 
     def _chips(slot_idx, vals):
         return "".join(
@@ -27,43 +23,96 @@ def build_day2_slides_p2() -> str:
             for v in vals
         )
 
+    groups_html = "".join(
+        f'<button class="fd" onclick="starGroup(this,{i})" style="background:#fff;border:2px solid #cbd5e1;border-radius:11px;padding:8px 4px;font-weight:800;font-size:14px;">Group {i}</button>'
+        for i in range(1, 7)
+    )
+
+    # Slide 10: B&W Reading Comprehension Worksheet Check-Up (Part 1 + Part 2 — NO pics, NO Part 3!)
+    ws_p1 = [
+        ("a", "1.  1 ruler"), ("an", "2.  1 eraser"), ("these", "3.  3 crayons"),
+        ("a", "4.  1 pencil"), ("these", "5.  2 books"), ("an", "6.  1 apple"),
+    ]
+    ws_p1_html = "".join(
+        f'<button class="m-left" data-pair="{p}" onclick="pickLeft(this)"><span>{t}</span></button>'
+        for p, t in ws_p1
+    )
+    ws_p2 = [
+        ("1.  (1 pencil)  ______  pencil.", "It's a pencil."),
+        ("2.  (2 books)  ______  books.", "They're books."),
+        ("3.  (1 eraser)  ______  eraser.", "It's an eraser."),
+        ("4.  (3 crayons)  ______  crayons.", "They're crayons."),
+        ("5.  (1 apple)  ______  apple.", "It's an apple."),
+    ]
+    ws_p2_html = "".join(
+        f'<button class="card" style="flex-direction:row;justify-content:space-between;padding:9px 16px;border-color:#0284c7;" data-ans="{ans}" onclick="revWs2(this)">'
+        f'<span class="fd" style="font-size:19px;font-weight:800;color:#1e293b;">{q}</span>'
+        f'<span class="w2a fd" style="background:#0284c7;color:#fff;padding:5px 14px;border-radius:10px;font-size:16px;font-weight:800;">👆 Tap Answer</span></button>'
+        for q, ans in ws_p2
+    )
+
     return f"""
-    <!-- SLIDE 6: SHARED READING "THAT'S MY BAG!" (MATCHES PRINTED SKIT!) -->
+    <!-- SLIDE 6: SHARED READING "THAT'S MY BAG!" (1 SPEAKER PER LINE + UNDER-BLANK PROMPTS!) -->
     <section class="slide" data-step="5. Shared Reading: 'That's My Bag!'" data-target="Hour 1 · 14 min">
-      <div class="banner" style="background:#e0f2fe;border-color:#38bdf8;">
-        <h2 style="font-size:22px;color:#0c4a6e;">📖 "That's My Bag!" — Tap Any Blank to Fill!</h2>
-        <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:12.5px;padding:4px 11px;border-radius:10px;">Matches Printed Half-Sheet!</span>
+      <div class="banner" style="background:#e0f2fe;border-color:#38bdf8;padding:6px 14px;">
+        <h2 style="font-size:21px;color:#0c4a6e;">📖 "That's My Bag!" — Tap Any Blank to Fill!</h2>
+        <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:10px;">Matches Printed Half-Sheet!</span>
       </div>
-      <div class="card" style="flex:1;align-items:stretch;text-align:left;justify-content:space-around;padding:12px 18px;font-size:16px;font-weight:800;border-color:#a5b4fc;">
-        <div><b style="color:#d97706;">A:</b> Hi! &nbsp;&nbsp; <b style="color:#059669;">B:</b> Hi! How are you? &nbsp;&nbsp; <b style="color:#d97706;">A:</b> I'm fine, thanks! How about you? &nbsp;&nbsp; <b style="color:#059669;">B:</b> I'm fine also!</div>
-        <div><b style="color:#0284c7;">C:</b> Look! I've got a <button onclick="cycleBlank(this,'col1')" class="fd" style="background:#fde68a;border:2px solid #f59e0b;padding:2px 10px;border-radius:8px;font-weight:800;">[colour ▾]</button> bag! Inside the bag:</div>
-        <div class="g3" style="flex:none;">
-          <div style="background:#ecfdf5;border:2px solid #6ee7b7;border-radius:12px;padding:6px 10px;">1. This is a <button onclick="cycleBlank(this,'a')" class="fd" style="background:#a7f3d0;border:2px solid #10b981;padding:2px 8px;border-radius:7px;font-weight:800;">[1 item ▾]</button></div>
-          <div style="background:#fdf2f8;border:2px solid #f9a8d4;border-radius:12px;padding:6px 10px;">2. This is an <button onclick="cycleBlank(this,'an')" class="fd" style="background:#fbcfe8;border:2px solid #ec4899;padding:2px 8px;border-radius:7px;font-weight:800;">[vowel ▾]</button></div>
-          <div style="background:#f0f9ff;border:2px solid #7dd3fc;border-radius:12px;padding:6px 10px;">3. These are <button onclick="cycleBlank(this,'pl')" class="fd" style="background:#bae6fd;border:2px solid #0284c7;padding:2px 8px;border-radius:7px;font-weight:800;">[2+ items ▾]</button></div>
-        </div>
-        <div><b style="color:#e11d48;">D:</b> Hey, that's my <button onclick="cycleBlank(this,'col2')" class="fd" style="background:#fde68a;border:2px solid #f59e0b;padding:2px 10px;border-radius:8px;font-weight:800;">[colour ▾]</button> bag! <b>Put the</b> <button onclick="cycleBlank(this,'put')" class="fd" style="background:#e9d5ff;border:2px solid #a855f7;padding:2px 10px;border-radius:8px;font-weight:800;">[item ▾]</button> <b>IN the bag, please!</b></div>
-        <div><b style="color:#0284c7;">C:</b> Yes! Here you are! &nbsp;&nbsp; <b style="color:#e11d48;">D:</b> Thank you! &nbsp;&nbsp; <b style="color:#4f46e5;">ALL:</b> Goodbye! 👋</div>
+      <div class="card" style="flex:1;align-items:stretch;text-align:left;justify-content:space-between;padding:8px 18px;border-color:#a5b4fc;gap:2px;">
+        <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>Hi!</span></div>
+        <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>Hi! How are you?</span></div>
+        <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>I'm fine, thanks! How about you?</span></div>
+        <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>I'm fine also!</span></div>
+        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a {_blank('col1','colour')} bag! &nbsp; 1. This is a {_blank('a','1 item')} &nbsp; 2. This is an {_blank('an','vowel')} &nbsp; 3. These are {_blank('pl','2+ items')}</span></div>
+        <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Hey, that's my {_blank('col2','colour')} bag! &nbsp; <b>Put the</b> {_blank('put','item')} <b>IN the bag, please!</b></span></div>
+        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Yes! Here you are!</span></div>
+        <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Thank you!</span></div>
+        <div class="script-line"><span class="spk" style="color:#4f46e5;">ALL:</span><span>Goodbye! 👋</span></div>
       </div>
     </section>
 
-    <!-- SLIDE 7: TEAM MATCHING GAME -->
-    <section class="slide" data-step="6A. Interactive Team Matching Game" data-target="Hour 1 · 7 min">
-      <div class="banner" style="background:#fff;border-color:#cbd5e1;">
-        <div style="display:flex;gap:8px;">
-          <button id="t1-btn" onclick="setTeam(1)" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:15px;padding:5px 12px;border-radius:10px;">🔵 Team 1: <span id="t1-sc">0</span></button>
-          <button id="t2-btn" onclick="setTeam(2)" class="fd" style="background:#fef3c7;color:#78350f;border:2px solid #f59e0b;font-weight:800;font-size:15px;padding:5px 12px;border-radius:10px;">🟡 Team 2: <span id="t2-sc">0</span></button>
+    <!-- SLIDE 7: 30-SECOND TEAM COMBO BUILDER (DRAG OR TAP GAME!) -->
+    <section class="slide" data-step="6A. 30-Second Team Combo Game!" data-target="Hour 1 · 7 min">
+      <div class="builder-top" style="padding:7px 12px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button id="t1-btn" onclick="setTeam(1)" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:14.5px;padding:5px 11px;border-radius:10px;">🔵 Team 1: <span id="t1-sc">0</span></button>
+          <button id="t2-btn" onclick="setTeam(2)" class="fd" style="background:#fef3c7;color:#78350f;border:2px solid #f59e0b;font-weight:800;font-size:14.5px;padding:5px 11px;border-radius:10px;">🟡 Team 2: <span id="t2-sc">0</span></button>
+          <div class="pill-box">
+            <span>⏱️</span><span id="rush-disp" class="fd" style="font-weight:900;font-size:18px;width:46px;text-align:center;color:#e11d48;">00:30</span>
+            <button id="rush-btn" onclick="toggleRush30()" class="fd" style="background:#e11d48;color:#fff;font-weight:800;font-size:12px;padding:4px 9px;border-radius:8px;">Start 30s</button>
+            <button onclick="resetRush30()" style="background:#e2e8f0;font-weight:800;font-size:12px;padding:4px 7px;border-radius:8px;">↺</button>
+          </div>
         </div>
-        <span id="m-status" class="fd" style="font-weight:800;font-size:15px;color:#334155;">👆 Tap a picture left → matching grammar right!</span>
-        <button onclick="resetMatch()" class="fd" style="background:#e2e8f0;font-weight:800;font-size:13px;padding:5px 10px;border-radius:9px;">↺ Reset</button>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="ws-icon" style="font-size:36px;">📏</span>
+          <div>
+            <div style="font-size:10.5px;font-weight:900;color:#4f46e5;">BUILD COMBOS IN 30s!</div>
+            <div id="ws-prompt" class="fd" style="font-size:19px;font-weight:800;color:#1e1b4b;">1 ruler</div>
+          </div>
+          <span id="ws-feedback" class="fd" style="font-weight:800;font-size:14px;color:#059669;"></span>
+          <button onclick="nextBuilderQ()" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:13px;padding:6px 11px;border-radius:9px;">Skip ▶</button>
+        </div>
       </div>
-      <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:12px;flex:1;min-height:0;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">{left_html}</div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <button onclick="pickRight('a')" class="card" style="flex:1;background:#d1fae5;border-color:#10b981;"><span style="font-size:11px;font-weight:900;color:#047857;">☝️ 1 CONSONANT</span><span class="fd" style="font-size:20px;font-weight:800;color:#064e3b;">This is a / It's a</span></button>
-          <button onclick="pickRight('an')" class="card" style="flex:1;background:#fce7f3;border-color:#ec4899;"><span style="font-size:11px;font-weight:900;color:#be185d;">☝️ 1 VOWEL (a,e,i,o,u)</span><span class="fd" style="font-size:20px;font-weight:800;color:#831843;">This is an / It's an</span></button>
-          <button onclick="pickRight('these')" class="card" style="flex:1;background:#e0f2fe;border-color:#0284c7;"><span style="font-size:11px;font-weight:900;color:#0369a1;">🖐️ 2+ PLURAL</span><span class="fd" style="font-size:20px;font-weight:800;color:#0c4a6e;">These are / They're</span></button>
+
+      <div class="drop-row">
+        <div id="slot-0" class="drop-slot" ondragover="allowDrop(event,this)" ondragleave="leaveDrop(this)" ondrop="dropChip(event,0)" onclick="clearSlot(0)">
+          <span style="font-size:11px;font-weight:900;color:#6366f1;">1. STARTER</span>
+          <span id="slot-txt-0" class="fd" style="font-size:21px;font-weight:800;">Drop / Tap</span>
         </div>
+        <div id="slot-1" class="drop-slot" ondragover="allowDrop(event,this)" ondragleave="leaveDrop(this)" ondrop="dropChip(event,1)" onclick="clearSlot(1)">
+          <span style="font-size:11px;font-weight:900;color:#ec4899;">2. a / an / ∅</span>
+          <span id="slot-txt-1" class="fd" style="font-size:21px;font-weight:800;">Drop / Tap</span>
+        </div>
+        <div id="slot-2" class="drop-slot" ondragover="allowDrop(event,this)" ondragleave="leaveDrop(this)" ondrop="dropChip(event,2)" onclick="clearSlot(2)">
+          <span style="font-size:11px;font-weight:900;color:#059669;">3. OBJECT</span>
+          <span id="slot-txt-2" class="fd" style="font-size:21px;font-weight:800;">Drop / Tap</span>
+        </div>
+      </div>
+
+      <div class="bank-row">
+        <div class="bank-col" style="border-color:#818cf8;"><div style="font-size:11px;font-weight:900;color:#4f46e5;text-align:center;">STARTERS</div>{_chips(0, starters)}</div>
+        <div class="bank-col" style="border-color:#f472b6;"><div style="font-size:11px;font-weight:900;color:#db2777;text-align:center;">ARTICLES</div>{_chips(1, articles)}</div>
+        <div class="bank-col" style="border-color:#34d399;"><div style="font-size:11px;font-weight:900;color:#059669;text-align:center;">OBJECTS</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">{_chips(2, objects)}</div></div>
       </div>
     </section>
 
@@ -87,8 +136,8 @@ def build_day2_slides_p2() -> str:
       </div>
     </section>
 
-    <!-- SLIDE 8: HOUR 2 GROUP SKIT PREP & PERFORMANCES -->
-    <section class="slide" data-step="7. Hour 2: Skit Prep &amp; Performances" data-target="Hour 2 · 35 min">
+    <!-- SLIDE 9: HOUR 2 GROUP SKIT PREP & PERFORMANCES -->
+    <section class="slide" data-step="7-8. Hour 2: Skit Prep &amp; Performances" data-target="Hour 2 · 35 min">
       <div class="banner" style="background:#fef3c7;border-color:#f59e0b;">
         <h2 style="font-size:22px;color:#78350f;">🎭 Act Out "That's My Bag!" (Printed Half-Sheet)</h2>
         <div class="pill-box">
@@ -109,49 +158,29 @@ def build_day2_slides_p2() -> str:
       </div>
     </section>
 
-    <!-- SLIDE 9: INTERACTIVE DRAG-AND-DROP + TAP SENTENCE BUILDER (WORKSHEET CHECK!) -->
-    <section class="slide" data-step="8. Worksheet Review: Drag &amp; Build Sentences!" data-target="Hour 2 · 15 min">
-      <div class="builder-top">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <span id="ws-icon" style="font-size:42px;">📏</span>
-          <div>
-            <div style="font-size:11.5px;font-weight:900;color:#4f46e5;">WORKSHEET ITEM <span id="ws-num">1 / 6</span> — DRAG OR TAP PIECES TO BUILD!</div>
-            <div id="ws-prompt" class="fd" style="font-size:21px;font-weight:800;color:#1e1b4b;">1 ruler</div>
-          </div>
+    <!-- SLIDE 10: READING WORKSHEET CHECK-UP (MATCHES B&W HALF-SHEET PART 1 & PART 2!) -->
+    <section class="slide" data-step="9. Worksheet Check-Up: Read &amp; Match!" data-target="Hour 2 · 15 min">
+      <div class="banner" style="background:#fff;border-color:#cbd5e1;padding:6px 12px;">
+        <div style="display:flex;gap:8px;">
+          <button id="wt1" class="tab-btn on" style="padding:6px 14px;font-size:14px;" onclick="setWsTab(1)">1️⃣ Part 1: Read &amp; Match</button>
+          <button id="wt2" class="tab-btn" style="padding:6px 14px;font-size:14px;" onclick="setWsTab(2)">2️⃣ Part 2: Read &amp; Write</button>
         </div>
-        <div style="display:flex;gap:7px;align-items:center;">
-          <span id="ws-feedback" class="fd" style="font-weight:800;font-size:15px;color:#059669;"></span>
-          <button onclick="clearBuilder()" class="fd" style="background:#e2e8f0;font-weight:800;font-size:13px;padding:6px 10px;border-radius:9px;">↺ Clear</button>
-          <button onclick="nextBuilderQ()" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:14px;padding:7px 14px;border-radius:10px;">Next Item ▶</button>
+        <span id="m-status" class="fd" style="font-weight:800;font-size:14.5px;color:#334155;">👆 Tap a reading card left → matching starter right!</span>
+        <button onclick="resetMatch()" class="fd" style="background:#e2e8f0;font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:9px;">↺ Reset</button>
+      </div>
+      <div id="wp1" style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;flex:1;min-height:0;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">{ws_p1_html}</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button onclick="pickRight('a')" class="card" style="flex:1;background:#d1fae5;border-color:#10b981;"><span style="font-size:11px;font-weight:900;color:#047857;">☝️ 1 CONSONANT</span><span class="fd" style="font-size:21px;font-weight:800;color:#064e3b;">This is a</span></button>
+          <button onclick="pickRight('an')" class="card" style="flex:1;background:#fce7f3;border-color:#ec4899;"><span style="font-size:11px;font-weight:900;color:#be185d;">☝️ 1 VOWEL (a,e,i,o,u)</span><span class="fd" style="font-size:21px;font-weight:800;color:#831843;">This is an</span></button>
+          <button onclick="pickRight('these')" class="card" style="flex:1;background:#e0f2fe;border-color:#0284c7;"><span style="font-size:11px;font-weight:900;color:#0369a1;">🖐️ 2+ PLURAL</span><span class="fd" style="font-size:21px;font-weight:800;color:#0c4a6e;">These are</span></button>
         </div>
       </div>
-
-      <!-- 3 Drop Slots -->
-      <div class="drop-row">
-        <div id="slot-0" class="drop-slot" ondragover="allowDrop(event,this)" ondragleave="leaveDrop(this)" ondrop="dropChip(event,0)" onclick="clearSlot(0)">
-          <span style="font-size:11px;font-weight:900;color:#6366f1;">1. STARTER</span>
-          <span id="slot-txt-0" class="fd" style="font-size:22px;font-weight:800;">Drop / Tap</span>
-        </div>
-        <div id="slot-1" class="drop-slot" ondragover="allowDrop(event,this)" ondragleave="leaveDrop(this)" ondrop="dropChip(event,1)" onclick="clearSlot(1)">
-          <span style="font-size:11px;font-weight:900;color:#ec4899;">2. a / an / ∅</span>
-          <span id="slot-txt-1" class="fd" style="font-size:22px;font-weight:800;">Drop / Tap</span>
-        </div>
-        <div id="slot-2" class="drop-slot" ondragover="allowDrop(event,this)" ondragleave="leaveDrop(this)" ondrop="dropChip(event,2)" onclick="clearSlot(2)">
-          <span style="font-size:11px;font-weight:900;color:#059669;">3. OBJECT</span>
-          <span id="slot-txt-2" class="fd" style="font-size:22px;font-weight:800;">Drop / Tap</span>
-        </div>
-      </div>
-
-      <!-- 3 Component Banks (Draggable AND Tappable!) -->
-      <div class="bank-row">
-        <div class="bank-col" style="border-color:#818cf8;"><div style="font-size:11px;font-weight:900;color:#4f46e5;text-align:center;">STARTERS</div>{_chips(0, starters)}</div>
-        <div class="bank-col" style="border-color:#f472b6;"><div style="font-size:11px;font-weight:900;color:#db2777;text-align:center;">ARTICLES</div>{_chips(1, articles)}</div>
-        <div class="bank-col" style="border-color:#34d399;"><div style="font-size:11px;font-weight:900;color:#059669;text-align:center;">OBJECTS</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">{_chips(2, objects)}</div></div>
-      </div>
+      <div id="wp2" style="display:none;flex-direction:column;gap:8px;flex:1;min-height:0;justify-content:space-between;">{ws_p2_html}</div>
     </section>
 
-    <!-- SLIDE 10: GOODBYE & WRAP-UP (EMBEDDED GOODBYE SONG!) -->
-    <section class="slide" data-step="9. Goodbye Chant &amp; Wrap-Up" data-target="Hour 2 · 5 min">
+    <!-- SLIDE 11: GOODBYE & WRAP-UP (EMBEDDED GOODBYE SONG!) -->
+    <section class="slide" data-step="10. Goodbye Chant &amp; Wrap-Up" data-target="Hour 2 · 5 min">
       <h2 style="text-align:center;font-size:28px;color:#1e1b4b;">🎉 Amazing Work, Class IV C!</h2>
       <div class="g3" style="flex:none;">
         <div class="card" style="background:#10b981;border-color:#047857;color:#fff;padding:10px;"><div style="font-size:34px;">🧹</div><b class="fd" style="font-size:20px;">Tidy Up!</b></div>

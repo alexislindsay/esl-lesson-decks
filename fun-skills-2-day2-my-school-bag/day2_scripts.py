@@ -1,4 +1,4 @@
-"""Client-side JS: slide nav, 110m timer, embedded Hello/Goodbye audio, drag-and-drop sentence builder."""
+"""Client-side JS: nav, 110m timer, audio, 3D vocab flip, 30s team combo rush, reading worksheet check."""
 
 JS = r"""
 const slides = Array.from(document.querySelectorAll('.slide'));
@@ -72,7 +72,7 @@ function seekSong(ev, k) {
   el.currentTime = Math.min(1, Math.max(0, (ev.clientX - r.left)/r.width)) * el.duration; updSong(k);
 }
 
-/* 110-Min Two-Half Timer (H1 55m / H2 55m / Full 110m) */
+/* 110-Min Two-Half Timer */
 const modes = [{l:'H1 · 55m',s:3300},{l:'H2 · 55m',s:3300},{l:'Full · 110m',s:6600}];
 let mIdx = 0, totS = 3300, remS = 3300, mainIv = null;
 function fmtMMSS(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
@@ -96,7 +96,7 @@ function toggleTimer() {
 }
 function resetTimer() { clearInterval(mainIv); mainIv = null; remS = totS; const b = document.getElementById('t-btn'); b.textContent = '▶ Start'; b.style.background = '#10b981'; updTimer(); }
 
-/* Slide 2-5 Helpers */
+/* Slides 2-6 Helpers */
 const dates = ['Friday, 11 December', 'Monday, 14 December', 'Wednesday, 16 December']; let dIdx = 0, swapped = false;
 function cycleDate() { dIdx = (dIdx + 1) % dates.length; document.getElementById('date-text').textContent = dates[dIdx]; }
 function setWeather(b) {
@@ -122,38 +122,18 @@ function resetDraw5() { clearInterval(d5Iv); d5Iv = null; d5 = 300; document.get
 
 const banks = { col1:['blue','red','green','pink','orange','purple'], col2:['blue','red','green','pink','orange','purple'], a:['ruler','pencil','book','pen','notebook'], an:['eraser','apple'], pl:['three crayons','two books','four pencils'], put:['ruler','eraser','crayons','pencil','book'] };
 const bSt = {};
-function cycleBlank(btn, k) { bSt[k] = ((bSt[k] ?? -1) + 1) % banks[k].length; btn.textContent = banks[k][bSt[k]]; playDing(); }
+function cycleBlank(btn, k) { bSt[k] = ((bSt[k] ?? -1) + 1) % banks[k].length; btn.textContent = banks[k][bSt[k]]; btn.classList.add('filled'); playDing(); }
 function setGTab(n) { [1,2,3].forEach(i => { document.getElementById(`gp${i}`).style.display = i===n?'grid':'none'; document.getElementById(`gt${i}`).classList.toggle('on', i===n); }); }
 function revQC(b) {
-  const pill = b.querySelector('.qc');
-  const shown = b.dataset.shown === '1';
+  const pill = b.querySelector('.qc'), shown = b.dataset.shown === '1';
   b.dataset.shown = shown ? '0' : '1';
   pill.textContent = shown ? '👆 Tap' : `✅ ${b.dataset.ans}`;
   pill.style.background = shown ? b.dataset.col : '#10b981';
-  b.style.background = shown ? '#fff' : '#ecfdf5';
-  playDing();
+  b.style.background = shown ? '#fff' : '#ecfdf5'; playDing();
 }
 
-/* Slide 6 Team Match */
-let team = 1, scores = {1:0,2:0}, selL = null;
-function setTeam(n) { team = n; document.getElementById('t1-btn').style.background = n===1?'#4f46e5':'#e0e7ff'; document.getElementById('t1-btn').style.color = n===1?'#fff':'#1e1b4b'; document.getElementById('t2-btn').style.background = n===2?'#f59e0b':'#fef3c7'; }
-function pickLeft(b) { if (b.classList.contains('ok')) return; document.querySelectorAll('.m-left').forEach(x => x.classList.remove('sel')); selL = b; b.classList.add('sel'); document.getElementById('m-status').textContent = '👉 Now tap the matching grammar card!'; }
-function pickRight(k) {
-  const st = document.getElementById('m-status'); if (!selL) { st.textContent = '👈 Tap a picture on the left first!'; return; }
-  if (selL.dataset.pair === k) { selL.classList.remove('sel'); selL.classList.add('ok'); selL.innerHTML += ' ✅'; scores[team]++; document.getElementById(`t${team}-sc`).textContent = scores[team]; st.textContent = `🎉 +1 Team ${team}!`; selL = null; playDing(); }
-  else st.textContent = '❌ Check 1 vs 2+ or vowel (a,e,i,o,u)!';
-}
-function resetMatch() { selL = null; scores = {1:0,2:0}; document.getElementById('t1-sc').textContent = '0'; document.getElementById('t2-sc').textContent = '0'; document.querySelectorAll('.m-left').forEach(b => { b.classList.remove('ok','sel'); b.innerHTML = b.innerHTML.replace(' ✅',''); }); }
-
-/* Slide 7 TPR & Slide 8 Prep */
-const tprs = [['✏️ ➡️ 🎒','"Put the pencil <u style=\'color:#059669\'>IN</u> the bag, please!"'],['📏 ➡️ 🪑','"Put the ruler <u style=\'color:#0284c7\'>ON</u> the chair, please!"'],['🧼 ➡️ 👝','"Put the eraser <u style=\'color:#059669\'>IN</u> the pencil case!"'],['📖 ➡️ 🧠','"Put the book <u style=\'color:#0284c7\'>ON</u> your head!"'],['🖍️ ➡️ 🎒','"Put the crayons <u style=\'color:#059669\'>IN</u> the bag!"'],['🖊️ ➡️ 🪑','"Put the pen <u style=\'color:#0284c7\'>ON</u> the desk!"']];
-let tIdx = 0, prepS = 600, prepIv = null;
-function nextTPR() { tIdx = (tIdx + 1) % tprs.length; document.getElementById('tpr-cnt').textContent = `${tIdx+1} / ${tprs.length}`; document.getElementById('tpr-ico').textContent = tprs[tIdx][0]; document.getElementById('tpr-txt').innerHTML = tprs[tIdx][1]; playDing(); }
-function togglePrep() { const b = document.getElementById('prep-btn'); if (prepIv) { clearInterval(prepIv); prepIv = null; b.textContent = 'Resume'; } else { b.textContent = 'Pause'; prepIv = setInterval(() => { if (prepS > 0) { prepS--; document.getElementById('prep-disp').textContent = fmtMMSS(prepS); } else { clearInterval(prepIv); prepIv = null; playDing(); } }, 1000); } }
-function resetPrep() { clearInterval(prepIv); prepIv = null; prepS = 600; document.getElementById('prep-disp').textContent = '10:00'; document.getElementById('prep-btn').textContent = 'Start'; }
-function starGroup(b, n) { const on = b.dataset.on === '1'; b.dataset.on = on ? '0' : '1'; b.style.background = on ? '#fff' : '#fde68a'; b.style.borderColor = on ? '#cbd5e1' : '#d97706'; b.textContent = on ? `Group ${n}` : `⭐ Group ${n}`; if (!on) playDing(); }
-
-/* Slide 9: Drag-and-Drop + Tap Sentence Builder (Matches Printed Worksheet!) */
+/* Slide 7: 30-Second Team Combo Rush (Drag or Tap!) */
+let team = 1, scores = {1:0,2:0}, rushS = 30, rushIv = null, wsIdx = 0, built = [null, null, null];
 const wsQs = [
   { ico:'📏', lbl:'1 ruler', starters:['This is',"It's"], art:'a', obj:'ruler.' },
   { ico:'🧼', lbl:'1 eraser', starters:['This is',"It's"], art:'an', obj:'eraser.' },
@@ -161,55 +141,71 @@ const wsQs = [
   { ico:'✏️', lbl:'1 pencil', starters:['This is',"It's"], art:'a', obj:'pencil.' },
   { ico:'📚📚', lbl:'2 books', starters:['These are',"They're"], art:'— (none)', obj:'books.' },
   { ico:'🍎', lbl:'1 apple', starters:['This is',"It's"], art:'an', obj:'apple.' },
+  { ico:'🪑', lbl:'1 chair', starters:['This is',"It's"], art:'a', obj:'chair.' },
+  { ico:'🪵', lbl:'1 desk', starters:['This is',"It's"], art:'a', obj:'desk.' },
 ];
-let wsIdx = 0, built = [null, null, null];
-function loadBuilderQ() {
-  const q = wsQs[wsIdx];
-  document.getElementById('ws-num').textContent = `${wsIdx+1} / ${wsQs.length}`;
-  document.getElementById('ws-icon').textContent = q.ico;
-  document.getElementById('ws-prompt').textContent = q.lbl;
-  clearBuilder();
+function setTeam(n) {
+  team = n;
+  document.getElementById('t1-btn').style.background = n===1?'#4f46e5':'#e0e7ff';
+  document.getElementById('t1-btn').style.color = n===1?'#fff':'#1e1b4b';
+  document.getElementById('t2-btn').style.background = n===2?'#f59e0b':'#fef3c7';
 }
+function toggleRush30() {
+  const b = document.getElementById('rush-btn');
+  if (rushIv) { clearInterval(rushIv); rushIv = null; b.textContent = 'Resume'; }
+  else {
+    if (rushS === 0) rushS = 30;
+    b.textContent = 'Pause';
+    rushIv = setInterval(() => {
+      if (rushS > 0) { rushS--; document.getElementById('rush-disp').textContent = fmtMMSS(rushS); }
+      else { clearInterval(rushIv); rushIv = null; b.textContent = 'Start 30s'; document.getElementById('ws-feedback').textContent = `⏰ TIME! Team ${team}: ${scores[team]}!`; playDing(); }
+    }, 1000);
+  }
+}
+function resetRush30() { clearInterval(rushIv); rushIv = null; rushS = 30; document.getElementById('rush-disp').textContent = '00:30'; document.getElementById('rush-btn').textContent = 'Start 30s'; scores = {1:0,2:0}; document.getElementById('t1-sc').textContent = '0'; document.getElementById('t2-sc').textContent = '0'; loadBuilderQ(); }
+function loadBuilderQ() { const q = wsQs[wsIdx]; document.getElementById('ws-icon').textContent = q.ico; document.getElementById('ws-prompt').textContent = q.lbl; clearBuilder(); }
 function dragChip(ev, el) { ev.dataTransfer.setData('text/plain', JSON.stringify({slotIdx: Number(el.dataset.slot), val: el.dataset.val})); }
 function placeChip(el) { placePiece(Number(el.dataset.slot), el.dataset.val); }
 function allowDrop(ev, el) { ev.preventDefault(); el.classList.add('over'); }
 function leaveDrop(el) { el.classList.remove('over'); }
-function dropChip(ev, targetSlot) {
-  ev.preventDefault(); leaveDrop(ev.currentTarget);
-  try { const d = JSON.parse(ev.dataTransfer.getData('text/plain')); placePiece(targetSlot, d.val); } catch(e) {}
-}
+function dropChip(ev, targetSlot) { ev.preventDefault(); leaveDrop(ev.currentTarget); try { const d = JSON.parse(ev.dataTransfer.getData('text/plain')); placePiece(targetSlot, d.val); } catch(e) {} }
 function placePiece(slotIdx, val) {
   built[slotIdx] = val;
   const el = document.getElementById(`slot-${slotIdx}`);
   document.getElementById(`slot-txt-${slotIdx}`).textContent = val;
-  el.classList.add('filled'); el.classList.remove('correct','wrong');
-  checkBuilder();
+  el.classList.add('filled'); el.classList.remove('correct','wrong'); checkBuilder();
 }
-function clearSlot(slotIdx) {
-  built[slotIdx] = null;
-  const el = document.getElementById(`slot-${slotIdx}`);
-  document.getElementById(`slot-txt-${slotIdx}`).textContent = 'Drop / Tap';
-  el.classList.remove('filled','correct','wrong');
-  document.getElementById('ws-feedback').textContent = '';
-}
+function clearSlot(slotIdx) { built[slotIdx] = null; const el = document.getElementById(`slot-${slotIdx}`); document.getElementById(`slot-txt-${slotIdx}`).textContent = 'Drop / Tap'; el.classList.remove('filled','correct','wrong'); document.getElementById('ws-feedback').textContent = ''; }
 function clearBuilder() { [0,1,2].forEach(clearSlot); }
 function checkBuilder() {
   if (built.some(x => x === null)) return;
-  const q = wsQs[wsIdx];
-  const ok = [q.starters.includes(built[0]), built[1] === q.art, built[2] === q.obj];
-  ok.forEach((v, i) => {
-    const el = document.getElementById(`slot-${i}`);
-    el.classList.toggle('correct', v); el.classList.toggle('wrong', !v);
-  });
+  const q = wsQs[wsIdx], ok = [q.starters.includes(built[0]), built[1] === q.art, built[2] === q.obj];
+  ok.forEach((v, i) => { const el = document.getElementById(`slot-${i}`); el.classList.toggle('correct', v); el.classList.toggle('wrong', !v); });
   const fb = document.getElementById('ws-feedback');
   if (ok.every(Boolean)) {
-    const cleanArt = built[1].startsWith('—') ? '' : built[1] + ' ';
-    fb.textContent = `✅ ${built[0]} ${cleanArt}${built[2]}`; fb.style.color = '#059669'; playDing();
-  } else {
-    fb.textContent = '❌ Check the red slot & try again!'; fb.style.color = '#e11d48';
-  }
+    scores[team]++; document.getElementById(`t${team}-sc`).textContent = scores[team];
+    fb.textContent = `🎉 +1 Team ${team}!`; fb.style.color = '#059669'; playDing();
+    setTimeout(nextBuilderQ, 650);
+  } else { fb.textContent = '❌ Fix red slot!'; fb.style.color = '#e11d48'; }
 }
 function nextBuilderQ() { wsIdx = (wsIdx + 1) % wsQs.length; loadBuilderQ(); }
+
+/* Slide 8 TPR, Slide 9 Prep, Slide 10 B&W Reading Worksheet Check */
+const tprs = [['✏️ ➡️ 🎒','"Put the pencil <u style=\'color:#059669\'>IN</u> the bag, please!"'],['📏 ➡️ 🪑','"Put the ruler <u style=\'color:#0284c7\'>ON</u> the chair, please!"'],['🧼 ➡️ 👝','"Put the eraser <u style=\'color:#059669\'>IN</u> the pencil case!"'],['📖 ➡️ 🧠','"Put the book <u style=\'color:#0284c7\'>ON</u> your head!"'],['🖍️ ➡️ 🎒','"Put the crayons <u style=\'color:#059669\'>IN</u> the bag!"'],['🖊️ ➡️ 🪑','"Put the pen <u style=\'color:#0284c7\'>ON</u> the desk!"']];
+let tIdx = 0, prepS = 600, prepIv = null, selL = null;
+function nextTPR() { tIdx = (tIdx + 1) % tprs.length; document.getElementById('tpr-cnt').textContent = `${tIdx+1} / ${tprs.length}`; document.getElementById('tpr-ico').textContent = tprs[tIdx][0]; document.getElementById('tpr-txt').innerHTML = tprs[tIdx][1]; playDing(); }
+function togglePrep() { const b = document.getElementById('prep-btn'); if (prepIv) { clearInterval(prepIv); prepIv = null; b.textContent = 'Resume'; } else { b.textContent = 'Pause'; prepIv = setInterval(() => { if (prepS > 0) { prepS--; document.getElementById('prep-disp').textContent = fmtMMSS(prepS); } else { clearInterval(prepIv); prepIv = null; playDing(); } }, 1000); } }
+function resetPrep() { clearInterval(prepIv); prepIv = null; prepS = 600; document.getElementById('prep-disp').textContent = '10:00'; document.getElementById('prep-btn').textContent = 'Start'; }
+function starGroup(b, n) { const on = b.dataset.on === '1'; b.dataset.on = on ? '0' : '1'; b.style.background = on ? '#fff' : '#fde68a'; b.style.borderColor = on ? '#cbd5e1' : '#d97706'; b.textContent = on ? `Group ${n}` : `⭐ Group ${n}`; if (!on) playDing(); }
+function setWsTab(n) { document.getElementById('wp1').style.display = n===1?'grid':'none'; document.getElementById('wp2').style.display = n===2?'flex':'none'; [1,2].forEach(i => document.getElementById(`wt${i}`).classList.toggle('on', i===n)); }
+function pickLeft(b) { if (b.classList.contains('ok')) return; document.querySelectorAll('.m-left').forEach(x => x.classList.remove('sel')); selL = b; b.classList.add('sel'); document.getElementById('m-status').textContent = '👉 Now tap the matching starter right!'; }
+function pickRight(k) {
+  const st = document.getElementById('m-status'); if (!selL) { st.textContent = '👈 Tap a reading card on the left first!'; return; }
+  if (selL.dataset.pair === k) { selL.classList.remove('sel'); selL.classList.add('ok'); selL.innerHTML += ' ✅'; st.textContent = '✅ Correct!'; selL = null; playDing(); }
+  else st.textContent = '❌ Check 1 vs 2+ or vowel (a,e,i,o,u)!';
+}
+function resetMatch() { selL = null; document.querySelectorAll('.m-left').forEach(b => { b.classList.remove('ok','sel'); b.innerHTML = b.innerHTML.replace(' ✅',''); }); document.querySelectorAll('#wp2 button').forEach(b => { b.dataset.on = '0'; b.style.background = '#fff'; const s = b.querySelector('.w2a'); s.textContent = '👆 Tap Answer'; s.style.background = '#0284c7'; }); }
+function revWs2(b) { const on = b.dataset.on === '1'; b.dataset.on = on ? '0' : '1'; const s = b.querySelector('.w2a'); s.textContent = on ? '👆 Tap Answer' : `✅ ${b.dataset.ans}`; s.style.background = on ? '#0284c7' : '#10b981'; b.style.background = on ? '#fff' : '#ecfdf5'; playDing(); }
 
 window.onload = () => { initSongs(); updateView(); updTimer(); loadBuilderQ(); };
 """

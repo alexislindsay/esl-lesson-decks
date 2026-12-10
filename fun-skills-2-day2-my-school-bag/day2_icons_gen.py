@@ -159,7 +159,35 @@ def build_all_icons(out_dir: Path):
         if flip:
             im = im.transpose(Image.FLIP_LEFT_RIGHT)
         im.save(out_dir / fname)
-    print(f"Generated 16 PNG icons in {out_dir}")
+
+    # 17. Desk
+    im, d = _new()
+    d.rounded_rectangle((22, 64, 198, 92), radius=8, fill=BROWN, outline=INK, width=6)
+    d.rectangle((36, 92, 56, 188), fill=(146, 64, 14, 255), outline=INK, width=6)
+    d.rectangle((164, 92, 184, 188), fill=(146, 64, 14, 255), outline=INK, width=6)
+    d.rectangle((56, 92, 164, 128), fill=(217, 119, 6, 255), outline=INK, width=5)
+    d.ellipse((104, 106, 116, 118), fill=YELLOW, outline=INK, width=3)
+    im.save(out_dir / "desk.png")
+
+    # 18. Chair
+    im, d = _new()
+    d.rounded_rectangle((56, 28, 164, 96), radius=12, fill=BLUE, outline=INK, width=6)
+    d.rounded_rectangle((48, 108, 172, 134), radius=8, fill=SKY, outline=INK, width=6)
+    d.rectangle((58, 134, 74, 194), fill=INK)
+    d.rectangle((146, 134, 162, 194), fill=INK)
+    d.rectangle((66, 96, 80, 110), fill=INK)
+    d.rectangle((140, 96, 154, 110), fill=INK)
+    im.save(out_dir / "chair.png")
+
+    # 19. Whiteboard / Smartboard
+    im, d = _new()
+    d.rounded_rectangle((20, 36, 200, 162), radius=12, fill=INDIGO, outline=INK, width=6)
+    d.rounded_rectangle((32, 48, 188, 146), radius=6, fill=WHITE, outline=INK, width=5)
+    d.line([(48, 76), (132, 76)], fill=BLUE, width=8)
+    d.line([(48, 104), (162, 104)], fill=GREEN, width=8)
+    d.rectangle((128, 148, 178, 162), fill=YELLOW, outline=INK, width=4)
+    im.save(out_dir / "board.png")
+    print(f"Generated 19 PNG icons in {out_dir}")
 
 
 if __name__ == "__main__":

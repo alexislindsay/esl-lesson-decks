@@ -19,7 +19,8 @@ def _uri(path: Path, mime: str) -> str:
 def main():
     hello_uri = _uri(SHARED_ASSETS / "hello_chant.mp3", "audio/mpeg")
     goodbye_uri = _uri(SHARED_ASSETS / "goodbye_chant.mp3", "audio/mpeg")
-    slides_html = build_day2_slides_p1() + build_day2_slides_p2()
+    draw_gif_uri = _uri(SHARED_ASSETS / "draw_school_bag.gif", "image/gif")
+    slides_html = build_day2_slides_p1(draw_gif_uri) + build_day2_slides_p2()
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
