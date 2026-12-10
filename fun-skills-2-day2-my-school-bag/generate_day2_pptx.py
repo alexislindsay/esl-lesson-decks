@@ -189,11 +189,11 @@ def main():
         _box(s, x + 0.14, 3.65, 2.64, 1.92, fill=RGBColor(248, 250, 252), border=c, text=t, pt=19, col=c)
     _box(s, 0.55, 6.00, 12.23, 0.95, fill=INDIGO, border=AMBER, text="GROUPS:   Group 1  •  Group 2  •  Group 3  •  Group 4  •  Group 5  •  Group 6", pt=21, col=WHITE)
 
-    # SLIDE 10: Reading Worksheet Check-Up Key (Matches B&W Half-Sheet — NO Part 3!)
+    # SLIDE 10: Reading Worksheet Check-Up Key (2-Col Match + Flipped Singular/Plural Read & Write!)
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 2  •  STEP 9  •  15 MIN", "Worksheet Check-Up: Read & Match!", "Check Part 1 (Read & Match) & Part 2 (It's a / It's an / They're) together!")
-    ans1 = "PART 1 (READ & MATCH):\n1. This is a ruler.\n2. This is an eraser.\n3. These are crayons.\n4. This is a pencil.\n5. These are books.\n6. This is an apple."
-    ans2 = "PART 2 (READ & WRITE):\n1. It's a pencil.\n2. They're books.\n3. It's an eraser.\n4. They're crayons.\n5. It's an apple."
+    _hdr(s, "HOUR 2  •  STEP 9  •  15 MIN", "Worksheet Check-Up: Read & Match!", "Matches your unified B&W handout (Part 2: Match  +  Part 3: Read & Write!)")
+    ans1 = "PART 2 (READ & MATCH — 3 Sing / 3 Plur):\n• These are crayons.   • These are apples.\n• This is a ruler.        • This is an eraser.\n• These are books.     • This is a pencil."
+    ans2 = "PART 3 (READ & WRITE — Inverted!):\n1. They're pencils.     4. They're erasers.\n2. It's a book.            5. It's a crayon.\n3. It's an apple.         6. They're rulers."
     _box(s, 0.55, 2.05, 5.95, 5.00, fill=WHITE, border=GREEN, text=ans1, pt=22, col=NAVY, align=PP_ALIGN.LEFT)
     _box(s, 6.83, 2.05, 5.95, 5.00, fill=WHITE, border=BLUE, text=ans2, pt=22, col=NAVY, align=PP_ALIGN.LEFT)
 

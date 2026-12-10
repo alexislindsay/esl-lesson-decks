@@ -28,26 +28,27 @@ def build_day2_slides_p2() -> str:
         for i in range(1, 7)
     )
 
-    # Slide 10: B&W Reading Comprehension Worksheet Check-Up (Part 1 + Part 2 — NO pics, NO Part 3!)
+    # Slide 10: B&W Reading Comprehension Check-Up (3 Sing/3 Plur Match + 100% Inverted Read & Write!)
     ws_p1 = [
-        ("a", "1.  1 ruler"), ("an", "2.  1 eraser"), ("these", "3.  3 crayons"),
-        ("a", "4.  1 pencil"), ("these", "5.  2 books"), ("an", "6.  1 apple"),
+        ("these", "crayons."), ("a", "ruler."), ("these", "apples."),
+        ("an", "eraser."), ("these", "books."), ("a", "pencil."),
     ]
     ws_p1_html = "".join(
         f'<button class="m-left" data-pair="{p}" onclick="pickLeft(this)"><span>{t}</span></button>'
         for p, t in ws_p1
     )
     ws_p2 = [
-        ("1.  (1 pencil)  ______  pencil.", "It's a pencil."),
-        ("2.  (2 books)  ______  books.", "They're books."),
-        ("3.  (1 eraser)  ______  eraser.", "It's an eraser."),
-        ("4.  (3 crayons)  ______  crayons.", "They're crayons."),
-        ("5.  (1 apple)  ______  apple.", "It's an apple."),
+        ("1.  (3 pencils)  ______  pencils.", "They're pencils."),
+        ("2.  (1 book)  ______  book.", "It's a book."),
+        ("3.  (1 apple)  ______  apple.", "It's an apple."),
+        ("4.  (2 erasers)  ______  erasers.", "They're erasers."),
+        ("5.  (1 crayon)  ______  crayon.", "It's a crayon."),
+        ("6.  (2 rulers)  ______  rulers.", "They're rulers."),
     ]
     ws_p2_html = "".join(
-        f'<button class="card" style="flex-direction:row;justify-content:space-between;padding:9px 16px;border-color:#0284c7;" data-ans="{ans}" onclick="revWs2(this)">'
-        f'<span class="fd" style="font-size:19px;font-weight:800;color:#1e293b;">{q}</span>'
-        f'<span class="w2a fd" style="background:#0284c7;color:#fff;padding:5px 14px;border-radius:10px;font-size:16px;font-weight:800;">👆 Tap Answer</span></button>'
+        f'<button class="card" style="flex-direction:row;justify-content:space-between;padding:7px 15px;border-color:#0284c7;" data-ans="{ans}" onclick="revWs2(this)">'
+        f'<span class="fd" style="font-size:18px;font-weight:800;color:#1e293b;">{q}</span>'
+        f'<span class="w2a fd" style="background:#0284c7;color:#fff;padding:4px 13px;border-radius:10px;font-size:15px;font-weight:800;">👆 Tap Answer</span></button>'
         for q, ans in ws_p2
     )
 
@@ -162,8 +163,8 @@ def build_day2_slides_p2() -> str:
     <section class="slide" data-step="9. Worksheet Check-Up: Read &amp; Match!" data-target="Hour 2 · 15 min">
       <div class="banner" style="background:#fff;border-color:#cbd5e1;padding:6px 12px;">
         <div style="display:flex;gap:8px;">
-          <button id="wt1" class="tab-btn on" style="padding:6px 14px;font-size:14px;" onclick="setWsTab(1)">1️⃣ Part 1: Read &amp; Match</button>
-          <button id="wt2" class="tab-btn" style="padding:6px 14px;font-size:14px;" onclick="setWsTab(2)">2️⃣ Part 2: Read &amp; Write</button>
+          <button id="wt1" class="tab-btn on" style="padding:6px 14px;font-size:14px;" onclick="setWsTab(1)">2️⃣ Part 2: Read &amp; Match</button>
+          <button id="wt2" class="tab-btn" style="padding:6px 14px;font-size:14px;" onclick="setWsTab(2)">3️⃣ Part 3: Read &amp; Write</button>
         </div>
         <span id="m-status" class="fd" style="font-weight:800;font-size:14.5px;color:#334155;">👆 Tap a reading card left → matching starter right!</span>
         <button onclick="resetMatch()" class="fd" style="background:#e2e8f0;font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:9px;">↺ Reset</button>
