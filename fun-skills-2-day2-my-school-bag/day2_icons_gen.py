@@ -120,7 +120,31 @@ def build_all_icons(out_dir: Path):
     d.polygon(pts, fill=YELLOW)
     d.line(pts + [pts[0]], fill=INK, width=6, joint="curve")
     im.save(out_dir / "star.png")
-    print(f"Generated 11 PNG icons in {out_dir}")
+
+    # 12. Pen
+    im, d = _new()
+    d.rounded_rectangle((28, 88, 160, 132), radius=14, fill=INDIGO, outline=INK, width=6)
+    d.rounded_rectangle((46, 74, 108, 90), radius=6, fill=SKY, outline=INK, width=5)
+    d.polygon([(160, 90), (200, 110), (160, 130)], fill=WHITE, outline=INK)
+    d.line([(160, 90), (200, 110), (160, 130)], fill=INK, width=6)
+    d.polygon([(184, 102), (200, 110), (184, 118)], fill=INK)
+    im.save(out_dir / "pen.png")
+
+    # 13. Notebook
+    im, d = _new()
+    d.rounded_rectangle((44, 30, 186, 192), radius=16, fill=GREEN, outline=INK, width=7)
+    d.rounded_rectangle((74, 58, 160, 104), radius=10, fill=WHITE, outline=INK, width=5)
+    for ry in range(48, 180, 26):
+        d.ellipse((28, ry, 58, ry + 18), fill=YELLOW, outline=INK, width=5)
+    im.save(out_dir / "notebook.png")
+
+    # 14. Pencil Case
+    im, d = _new()
+    d.rounded_rectangle((24, 68, 196, 158), radius=26, fill=PINK, outline=INK, width=7)
+    d.line([(36, 98), (184, 98)], fill=INK, width=6)
+    d.rounded_rectangle((158, 86, 182, 110), radius=6, fill=YELLOW, outline=INK, width=5)
+    im.save(out_dir / "pencil_case.png")
+    print(f"Generated 14 PNG icons in {out_dir}")
 
 
 if __name__ == "__main__":

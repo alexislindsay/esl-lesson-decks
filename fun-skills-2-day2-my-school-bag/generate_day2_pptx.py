@@ -1,4 +1,4 @@
-"""Build illustrated, Android-Smartboard-safe 10-slide PPTX (+ PDF) for Class IV C Day 2."""
+"""Build illustrated, Android-Smartboard-safe 11-slide PPTX (+ PDF) for Class IV C Day 2."""
 
 from pathlib import Path
 from pptx import Presentation
@@ -73,7 +73,7 @@ def main():
     _pic(s, "bag", 11.45, 0.32, h=1.35)
     _box(s, 0.55, 1.92, 6.85, 4.45, fill=RGBColor(238, 242, 255), border=INDIGO)
     _box(s, 0.72, 2.04, 2.40, 0.40, fill=INDIGO, border=INDIGO, text="HOUR 1  •  55 MIN", pt=13, col=WHITE)
-    h1 = [("1. Hello (10m)", "weather", AMBER), ("2. Bag Check (8m)", "bag", GREEN), ("3. Story (15m)", "books2", BLUE), ("4. Grammar (8m)", "ruler", PURPLE), ("5. Match (7m)", "crayons3", PINK), ("6. Tidy TPR (7m)", "in_bag", ORANGE)]
+    h1 = [("1. Hello (8m)", "weather", AMBER), ("2. Vocab Flash (3m)", "bag", ORANGE), ("3. a / an / -s (8m)", "eraser", PURPLE), ("4. Check Drawing (8m)", "pencil", GREEN), ("5. Story (14m)", "books2", BLUE), ("6. Match & Tidy (14m)", "in_bag", PINK)]
     for i, (t, ic, c) in enumerate(h1):
         x, y = 0.75 + (i % 3) * 2.18, 2.58 + (i // 3) * 1.84
         _box(s, x, y, 2.02, 1.66, fill=WHITE, border=c)
@@ -95,25 +95,46 @@ def main():
 
     # SLIDE 2: Warm-Up Greeting Swap + Weather Graphic (1 -> 2 -> 3 -> 4 Ping-Pong!)
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 1  •  STEP 1  •  10 MIN", "Date, Weather & Room Greeting!", "Friday, 11 December  •  sunny / cloudy / rainy / windy / cold")
+    _hdr(s, "HOUR 1  •  STEP 1  •  8 MIN", "Date, Weather & Room Greeting!", "Friday, 11 December  •  sunny / cloudy / rainy / windy / cold")
     _pic(s, "weather", 9.85, 0.42, h=1.25)
     _box(s, 0.55, 2.10, 5.95, 4.75, fill=RGBColor(254, 243, 199), border=AMBER, text="LEFT HALF OF ROOM:\n\n1. \"Hello, hello!\nHow are you today?\"\n\n3. \"Fine also!\nHow's the weather today?\"", pt=24, col=NAVY)
     _box(s, 6.83, 2.10, 5.95, 4.75, fill=RGBColor(224, 242, 254), border=BLUE, text="RIGHT HALF OF ROOM:\n\n2. \"Hi, hello! I'm fine, thanks!\nHow about you?\"\n\n4. \"The weather today is\n[sunny / cloudy / rainy / cold]!\"", pt=24, col=NAVY)
 
-    # SLIDE 3: Day 1 Drawing Check + Illustrated Model Bag/Objects
+    # SLIDE 3: Quick Vocab Refresher (2-3 Min Flash!)
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 1  •  STEP 2  •  8 MIN", "Check Your School Bag Drawing!", "Check a / an / plural -s in your notebook!")
+    _hdr(s, "HOUR 1  •  STEP 2  •  3 MIN", "Quick Flash: Meet My School Bag!", "Listen, repeat & hold up YOUR item! (Fast 2-3 min reminder)")
+    vocab9 = [("books2", "book"), ("pen", "pen"), ("pencil", "pencil"), ("eraser", "rubber / eraser"), ("ruler", "ruler"), ("crayons3", "crayon"), ("notebook", "notebook"), ("pencil_case", "pencil case"), ("bag", "bag")]
+    for i, (ic, w) in enumerate(vocab9):
+        x, y = 0.55 + (i % 3) * 4.16, 2.02 + (i // 3) * 1.72
+        _box(s, x, y, 3.92, 1.50, fill=WHITE, border=AMBER, text=w, pt=24, col=NAVY, pad_l=1.42, align=PP_ALIGN.LEFT)
+        _pic(s, ic, x + 0.18, y + 0.20, h=1.08)
+
+    # SLIDE 4: GRAMMAR FIRST! (a vs. an & 1 vs. 2+ BEFORE Checking Drawings!)
+    s = prs.slides.add_slide(b); _bg(s)
+    _hdr(s, "HOUR 1  •  STEP 3  •  8 MIN", "Grammar First: a vs. an  &  1 vs. 2+", "Learn the rule first, then check YOUR Day 1 school bag drawing!")
+    _box(s, 0.55, 2.05, 5.95, 2.35, fill=RGBColor(253, 242, 248), border=PINK, text="VOWELS (A, E, I, O, U) -> AN!\nan eraser  •  an apple", pt=23, col=PINK, pad_l=1.85, align=PP_ALIGN.LEFT)
+    _pic(s, "eraser", 0.78, 2.55, h=1.32)
+    _box(s, 6.83, 2.05, 5.95, 2.35, fill=RGBColor(236, 253, 245), border=GREEN, text="OTHER LETTERS (B, C, P, R...) -> A!\na pencil  •  a ruler  •  a book", pt=22, col=GREEN, pad_l=1.85, align=PP_ALIGN.LEFT)
+    _pic(s, "pencil", 7.05, 2.55, h=1.32)
+    _box(s, 0.55, 4.65, 5.95, 2.35, fill=WHITE, border=GREEN, text="1 THING (Singular):\nThis is a ruler.  /  It's a ruler.", pt=22, col=NAVY, pad_l=1.85, align=PP_ALIGN.LEFT)
+    _pic(s, "ruler", 0.78, 5.15, h=1.32)
+    _box(s, 6.83, 4.65, 5.95, 2.35, fill=RGBColor(240, 249, 255), border=BLUE, text="2+ THINGS (Plural -s!):\nThese are crayons.  /  They're crayons.", pt=21, col=NAVY, pad_l=1.85, align=PP_ALIGN.LEFT)
+    _pic(s, "crayons3", 7.05, 5.12, h=1.38)
+
+    # SLIDE 5: NOW Check & Label YOUR Day 1 School Bag Drawing!
+    s = prs.slides.add_slide(b); _bg(s)
+    _hdr(s, "HOUR 1  •  STEP 4  •  8 MIN", "Now Check & Label YOUR Day 1 Drawing!", "1. Open YOUR drawing  •  2. Label YOUR items (a / an / -s)  •  3. Check your sentence!")
     _box(s, 0.55, 2.02, 3.65, 2.35, fill=RGBColor(238, 242, 255), border=INDIGO)
     _pic(s, "bag", 1.45, 2.22, h=1.95)
-    _box(s, 4.45, 2.02, 8.33, 2.35, fill=RGBColor(255, 251, 235), border=AMBER, text="\"I've got  A  ruler,  AN  eraser,\nand three pencil-S  in my school bag.\"", pt=26, col=INDIGO)
-    for i, (t, ic, c) in enumerate([("A  (1 consonant)\na ruler", "ruler", GREEN), ("AN  (vowel a,e,i,o,u)\nan eraser", "eraser", PINK), ("-S  (2+ plural)\nthree pencils", "crayons3", BLUE)]):
+    _box(s, 4.45, 2.02, 8.33, 2.35, fill=RGBColor(255, 251, 235), border=AMBER, text="\"I've got  A  _____,  AN  _____,\nand _____-S  in my school bag.\"", pt=26, col=INDIGO)
+    for i, (t, ic, c) in enumerate([("A  (1 consonant)\na ruler · a book", "ruler", GREEN), ("AN  (vowel a,e,i,o,u)\nan eraser · an apple", "eraser", PINK), ("-S  (2+ plural)\ntwo books · three pencils", "crayons3", BLUE)]):
         x = 0.55 + i * 4.18
-        _box(s, x, 4.62, 3.92, 2.35, fill=WHITE, border=c, text=t, pt=19, col=c, pad_l=1.35, align=PP_ALIGN.LEFT)
+        _box(s, x, 4.62, 3.92, 2.35, fill=WHITE, border=c, text=t, pt=18, col=c, pad_l=1.35, align=PP_ALIGN.LEFT)
         _pic(s, ic, x + 0.18, 5.20, h=1.12)
 
-    # SLIDE 4: Shared Reading "That's My Bag!"
+    # SLIDE 6: Shared Reading "That's My Bag!"
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 1  •  STEP 3  •  15 MIN", "Story Read-Along: \"That's My Bag!\"", "Follow along on your printed half-sheet script!")
+    _hdr(s, "HOUR 1  •  STEP 5  •  14 MIN", "Story Read-Along: \"That's My Bag!\"", "Follow along on your printed half-sheet script!")
     _pic(s, "books2", 11.20, 0.35, h=1.35)
     script = (
         "A: Hi!     B: Hi! How are you?     A: I'm fine, thanks! How about you?     B: I'm fine also!\n\n"
@@ -124,30 +145,18 @@ def main():
     )
     _box(s, 0.55, 2.00, 12.23, 5.05, fill=WHITE, border=INDIGO, text=script, pt=21, col=NAVY, align=PP_ALIGN.LEFT)
 
-    # SLIDE 5: Mini-ESA Grammar Discovery + Crisp Icons
+    # SLIDE 7: Team Matching Game + 6 Crisp Picture Cards!
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 1  •  STEP 4  •  8 MIN", "Grammar Discovery: 1 vs. 2+  &  a vs. an", "Singular (1 thing) vs. Plural (2+ things)")
-    _box(s, 0.55, 2.05, 5.95, 2.35, fill=RGBColor(236, 253, 245), border=GREEN, text="1 THING (Singular):\nThis is a ruler.\nIt's a ruler.", pt=22, col=NAVY, pad_l=1.85, align=PP_ALIGN.LEFT)
-    _pic(s, "ruler", 0.78, 2.55, h=1.35)
-    _box(s, 6.83, 2.05, 5.95, 2.35, fill=RGBColor(240, 249, 255), border=BLUE, text="2+ THINGS (Plural):\nThese are crayons.\nThey're crayons.", pt=22, col=NAVY, pad_l=1.85, align=PP_ALIGN.LEFT)
-    _pic(s, "crayons3", 7.05, 2.52, h=1.40)
-    _box(s, 0.55, 4.65, 5.95, 2.35, fill=RGBColor(253, 242, 248), border=PINK, text="VOWELS (A, E, I, O, U) -> AN:\nan eraser  •  an apple", pt=22, col=PINK, pad_l=1.85, align=PP_ALIGN.LEFT)
-    _pic(s, "apple", 0.80, 5.15, h=1.35)
-    _box(s, 6.83, 4.65, 5.95, 2.35, fill=WHITE, border=INDIGO, text="QUICK CHECK:\n1 eraser -> It's an eraser!\n2 books -> They're books!", pt=21, col=INDIGO, pad_l=1.85, align=PP_ALIGN.LEFT)
-    _pic(s, "books2", 7.05, 5.15, h=1.35)
-
-    # SLIDE 6: Team Matching Game + 6 Crisp Picture Cards!
-    s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 1  •  STEP 5  •  7 MIN", "Team Matching Game! (Team 1 vs. Team 2)", "Match each picture with: This is a / This is an / These are!")
+    _hdr(s, "HOUR 1  •  STEP 6A  •  7 MIN", "Team Matching Game! (Team 1 vs. Team 2)", "Match each picture with: This is a / This is an / These are!")
     items6 = [("pencil", "1 pencil  ->  This is a"), ("crayons3", "3 crayons  ->  These are"), ("eraser", "1 eraser  ->  This is an"), ("books2", "2 books  ->  These are"), ("apple", "1 apple  ->  This is an"), ("ruler", "4 rulers  ->  These are")]
     for i, (ic, t) in enumerate(items6):
         x, y = 0.55 + (i % 2) * 6.22, 2.02 + (i // 2) * 1.72
         _box(s, x, y, 6.00, 1.50, fill=WHITE, border=PURPLE, text=t, pt=23, col=NAVY, pad_l=1.55, align=PP_ALIGN.LEFT)
         _pic(s, ic, x + 0.22, y + 0.18, h=1.12)
 
-    # SLIDE 7: Imperative TPR ("Let's Tidy Up!") + IN / ON Visual Diagrams!
+    # SLIDE 8: Imperative TPR ("Let's Tidy Up!") + IN / ON Visual Diagrams!
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 1  •  STEP 6  •  7 MIN", "Let's Tidy Up! (IN vs. ON)", "Listen and do the action with your school objects!")
+    _hdr(s, "HOUR 1  •  STEP 6B  •  7 MIN", "Let's Tidy Up! (IN vs. ON)", "Listen and do the action with your school objects!")
     _box(s, 0.55, 2.02, 5.95, 1.85, fill=RGBColor(236, 253, 245), border=GREEN, text="IN (Inside):\n\"Put the ruler IN\nthe bag!\"", pt=22, col=NAVY, pad_l=2.25, align=PP_ALIGN.LEFT)
     _pic(s, "in_bag", 0.72, 2.18, h=1.50)
     _box(s, 6.83, 2.02, 5.95, 1.85, fill=RGBColor(240, 249, 255), border=BLUE, text="ON (On Top):\n\"Put the book ON\nthe desk!\"", pt=22, col=NAVY, pad_l=2.25, align=PP_ALIGN.LEFT)

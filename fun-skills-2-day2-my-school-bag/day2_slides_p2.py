@@ -28,8 +28,27 @@ def build_day2_slides_p2() -> str:
         )
 
     return f"""
-    <!-- SLIDE 6: TEAM MATCHING GAME -->
-    <section class="slide" data-step="5. Interactive Team Matching Game" data-target="Hour 1 · 7 min">
+    <!-- SLIDE 6: SHARED READING "THAT'S MY BAG!" (MATCHES PRINTED SKIT!) -->
+    <section class="slide" data-step="5. Shared Reading: 'That's My Bag!'" data-target="Hour 1 · 14 min">
+      <div class="banner" style="background:#e0f2fe;border-color:#38bdf8;">
+        <h2 style="font-size:22px;color:#0c4a6e;">📖 "That's My Bag!" — Tap Any Blank to Fill!</h2>
+        <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:12.5px;padding:4px 11px;border-radius:10px;">Matches Printed Half-Sheet!</span>
+      </div>
+      <div class="card" style="flex:1;align-items:stretch;text-align:left;justify-content:space-around;padding:12px 18px;font-size:16px;font-weight:800;border-color:#a5b4fc;">
+        <div><b style="color:#d97706;">A:</b> Hi! &nbsp;&nbsp; <b style="color:#059669;">B:</b> Hi! How are you? &nbsp;&nbsp; <b style="color:#d97706;">A:</b> I'm fine, thanks! How about you? &nbsp;&nbsp; <b style="color:#059669;">B:</b> I'm fine also!</div>
+        <div><b style="color:#0284c7;">C:</b> Look! I've got a <button onclick="cycleBlank(this,'col1')" class="fd" style="background:#fde68a;border:2px solid #f59e0b;padding:2px 10px;border-radius:8px;font-weight:800;">[colour ▾]</button> bag! Inside the bag:</div>
+        <div class="g3" style="flex:none;">
+          <div style="background:#ecfdf5;border:2px solid #6ee7b7;border-radius:12px;padding:6px 10px;">1. This is a <button onclick="cycleBlank(this,'a')" class="fd" style="background:#a7f3d0;border:2px solid #10b981;padding:2px 8px;border-radius:7px;font-weight:800;">[1 item ▾]</button></div>
+          <div style="background:#fdf2f8;border:2px solid #f9a8d4;border-radius:12px;padding:6px 10px;">2. This is an <button onclick="cycleBlank(this,'an')" class="fd" style="background:#fbcfe8;border:2px solid #ec4899;padding:2px 8px;border-radius:7px;font-weight:800;">[vowel ▾]</button></div>
+          <div style="background:#f0f9ff;border:2px solid #7dd3fc;border-radius:12px;padding:6px 10px;">3. These are <button onclick="cycleBlank(this,'pl')" class="fd" style="background:#bae6fd;border:2px solid #0284c7;padding:2px 8px;border-radius:7px;font-weight:800;">[2+ items ▾]</button></div>
+        </div>
+        <div><b style="color:#e11d48;">D:</b> Hey, that's my <button onclick="cycleBlank(this,'col2')" class="fd" style="background:#fde68a;border:2px solid #f59e0b;padding:2px 10px;border-radius:8px;font-weight:800;">[colour ▾]</button> bag! <b>Put the</b> <button onclick="cycleBlank(this,'put')" class="fd" style="background:#e9d5ff;border:2px solid #a855f7;padding:2px 10px;border-radius:8px;font-weight:800;">[item ▾]</button> <b>IN the bag, please!</b></div>
+        <div><b style="color:#0284c7;">C:</b> Yes! Here you are! &nbsp;&nbsp; <b style="color:#e11d48;">D:</b> Thank you! &nbsp;&nbsp; <b style="color:#4f46e5;">ALL:</b> Goodbye! 👋</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: TEAM MATCHING GAME -->
+    <section class="slide" data-step="6A. Interactive Team Matching Game" data-target="Hour 1 · 7 min">
       <div class="banner" style="background:#fff;border-color:#cbd5e1;">
         <div style="display:flex;gap:8px;">
           <button id="t1-btn" onclick="setTeam(1)" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:15px;padding:5px 12px;border-radius:10px;">🔵 Team 1: <span id="t1-sc">0</span></button>
@@ -48,8 +67,8 @@ def build_day2_slides_p2() -> str:
       </div>
     </section>
 
-    <!-- SLIDE 7: IMPERATIVE TPR GAME ("LET'S TIDY UP!") -->
-    <section class="slide" data-step="6. Imperative TPR Game: Let's Tidy Up!" data-target="Hour 1 · 7 min">
+    <!-- SLIDE 8: IMPERATIVE TPR GAME ("LET'S TIDY UP!") -->
+    <section class="slide" data-step="6B. Imperative TPR Game: Let's Tidy Up!" data-target="Hour 1 · 7 min">
       <div class="g2" style="flex:none;">
         <div class="banner" style="background:#ecfdf5;border-color:#10b981;justify-content:flex-start;">
           <svg viewBox="0 0 90 74" style="width:74px;height:62px;flex-shrink:0;"><rect x="18" y="28" width="54" height="42" rx="12" fill="#10b981" stroke="#065f46" stroke-width="3"/><g class="anim-in"><rect x="39" y="8" width="12" height="32" rx="3" fill="#facc15" stroke="#854d0e" stroke-width="2"/></g></svg>

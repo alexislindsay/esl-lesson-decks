@@ -113,6 +113,7 @@ function swapSides() {
   L.innerHTML = R.innerHTML; L.style.background = R.style.background; L.style.borderColor = R.style.borderColor;
   R.innerHTML = tmp; R.style.background = tmpBg; R.style.borderColor = tmpBd; playDing();
 }
+function litVocab(b) { document.querySelectorAll('.v-card').forEach(x => x.classList.remove('lit')); b.classList.add('lit'); playDing(); }
 function pulseHL(id) { ['hl-a','hl-an','hl-s'].forEach(x => document.getElementById(x).classList.remove('pulse-hl')); document.getElementById(id).classList.add('pulse-hl'); playDing(); }
 let d5 = 300, d5Iv = null;
 function toggleDraw5() { const b = document.getElementById('draw5-btn'); if (d5Iv) { clearInterval(d5Iv); d5Iv = null; b.textContent = 'Resume'; } else { b.textContent = 'Pause'; d5Iv = setInterval(() => { if (d5 > 0) { d5--; document.getElementById('draw5-disp').textContent = fmtMMSS(d5); } else { clearInterval(d5Iv); d5Iv = null; playDing(); } }, 1000); } }

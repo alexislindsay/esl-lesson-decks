@@ -72,6 +72,12 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
 .m-left.sel { border-color: #4f46e5; background: #eef2ff; box-shadow: 0 0 0 3px rgba(79,70,229,.35); }
 .m-left.ok { border-color: #10b981; background: #d1fae5; color: #064e3b; }
 
+/* Slide 3: Quick Vocab Refresher Cards (Matches Day 1 Meet My School Bag!) */
+.v-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 10px; flex: 1; min-height: 0; }
+.v-card { background: #fff; border: 3px solid #f59e0b; border-radius: 18px; padding: 8px 12px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--fd); font-weight: 800; font-size: clamp(19px, 2.2vw, 26px); color: #0f172a; box-shadow: 0 3px 8px rgba(0,0,0,.06); }
+.v-card.lit { background: #fef3c7; border-color: #d97706; transform: scale(1.04); box-shadow: 0 0 0 4px rgba(245,158,11,.35); }
+.v-art { font-size: 13px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-left: auto; }
+
 /* Slide 9: Drag-and-Drop + Tap Sentence Builder */
 .builder-top { display: flex; align-items: center; justify-content: space-between; background: #eef2ff; border: 3px solid #818cf8; border-radius: 16px; padding: 8px 14px; gap: 10px; }
 .drop-row { display: grid; grid-template-columns: 1.2fr .85fr 1.2fr; gap: 10px; }
@@ -114,7 +120,7 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
           <div style="display:flex;align-items:center;gap:7px;">
             <button id="prev-btn" onclick="changeSlide(-1)" class="fd" style="background:#fff;border:2px solid #94a3b8;font-weight:800;font-size:13.5px;padding:5px 11px;border-radius:10px;">◀ PREV</button>
             <div style="display:flex;flex-direction:column;align-items:center;">
-              <span id="counter" class="fd" style="font-size:12px;font-weight:800;color:#4338ca;">1 / 10</span>
+              <span id="counter" class="fd" style="font-size:12px;font-weight:800;color:#4338ca;">1 / 11</span>
               <div id="slide-dots" style="display:flex;gap:5px;margin-top:2px;"></div>
             </div>
             <button id="next-btn" onclick="changeSlide(1)" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:13.5px;padding:5px 14px;border-radius:10px;">NEXT ▶</button>
@@ -127,7 +133,7 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
         <div class="prog-track"><div id="prog-fill" class="prog-fill" style="width:100%;"></div></div>
       </header>
       <main class="stage">
-    <!-- SLIDE 1: SQUARE-GRID 2-HOUR AGENDA (NO SKINNY RECTANGLES!) -->
+    <!-- SLIDE 1: SQUARE-GRID 2-HOUR AGENDA -->
     <section class="slide active" data-step="Today's 2-Hour Plan" data-target="110 Min · Double Lesson">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
         <div>
@@ -140,23 +146,23 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
         <div class="hour-box" style="background:#eef2ff;border-color:#a5b4fc;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:12px;padding:2px 10px;border-radius:999px;">HOUR 1 · 55 MIN</span>
-            <span style="font-size:12px;font-weight:900;color:#4338ca;">Learn &amp; Play</span>
+            <span style="font-size:12px;font-weight:900;color:#4338ca;">Review, Grammar &amp; Play</span>
           </div>
-          <div class="sq-grid-3x2"><button class="sq-tile" style="border-color:#f59e0b;" onclick="goTo(1)"><span class="sq-ico">👋</span><span class="sq-lbl">1. Hello</span><span class="sq-min" style="background:#f59e0b;">10m</span></button><button class="sq-tile" style="border-color:#10b981;" onclick="goTo(2)"><span class="sq-ico">🎨</span><span class="sq-lbl">2. Bag Check</span><span class="sq-min" style="background:#10b981;">8m</span></button><button class="sq-tile" style="border-color:#0ea5e9;" onclick="goTo(3)"><span class="sq-ico">📖</span><span class="sq-lbl">3. Story</span><span class="sq-min" style="background:#0ea5e9;">15m</span></button><button class="sq-tile" style="border-color:#8b5cf6;" onclick="goTo(4)"><span class="sq-ico">✨</span><span class="sq-lbl">4. Grammar</span><span class="sq-min" style="background:#8b5cf6;">8m</span></button><button class="sq-tile" style="border-color:#ec4899;" onclick="goTo(5)"><span class="sq-ico">🎯</span><span class="sq-lbl">5. Match Game</span><span class="sq-min" style="background:#ec4899;">7m</span></button><button class="sq-tile" style="border-color:#f97316;" onclick="goTo(6)"><span class="sq-ico">🧹</span><span class="sq-lbl">6. Tidy TPR</span><span class="sq-min" style="background:#f97316;">7m</span></button></div>
+          <div class="sq-grid-3x2"><button class="sq-tile" style="border-color:#f59e0b;" onclick="goTo(1)"><span class="sq-ico">👋</span><span class="sq-lbl">1. Hello</span><span class="sq-min" style="background:#f59e0b;">8m</span></button><button class="sq-tile" style="border-color:#eab308;" onclick="goTo(2)"><span class="sq-ico">🎒</span><span class="sq-lbl">2. Vocab Flash</span><span class="sq-min" style="background:#eab308;">3m</span></button><button class="sq-tile" style="border-color:#8b5cf6;" onclick="goTo(3)"><span class="sq-ico">✨</span><span class="sq-lbl">3. a / an / -s</span><span class="sq-min" style="background:#8b5cf6;">8m</span></button><button class="sq-tile" style="border-color:#10b981;" onclick="goTo(4)"><span class="sq-ico">🎨</span><span class="sq-lbl">4. Check Drawing</span><span class="sq-min" style="background:#10b981;">8m</span></button><button class="sq-tile" style="border-color:#0ea5e9;" onclick="goTo(5)"><span class="sq-ico">📖</span><span class="sq-lbl">5. Story</span><span class="sq-min" style="background:#0ea5e9;">14m</span></button><button class="sq-tile" style="border-color:#ec4899;" onclick="goTo(6)"><span class="sq-ico">🎯</span><span class="sq-lbl">6. Match & Tidy</span><span class="sq-min" style="background:#ec4899;">14m</span></button></div>
         </div>
         <div class="hour-box" style="background:#ecfdf5;border-color:#6ee7b7;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span class="fd" style="background:#059669;color:#fff;font-weight:800;font-size:12px;padding:2px 10px;border-radius:999px;">HOUR 2 · 55 MIN</span>
             <span style="font-size:12px;font-weight:900;color:#047857;">Act &amp; Practise</span>
           </div>
-          <div class="sq-grid-2x2"><button class="sq-tile" style="border-color:#f59e0b;" onclick="goTo(7)"><span class="sq-ico">👥</span><span class="sq-lbl">7. Skit Prep</span><span class="sq-min" style="background:#f59e0b;">10m</span></button><button class="sq-tile" style="border-color:#f97316;" onclick="goTo(7)"><span class="sq-ico">🎭</span><span class="sq-lbl">8. Show Time!</span><span class="sq-min" style="background:#f97316;">25m</span></button><button class="sq-tile" style="border-color:#0ea5e9;" onclick="goTo(8)"><span class="sq-ico">📝</span><span class="sq-lbl">9. Worksheet</span><span class="sq-min" style="background:#0ea5e9;">15m</span></button><button class="sq-tile" style="border-color:#e11d48;" onclick="goTo(9)"><span class="sq-ico">👋</span><span class="sq-lbl">10. Goodbye</span><span class="sq-min" style="background:#e11d48;">5m</span></button></div>
+          <div class="sq-grid-2x2"><button class="sq-tile" style="border-color:#f59e0b;" onclick="goTo(8)"><span class="sq-ico">👥</span><span class="sq-lbl">7. Skit Prep</span><span class="sq-min" style="background:#f59e0b;">10m</span></button><button class="sq-tile" style="border-color:#f97316;" onclick="goTo(8)"><span class="sq-ico">🎭</span><span class="sq-lbl">8. Show Time!</span><span class="sq-min" style="background:#f97316;">25m</span></button><button class="sq-tile" style="border-color:#0ea5e9;" onclick="goTo(9)"><span class="sq-ico">📝</span><span class="sq-lbl">9. Worksheet</span><span class="sq-min" style="background:#0ea5e9;">15m</span></button><button class="sq-tile" style="border-color:#e11d48;" onclick="goTo(10)"><span class="sq-ico">👋</span><span class="sq-lbl">10. Goodbye</span><span class="sq-min" style="background:#e11d48;">5m</span></button></div>
         </div>
       </div>
       <div class="audio-bar"><span style="font-size:13px;font-weight:800;color:#fde68a;">🎧 "1, 2, 3, come on! Hello, hello, how are you?"</span><div style="display:flex;align-items:center;gap:7px;flex:1;min-width:220px;"><button id="btn-hello" class="song-btn" onclick="toggleSong('hello')">▶ Play Hello Song</button><button onclick="restartSong('hello')" style="background:#4338ca;color:#fff;font-weight:800;padding:6px 9px;border-radius:9px;">↺</button><div class="scrub" onclick="seekSong(event,'hello')"><div id="fill-hello" class="scrub-fill"></div></div><span id="time-hello" class="song-time">0:00</span></div></div>
     </section>
 
     <!-- SLIDE 2: WARM-UP DATE, WEATHER & ROOM SWAP -->
-    <section class="slide" data-step="1. Warm-Up: Date, Weather &amp; Greeting" data-target="Hour 1 · 10 min">
+    <section class="slide" data-step="1. Warm-Up: Date, Weather &amp; Greeting" data-target="Hour 1 · 8 min">
       <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px;">
         <button onclick="cycleDate()" class="card" style="border-color:#818cf8;padding:8px;">
           <span style="font-size:11px;font-weight:900;color:#6366f1;text-transform:uppercase;">📅 Tap Date</span>
@@ -179,32 +185,82 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
       <div style="text-align:center;"><button onclick="swapSides()" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:17px;padding:8px 24px;border-radius:14px;">🔄 Swap Sides!</button></div>
     </section>
 
-    <!-- SLIDE 3: DAY 1 DRAWING CHECK (a / an / -s) -->
-    <section class="slide" data-step="2. Day 1 Drawing Check (a / an / -s)" data-target="Hour 1 · 8 min">
+    <!-- SLIDE 3: QUICK VOCABULARY REFRESHER (2-3 MIN FLASH!) -->
+    <section class="slide" data-step="2. Quick Vocab Flash: My School Bag!" data-target="Hour 1 · 3 min">
+      <div class="banner" style="background:#fef3c7;border-color:#f59e0b;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:32px;">🎒</span>
+          <div>
+            <h2 style="font-size:23px;color:#78350f;">Quick Flash: Meet My School Bag!</h2>
+            <p style="font-size:12.5px;font-weight:800;color:#92400e;">Listen, repeat &amp; hold up YOUR item! (Tap any card to spotlight)</p>
+          </div>
+        </div>
+        <span class="fd" style="background:#f59e0b;color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:10px;">⚡ Fast 2–3 min review!</span>
+      </div>
+      <div class="v-grid"><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">📖</span><span>book</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">🖊️</span><span>pen</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">✏️</span><span>pencil</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">🧼</span><span>rubber / eraser</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">📏</span><span>ruler</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">🖍️</span><span>crayon</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">📓</span><span>notebook</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">👝</span><span>pencil case</span></button><button class="v-card" onclick="litVocab(this)"><span style="font-size:clamp(30px,4.5vh,42px);">🎒</span><span>bag</span></button></div>
+    </section>
+
+    <!-- SLIDE 4: GRAMMAR FIRST! (a vs. an & 1 vs. 2+ BEFORE CHECKING DRAWINGS!) -->
+    <section class="slide" data-step="3. Grammar First: a vs. an &amp; 1 vs. 2+" data-target="Hour 1 · 8 min">
+      <div class="g3" style="flex:none;">
+        <button id="gt1" class="tab-btn on" onclick="setGTab(1)">1️⃣ a vs. an (1 thing!)</button>
+        <button id="gt2" class="tab-btn" onclick="setGTab(2)">2️⃣ 1 Thing vs. 2+ (-s!)</button>
+        <button id="gt3" class="tab-btn" onclick="setGTab(3)">3️⃣ Try It: Tap Check!</button>
+      </div>
+      <div id="gp1" class="g2">
+        <div class="card" style="background:#fdf2f8;border-color:#ec4899;">
+          <span class="fd" style="background:#db2777;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">VOWELS: A · E · I · O · U</span>
+          <div class="fd" style="font-size:38px;font-weight:900;color:#db2777;">Use AN!</div>
+          <div class="fd" style="background:#fff;border:2px solid #ec4899;border-radius:14px;padding:12px 20px;font-size:24px;font-weight:800;width:100%;">🧼 <u style="color:#db2777;">an</u> <b>e</b>raser<br/>🍎 <u style="color:#db2777;">an</u> <b>a</b>pple</div>
+        </div>
+        <div class="card" style="background:#ecfdf5;border-color:#10b981;">
+          <span class="fd" style="background:#059669;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">ALL OTHER LETTERS (B, C, P, R...)</span>
+          <div class="fd" style="font-size:38px;font-weight:900;color:#059669;">Use A!</div>
+          <div class="fd" style="background:#fff;border:2px solid #10b981;border-radius:14px;padding:12px 20px;font-size:24px;font-weight:800;width:100%;">✏️ <u style="color:#059669;">a</u> <b>p</b>encil · 📏 <u style="color:#059669;">a</u> <b>r</b>uler<br/>📖 <u style="color:#059669;">a</u> <b>b</b>ook · 📓 <u style="color:#059669;">a</u> <b>n</b>otebook</div>
+        </div>
+      </div>
+      <div id="gp2" class="g2" style="display:none;">
+        <div class="card" style="background:#ecfdf5;border-color:#10b981;"><span class="fd" style="background:#059669;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">☝️ 1 THING (Singular)</span><div style="font-size:60px;">📏</div><div class="fd" style="background:#fff;border:2px solid #10b981;border-radius:14px;padding:10px 18px;font-size:23px;font-weight:800;">This is <u>a</u> ruler.<br/>It's <u>a</u> ruler.</div></div>
+        <div class="card" style="background:#f0f9ff;border-color:#0284c7;"><span class="fd" style="background:#0284c7;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">🖐️ 2+ THINGS (Plural -s!)</span><div style="font-size:56px;">🖍️🖍️🖍️</div><div class="fd" style="background:#fff;border:2px solid #0284c7;border-radius:14px;padding:10px 18px;font-size:23px;font-weight:800;">These are crayon<u>s</u>.<br/>They're crayon<u>s</u>.</div></div>
+      </div>
+      <div id="gp3" class="g3" style="display:none;">
+        <button class="card" style="border-color:#ec4899;" onclick="revQC(this,'It's an eraser!')"><div style="font-size:56px;">🧼</div><div class="fd" style="font-size:17px;color:#64748b;">1 eraser → ?</div><span class="qc fd" style="background:#ec4899;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#0284c7;" onclick="revQC(this,'They're books!')"><div style="font-size:56px;">📚📚</div><div class="fd" style="font-size:17px;color:#64748b;">2 books → ?</div><span class="qc fd" style="background:#0284c7;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+        <button class="card" style="border-color:#10b981;" onclick="revQC(this,'It's a pencil!')"><div style="font-size:56px;">✏️</div><div class="fd" style="font-size:17px;color:#64748b;">1 pencil → ?</div><span class="qc fd" style="background:#10b981;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: NOW CHECK & LABEL YOUR DAY 1 SCHOOL BAG DRAWING! -->
+    <section class="slide" data-step="4. Check &amp; Label YOUR Day 1 Drawing!" data-target="Hour 1 · 8 min">
       <div class="banner" style="background:#eef2ff;border-color:#818cf8;">
-        <h2 style="font-size:24px;color:#1e1b4b;">🎨 Check Your School Bag Drawing!</h2>
+        <h2 style="font-size:23px;color:#1e1b4b;">🎨 Now Check &amp; Label YOUR Day 1 Drawing!</h2>
         <div class="pill-box">
           <span>⏱️</span><span id="draw5-disp" class="fd" style="font-weight:800;font-size:17px;width:48px;text-align:center;">05:00</span>
           <button id="draw5-btn" onclick="toggleDraw5()" class="fd" style="background:#f59e0b;color:#fff;font-weight:800;font-size:12px;padding:4px 9px;border-radius:8px;">Start 5m</button>
           <button onclick="resetDraw5()" style="background:#e2e8f0;font-weight:800;font-size:12px;padding:4px 7px;border-radius:8px;">↺</button>
         </div>
       </div>
-      <div class="card" style="flex:1;border-color:#c7d2fe;gap:14px;padding:16px;">
-        <div class="fd" style="background:#fffbeb;border:3px solid #f59e0b;border-radius:18px;padding:16px 20px;font-size:27px;font-weight:800;line-height:1.45;">
-          "I've got <span id="hl-a" style="display:inline-block;background:#a7f3d0;border:2px solid #10b981;padding:0 10px;border-radius:10px;">a</span> ruler,
-          <span id="hl-an" style="display:inline-block;background:#fbcfe8;border:2px solid #ec4899;padding:0 10px;border-radius:10px;">an</span> eraser,
-          and three pencil<span id="hl-s" style="display:inline-block;background:#bae6fd;border:2px solid #0284c7;padding:0 10px;border-radius:10px;">-s</span> in my school bag."
+      <div class="g3" style="flex:none;">
+        <div style="background:#fef3c7;border:2.5px solid #f59e0b;border-radius:12px;padding:6px 10px;text-align:center;font-weight:800;font-size:14.5px;color:#78350f;">1️⃣ Open YOUR Day 1 bag drawing</div>
+        <div style="background:#e0e7ff;border:2.5px solid #6366f1;border-radius:12px;padding:6px 10px;text-align:center;font-weight:800;font-size:14.5px;color:#312e81;">2️⃣ Label YOUR items: a / an / -s</div>
+        <div style="background:#d1fae5;border:2.5px solid #10b981;border-radius:12px;padding:6px 10px;text-align:center;font-weight:800;font-size:14.5px;color:#065f46;">3️⃣ Check your sentence below!</div>
+      </div>
+      <div class="card" style="flex:1;border-color:#c7d2fe;gap:12px;padding:14px;">
+        <div class="fd" style="background:#fffbeb;border:3px solid #f59e0b;border-radius:18px;padding:14px 20px;font-size:26px;font-weight:800;line-height:1.45;">
+          "I've got <span id="hl-a" style="display:inline-block;background:#a7f3d0;border:2px solid #10b981;padding:0 10px;border-radius:10px;">a</span> _____,
+          <span id="hl-an" style="display:inline-block;background:#fbcfe8;border:2px solid #ec4899;padding:0 10px;border-radius:10px;">an</span> _____,
+          and _____<span id="hl-s" style="display:inline-block;background:#bae6fd;border:2px solid #0284c7;padding:0 10px;border-radius:10px;">-s</span> in my school bag."
         </div>
         <div class="g3" style="width:100%;flex:none;">
-          <button onclick="pulseHL('hl-a')" class="card" style="background:#d1fae5;border-color:#10b981;padding:10px;"><b class="fd" style="font-size:22px;color:#064e3b;">a</b><span style="font-size:13px;font-weight:800;">1 consonant item</span></button>
-          <button onclick="pulseHL('hl-an')" class="card" style="background:#fce7f3;border-color:#ec4899;padding:10px;"><b class="fd" style="font-size:22px;color:#831843;">an</b><span style="font-size:13px;font-weight:800;">1 vowel (a, e, i, o, u)</span></button>
-          <button onclick="pulseHL('hl-s')" class="card" style="background:#e0f2fe;border-color:#0284c7;padding:10px;"><b class="fd" style="font-size:22px;color:#0c4a6e;">-s</b><span style="font-size:13px;font-weight:800;">2+ items (plural)</span></button>
+          <button onclick="pulseHL('hl-a')" class="card" style="background:#d1fae5;border-color:#10b981;padding:9px;"><b class="fd" style="font-size:21px;color:#064e3b;">a</b><span style="font-size:13px;font-weight:800;">a ruler · a pencil · a book</span></button>
+          <button onclick="pulseHL('hl-an')" class="card" style="background:#fce7f3;border-color:#ec4899;padding:9px;"><b class="fd" style="font-size:21px;color:#831843;">an</b><span style="font-size:13px;font-weight:800;">an eraser · an apple</span></button>
+          <button onclick="pulseHL('hl-s')" class="card" style="background:#e0f2fe;border-color:#0284c7;padding:9px;"><b class="fd" style="font-size:21px;color:#0c4a6e;">-s (2+)</b><span style="font-size:13px;font-weight:800;">two books · three pencils</span></button>
         </div>
       </div>
     </section>
-
-    <!-- SLIDE 4: SHARED READING "THAT'S MY BAG!" (MATCHES PRINTED SKIT!) -->
-    <section class="slide" data-step="3. Shared Reading: 'That's My Bag!'" data-target="Hour 1 · 15 min">
+    
+    <!-- SLIDE 6: SHARED READING "THAT'S MY BAG!" (MATCHES PRINTED SKIT!) -->
+    <section class="slide" data-step="5. Shared Reading: 'That's My Bag!'" data-target="Hour 1 · 14 min">
       <div class="banner" style="background:#e0f2fe;border-color:#38bdf8;">
         <h2 style="font-size:22px;color:#0c4a6e;">📖 "That's My Bag!" — Tap Any Blank to Fill!</h2>
         <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:12.5px;padding:4px 11px;border-radius:10px;">Matches Printed Half-Sheet!</span>
@@ -222,30 +278,8 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
       </div>
     </section>
 
-    <!-- SLIDE 5: MINI-ESA GRAMMAR DISCOVERY -->
-    <section class="slide" data-step="4. Grammar Discovery (Mini-ESA)" data-target="Hour 1 · 8 min">
-      <div class="g3" style="flex:none;">
-        <button id="gt1" class="tab-btn on" onclick="setGTab(1)">1️⃣ Engage: 1 vs. 2+</button>
-        <button id="gt2" class="tab-btn" onclick="setGTab(2)">2️⃣ Study: a vs. an</button>
-        <button id="gt3" class="tab-btn" onclick="setGTab(3)">3️⃣ Try It: Tap Check!</button>
-      </div>
-      <div id="gp1" class="g2">
-        <div class="card" style="background:#ecfdf5;border-color:#10b981;"><span class="fd" style="background:#059669;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">☝️ 1 THING (Singular)</span><div style="font-size:62px;">📏</div><div class="fd" style="background:#fff;border:2px solid #10b981;border-radius:14px;padding:10px 18px;font-size:23px;font-weight:800;">This is a ruler.<br/>It's a ruler.</div></div>
-        <div class="card" style="background:#f0f9ff;border-color:#0284c7;"><span class="fd" style="background:#0284c7;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;">🖐️ 2+ THINGS (Plural)</span><div style="font-size:58px;">🖍️🖍️🖍️</div><div class="fd" style="background:#fff;border:2px solid #0284c7;border-radius:14px;padding:10px 18px;font-size:23px;font-weight:800;">These are crayons.<br/>They're crayons.</div></div>
-      </div>
-      <div id="gp2" class="g2" style="display:none;">
-        <div class="card" style="background:#fdf2f8;border-color:#ec4899;"><div class="fd" style="font-size:24px;font-weight:900;color:#db2777;">A · E · I · O · U → AN</div><div class="fd" style="background:#fff;border:2px solid #ec4899;border-radius:14px;padding:12px 20px;font-size:24px;font-weight:800;">🧼 <u style="color:#db2777;">an</u> eraser<br/>🍎 <u style="color:#db2777;">an</u> apple</div></div>
-        <div class="card" style="background:#ecfdf5;border-color:#10b981;"><div class="fd" style="font-size:24px;font-weight:900;color:#059669;">B · C · P · R · T → A</div><div class="fd" style="background:#fff;border:2px solid #10b981;border-radius:14px;padding:12px 20px;font-size:24px;font-weight:800;">✏️ <u style="color:#059669;">a</u> pencil<br/>📏 <u style="color:#059669;">a</u> ruler</div></div>
-      </div>
-      <div id="gp3" class="g3" style="display:none;">
-        <button class="card" style="border-color:#ec4899;" onclick="revQC(this,'It's an eraser!')"><div style="font-size:56px;">🧼</div><div class="fd" style="font-size:17px;color:#64748b;">1 eraser → ?</div><span class="qc fd" style="background:#ec4899;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
-        <button class="card" style="border-color:#0284c7;" onclick="revQC(this,'They're books!')"><div style="font-size:56px;">📚📚</div><div class="fd" style="font-size:17px;color:#64748b;">2 books → ?</div><span class="qc fd" style="background:#0284c7;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
-        <button class="card" style="border-color:#10b981;" onclick="revQC(this,'It's a pencil!')"><div style="font-size:56px;">✏️</div><div class="fd" style="font-size:17px;color:#64748b;">1 pencil → ?</div><span class="qc fd" style="background:#10b981;color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;">👆 Tap</span></button>
-      </div>
-    </section>
-    
-    <!-- SLIDE 6: TEAM MATCHING GAME -->
-    <section class="slide" data-step="5. Interactive Team Matching Game" data-target="Hour 1 · 7 min">
+    <!-- SLIDE 7: TEAM MATCHING GAME -->
+    <section class="slide" data-step="6A. Interactive Team Matching Game" data-target="Hour 1 · 7 min">
       <div class="banner" style="background:#fff;border-color:#cbd5e1;">
         <div style="display:flex;gap:8px;">
           <button id="t1-btn" onclick="setTeam(1)" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:15px;padding:5px 12px;border-radius:10px;">🔵 Team 1: <span id="t1-sc">0</span></button>
@@ -264,8 +298,8 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
       </div>
     </section>
 
-    <!-- SLIDE 7: IMPERATIVE TPR GAME ("LET'S TIDY UP!") -->
-    <section class="slide" data-step="6. Imperative TPR Game: Let's Tidy Up!" data-target="Hour 1 · 7 min">
+    <!-- SLIDE 8: IMPERATIVE TPR GAME ("LET'S TIDY UP!") -->
+    <section class="slide" data-step="6B. Imperative TPR Game: Let's Tidy Up!" data-target="Hour 1 · 7 min">
       <div class="g2" style="flex:none;">
         <div class="banner" style="background:#ecfdf5;border-color:#10b981;justify-content:flex-start;">
           <svg viewBox="0 0 90 74" style="width:74px;height:62px;flex-shrink:0;"><rect x="18" y="28" width="54" height="42" rx="12" fill="#10b981" stroke="#065f46" stroke-width="3"/><g class="anim-in"><rect x="39" y="8" width="12" height="32" rx="3" fill="#facc15" stroke="#854d0e" stroke-width="2"/></g></svg>
@@ -477,6 +511,7 @@ function swapSides() {
   L.innerHTML = R.innerHTML; L.style.background = R.style.background; L.style.borderColor = R.style.borderColor;
   R.innerHTML = tmp; R.style.background = tmpBg; R.style.borderColor = tmpBd; playDing();
 }
+function litVocab(b) { document.querySelectorAll('.v-card').forEach(x => x.classList.remove('lit')); b.classList.add('lit'); playDing(); }
 function pulseHL(id) { ['hl-a','hl-an','hl-s'].forEach(x => document.getElementById(x).classList.remove('pulse-hl')); document.getElementById(id).classList.add('pulse-hl'); playDing(); }
 let d5 = 300, d5Iv = null;
 function toggleDraw5() { const b = document.getElementById('draw5-btn'); if (d5Iv) { clearInterval(d5Iv); d5Iv = null; b.textContent = 'Resume'; } else { b.textContent = 'Pause'; d5Iv = setInterval(() => { if (d5 > 0) { d5--; document.getElementById('draw5-disp').textContent = fmtMMSS(d5); } else { clearInterval(d5Iv); d5Iv = null; playDing(); } }, 1000); } }

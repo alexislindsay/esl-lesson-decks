@@ -49,7 +49,7 @@ def main():
           <div style="display:flex;align-items:center;gap:7px;">
             <button id="prev-btn" onclick="changeSlide(-1)" class="fd" style="background:#fff;border:2px solid #94a3b8;font-weight:800;font-size:13.5px;padding:5px 11px;border-radius:10px;">◀ PREV</button>
             <div style="display:flex;flex-direction:column;align-items:center;">
-              <span id="counter" class="fd" style="font-size:12px;font-weight:800;color:#4338ca;">1 / 10</span>
+              <span id="counter" class="fd" style="font-size:12px;font-weight:800;color:#4338ca;">1 / 11</span>
               <div id="slide-dots" style="display:flex;gap:5px;margin-top:2px;"></div>
             </div>
             <button id="next-btn" onclick="changeSlide(1)" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:13.5px;padding:5px 14px;border-radius:10px;">NEXT ▶</button>
