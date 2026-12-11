@@ -145,15 +145,24 @@ function revQC(b) {
 
 /* Slide 7: 30-Second Team Combo Rush (Drag or Tap!) */
 let team = 1, scores = {1:0,2:0}, rushS = 30, rushIv = null, wsIdx = 0, built = [null, null, null];
+const deskSvg = '<svg viewBox="0 0 64 56" style="width:42px;height:36px;"><rect x="6" y="12" width="52" height="10" rx="3" fill="#b45309" stroke="#1e293b" stroke-width="3"/><rect x="10" y="22" width="7" height="28" fill="#92400e" stroke="#1e293b" stroke-width="2.5"/><rect x="47" y="22" width="7" height="28" fill="#92400e" stroke="#1e293b" stroke-width="2.5"/><rect x="17" y="22" width="30" height="12" fill="#d97706" stroke="#1e293b" stroke-width="2.5"/><circle cx="32" cy="28" r="2.5" fill="#fde047"/></svg>';
 const wsQs = [
-  { ico:'📏', lbl:'1 ruler', starters:['This is',"It's"], art:'a', obj:'ruler.' },
-  { ico:'🧼', lbl:'1 eraser', starters:['This is',"It's"], art:'an', obj:'eraser.' },
-  { ico:'🖍️🖍️🖍️', lbl:'3 crayons', starters:['These are',"They're"], art:'— (none)', obj:'crayons.' },
-  { ico:'✏️', lbl:'1 pencil', starters:['This is',"It's"], art:'a', obj:'pencil.' },
-  { ico:'📚📚', lbl:'2 books', starters:['These are',"They're"], art:'— (none)', obj:'books.' },
-  { ico:'🍎', lbl:'1 apple', starters:['This is',"It's"], art:'an', obj:'apple.' },
+  { ico:'📏', starters:['This is',"It's"], art:'a', obj:'ruler.' },
+  { ico:'🖍️🖍️🖍️', starters:['These are',"They're"], art:'— (none)', obj:'crayons.' },
+  { ico:'🧼', starters:['This is',"It's"], art:'an', obj:'eraser.' },
+  { ico:'📚📚', starters:['These are',"They're"], art:'— (none)', obj:'books.' },
+  { ico:'✏️', starters:['This is',"It's"], art:'a', obj:'pencil.' },
+  { ico:'🍎🍎', starters:['These are',"They're"], art:'— (none)', obj:'apples.' },
   { ico:'🪑', starters:['This is',"It's"], art:'a', obj:'chair.' },
-  { ico:'<svg viewBox="0 0 64 56" style="width:46px;height:40px;"><rect x="6" y="12" width="52" height="10" rx="3" fill="#b45309" stroke="#1e293b" stroke-width="3"/><rect x="10" y="22" width="7" height="28" fill="#92400e" stroke="#1e293b" stroke-width="2.5"/><rect x="47" y="22" width="7" height="28" fill="#92400e" stroke="#1e293b" stroke-width="2.5"/><rect x="17" y="22" width="30" height="12" fill="#d97706" stroke="#1e293b" stroke-width="2.5"/><circle cx="32" cy="28" r="2.5" fill="#fde047"/></svg>', starters:['This is',"It's"], art:'a', obj:'desk.' },
+  { ico:'📏📏📏', starters:['These are',"They're"], art:'— (none)', obj:'rulers.' },
+  { ico:'🍎', starters:['This is',"It's"], art:'an', obj:'apple.' },
+  { ico:'✏️✏️✏️', starters:['These are',"They're"], art:'— (none)', obj:'pencils.' },
+  { ico:'🖍️', starters:['This is',"It's"], art:'a', obj:'crayon.' },
+  { ico:'🧼🧼', starters:['These are',"They're"], art:'— (none)', obj:'erasers.' },
+  { ico:'📖', starters:['This is',"It's"], art:'a', obj:'book.' },
+  { ico:'🪑🪑', starters:['These are',"They're"], art:'— (none)', obj:'chairs.' },
+  { ico:deskSvg, starters:['This is',"It's"], art:'a', obj:'desk.' },
+  { ico:deskSvg + deskSvg, starters:['These are',"They're"], art:'— (none)', obj:'desks.' },
 ];
 function setTeam(n) {
   team = n;

@@ -143,35 +143,43 @@ def main():
         _box(s, x, 4.74, 3.92, 2.25, fill=WHITE, border=c, text=t, pt=18, col=c, pad_l=1.35, align=PP_ALIGN.LEFT)
         _pic(s, ic, x + 0.18, 5.28, h=1.08)
 
-    # SLIDE 6: Dual Listening & Reading "That's My Bag!" (1 Speaker Per Line + Video Reference!)
+    # SLIDE 6: Dual Listening & Reading "That's My Bag!" (Script Left + Embedded Offline MP4 Video Right!)
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 1  •  STEP 5  •  14 MIN", "Listen & Read: \"That's My Bag!\"", "Video: assets/thats_my_bag.mp4  •  Backup link: youtu.be/iLNFzLZ1lNg")
-    _pic(s, "books2", 11.20, 0.35, h=1.35)
+    _hdr(s, "HOUR 1  •  STEP 5  •  14 MIN", "Listen & Read: \"That's My Bag!\"", "Click the video on the right to play offline!  (Backup: youtu.be/iLNFzLZ1lNg)")
     script = (
         "Roxy (Raccoon): Hi!\n"
         "Paulie (Pigeon): Hi! How are you?\n"
         "Roxy: I'm fine, thanks! How about you?\n"
         "Paulie: I'm fine also!\n"
-        "Larry (Lizard): Look! I've got a ________ (colour) bag!\n"
+        "Larry (Lizard): Look! I've got a _______ (colour) bag!\n"
         "Roxy: What's this inside the bag?\n"
-        "Larry: This is a ________.  This is an ________.  What are these?\n"
-        "Reenie (Rabbit): These are ________!  Hey, that's my ________ (colour) bag!  Put the ________ IN the bag, please!\n"
+        "Larry: This is a _______.  This is an _______.  What are these?\n"
+        "Reenie (Rabbit): These are _______!  Hey, that's my _______ (colour) bag!\n"
+        "Put the _______ IN the bag, please!\n"
         "Larry: Yes! Here you are!\n"
         "Reenie: Thank you!\n"
         "ALL: Goodbye!"
     )
-    _box(s, 0.55, 1.95, 12.23, 5.15, fill=WHITE, border=INDIGO, text=script, pt=17.5, col=NAVY, align=PP_ALIGN.LEFT)
+    _box(s, 0.55, 1.95, 7.65, 5.15, fill=WHITE, border=INDIGO, text=script, pt=15.5, col=NAVY, align=PP_ALIGN.LEFT)
+    _box(s, 8.38, 1.95, 4.40, 5.15, fill=INDIGO, border=AMBER)
+    _box(s, 8.55, 2.08, 4.06, 0.44, fill=AMBER, border=AMBER, text="CLICK TO PLAY VIDEO!", pt=14, col=NAVY)
+    s.shapes.add_movie(
+        str(BASE_DIR / "assets" / "thats_my_bag.mp4"),
+        Inches(8.55), Inches(2.68), Inches(4.06), Inches(3.80),
+        poster_frame_image=str(ICONS / "bag.png"),
+        mime_type="video/mp4",
+    )
 
-    # SLIDE 7: 30-Second Team Combo Builder Game!
+    # SLIDE 7: 30-Second Team Combo Builder Game (Singular & Plural Pairs!)
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 1  •  STEP 6A  •  7 MIN", "30-Second Team Combo Game! (Team 1 vs. Team 2)", "How many correct combos can your team build in 30 seconds?")
+    _hdr(s, "HOUR 1  •  STEP 6A  •  7 MIN", "30-Second Team Combo Game! (Team 1 vs. Team 2)", "Look at the picture count & build as many combos as you can in 30 seconds!")
     cols7 = [
         ("1. STARTER\n\nThis is\nThese are\nIt's\nThey're", INDIGO),
         ("2. ARTICLE\n\na\nan\n— (none)", PINK),
-        ("3. OBJECT\n\nruler · eraser · crayons\npencil · books · apple\ndesk · chair", GREEN),
+        ("3. OBJECT (1 vs. 2+)\n\nruler / rulers   •   eraser / erasers\ncrayon / crayons   •   pencil / pencils\nbook / books   •   apple / apples\ndesk / desks   •   chair / chairs", GREEN),
     ]
     for i, (t, c) in enumerate(cols7):
-        _box(s, 0.55 + i * 4.18, 2.08, 3.92, 4.90, fill=WHITE, border=c, text=t, pt=23, col=c, pad_l=0.32, align=PP_ALIGN.LEFT)
+        _box(s, 0.55 + i * 4.18, 2.08, 3.92, 4.90, fill=WHITE, border=c, text=t, pt=(17 if i == 2 else 23), col=c, pad_l=0.28, align=PP_ALIGN.LEFT)
 
     # SLIDE 8: Imperative TPR ("Let's Tidy Up!") + IN / ON Visual Diagrams!
     s = prs.slides.add_slide(b); _bg(s)

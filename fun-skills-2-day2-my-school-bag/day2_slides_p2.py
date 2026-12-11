@@ -12,14 +12,20 @@ def _blank(bank_key: str, sub_lbl: str) -> str:
 
 
 def build_day2_slides_p2(skit_vid_uri: str) -> str:
-    # Slide 7: 30-Second Team Combo Builder banks (Drag OR Tap!)
+    # Slide 7: 30-Second Team Combo Builder banks (Drag OR Tap — ALL items in BOTH Singular & Plural!)
     starters = ["This is", "These are", "It's", "They're"]
     articles = ["a", "an", "— (none)"]
-    objects = ["ruler.", "eraser.", "crayons.", "pencil.", "books.", "apple.", "desk.", "chair."]
+    objects = [
+        "ruler.", "rulers.", "eraser.", "erasers.",
+        "crayon.", "crayons.", "pencil.", "pencils.",
+        "book.", "books.", "apple.", "apples.",
+        "desk.", "desks.", "chair.", "chairs.",
+    ]
 
-    def _chips(slot_idx, vals):
+    def _chips(slot_idx, vals, compact=False):
+        st = ' style="padding:3px 6px;font-size:13.5px;"' if compact else ""
         return "".join(
-            f'<div class="drag-chip" draggable="true" data-slot="{slot_idx}" data-val="{v}" ondragstart="dragChip(event,this)" onclick="placeChip(this)">{v}</div>'
+            f'<div class="drag-chip"{st} draggable="true" data-slot="{slot_idx}" data-val="{v}" ondragstart="dragChip(event,this)" onclick="placeChip(this)">{v}</div>'
             for v in vals
         )
 
@@ -124,7 +130,7 @@ def build_day2_slides_p2(skit_vid_uri: str) -> str:
       <div class="bank-row">
         <div class="bank-col" style="border-color:#818cf8;"><div style="font-size:11px;font-weight:900;color:#4f46e5;text-align:center;">STARTERS</div>{_chips(0, starters)}</div>
         <div class="bank-col" style="border-color:#f472b6;"><div style="font-size:11px;font-weight:900;color:#db2777;text-align:center;">ARTICLES</div>{_chips(1, articles)}</div>
-        <div class="bank-col" style="border-color:#34d399;"><div style="font-size:11px;font-weight:900;color:#059669;text-align:center;">OBJECTS</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">{_chips(2, objects)}</div></div>
+        <div class="bank-col" style="border-color:#34d399;"><div style="font-size:11px;font-weight:900;color:#059669;text-align:center;">OBJECTS (1 vs. 2+)</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">{_chips(2, objects, True)}</div></div>
       </div>
     </section>
 
