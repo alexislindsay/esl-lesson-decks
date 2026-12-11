@@ -67,11 +67,16 @@ def build_day2_slides_p1(draw_gif_uri: str) -> str:
         ("🎒", "bag", False), (DESK_SVG, "desk", True), ("🪑", "chair", True), (BOARD_SVG, "whiteboard / smartboard", True),
     ]
     vocab_cards = []
-    for ico, word, is_new in vocab_items:
-        front_ico = ico if ico.startswith("<svg") else f'<span style="font-size:clamp(36px,5.4vh,48px);line-height:1;">{ico}</span>'
+    for idx, (ico, word, is_new) in enumerate(vocab_items):
+        front_ico = ico if ico.startswith("<svg") else f'<span style="font-size:clamp(38px,5.8vh,52px);line-height:1;">{ico}</span>'
         back_ico = ico if ico.startswith("<svg") else f'<span style="font-size:clamp(24px,3.6vh,32px);">{ico}</span>'
         bd = "border-color:#6366f1;" if is_new else ""
-        badge = '<span style="font-size:10px;font-weight:900;background:#6366f1;color:#fff;padding:1px 6px;border-radius:999px;">✨ NEW</span>' if is_new else '<span style="font-size:10.5px;font-weight:900;color:#d97706;">👆 Tap</span>'
+        if is_new:
+            badge = '<span style="font-size:10px;font-weight:900;background:#6366f1;color:#fff;padding:1px 6px;border-radius:999px;">✨ NEW</span>'
+        elif idx == 0:
+            badge = '<span style="font-size:10.5px;font-weight:900;color:#d97706;">👆 Tap</span>'
+        else:
+            badge = ""
         vocab_cards.append(
             f'<button class="flip-card" onclick="flipVocab(this)"><div class="flip-inner">'
             f'<div class="flip-face flip-front" style="{bd}">{front_ico}{badge}</div>'
