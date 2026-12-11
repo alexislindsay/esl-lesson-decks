@@ -15,7 +15,18 @@ function updateView() {
   const dc = document.getElementById('slide-dots');
   dc.innerHTML = slides.map((_, i) => `<button class="dot ${i===cur?'active':''}" onclick="goTo(${i})"></button>`).join('');
 }
-function goTo(i) { if (i >= 0 && i < slides.length) { cur = i; updateView(); } }
+function goTo(i) {
+  if (i >= 0 && i < slides.length) {
+    const v = document.getElementById('skit-video');
+    if (v && !v.paused && i !== 5) v.pause();
+    cur = i; updateView();
+  }
+}
+function toggleSkitVid() {
+  const box = document.getElementById('skit-vid-box'), btn = document.getElementById('vid-exp-btn');
+  const big = box.classList.toggle('expanded');
+  btn.textContent = big ? '✕ Show Script' : '⛶ Bigger';
+}
 function changeSlide(d) { goTo(cur + d); }
 document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);

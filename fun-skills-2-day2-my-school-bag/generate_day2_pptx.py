@@ -143,9 +143,9 @@ def main():
         _box(s, x, 4.74, 3.92, 2.25, fill=WHITE, border=c, text=t, pt=18, col=c, pad_l=1.35, align=PP_ALIGN.LEFT)
         _pic(s, ic, x + 0.18, 5.28, h=1.08)
 
-    # SLIDE 6: Shared Reading "That's My Bag!" (1 Speaker Per Line + colour cue!)
+    # SLIDE 6: Dual Listening & Reading "That's My Bag!" (1 Speaker Per Line + Video Reference!)
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "HOUR 1  •  STEP 5  •  14 MIN", "Story Read-Along: \"That's My Bag!\"", "Follow along on your printed B&W half-sheet script!")
+    _hdr(s, "HOUR 1  •  STEP 5  •  14 MIN", "Listen & Read: \"That's My Bag!\"", "Video: assets/thats_my_bag.mp4  •  Backup link: youtu.be/iLNFzLZ1lNg")
     _pic(s, "books2", 11.20, 0.35, h=1.35)
     script = (
         "A: Hi!\n"

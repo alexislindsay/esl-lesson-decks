@@ -11,7 +11,7 @@ def _blank(bank_key: str, sub_lbl: str) -> str:
     )
 
 
-def build_day2_slides_p2() -> str:
+def build_day2_slides_p2(skit_vid_uri: str) -> str:
     # Slide 7: 30-Second Team Combo Builder banks (Drag OR Tap!)
     starters = ["This is", "These are", "It's", "They're"]
     articles = ["a", "an", "— (none)"]
@@ -55,24 +55,34 @@ def build_day2_slides_p2() -> str:
     )
 
     return f"""
-    <!-- SLIDE 6: SHARED READING "THAT'S MY BAG!" (1 SPEAKER PER LINE + UNDER-BLANK PROMPTS!) -->
-    <section class="slide" data-step="5. Shared Reading: 'That's My Bag!'" data-target="Hour 1 · 14 min">
+    <!-- SLIDE 6: DUAL LISTENING & READING "THAT'S MY BAG!" (SCRIPT + EMBEDDED OFFLINE VIDEO INLAY!) -->
+    <section class="slide" data-step="5. Listen &amp; Read: 'That's My Bag!'" data-target="Hour 1 · 14 min">
       <div class="banner" style="background:#e0f2fe;border-color:#38bdf8;padding:6px 14px;">
-        <h2 style="font-size:21px;color:#0c4a6e;">📖 "That's My Bag!" — Tap Any Blank to Fill!</h2>
-        <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:10px;">Matches Printed Half-Sheet!</span>
+        <h2 style="font-size:20px;color:#0c4a6e;">🎬📖 "That's My Bag!" — Watch, Listen &amp; Fill Blanks!</h2>
+        <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:10px;">Matches Handout + 100% Offline Video!</span>
       </div>
-      <div class="card" style="flex:1;align-items:stretch;text-align:left;justify-content:space-between;padding:7px 18px;border-color:#a5b4fc;gap:1px;">
-        <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>Hi!</span></div>
-        <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>Hi! How are you?</span></div>
-        <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>I'm fine, thanks! How about you?</span></div>
-        <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>I'm fine also!</span></div>
-        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a {_blank('col1','colour')} bag!</span></div>
-        <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span><b>What's this inside the bag?</b></span></div>
-        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>This is a {_blank('a','1 item')}. &nbsp; This is an {_blank('an','vowel')}. &nbsp; <b>What are these?</b></span></div>
-        <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>These are {_blank('pl','2+ items')}! &nbsp; Hey, that's my {_blank('col2','colour')} bag! &nbsp; <b>Put the</b> {_blank('put','item')} <b>IN the bag, please!</b></span></div>
-        <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Yes! Here you are!</span></div>
-        <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Thank you!</span></div>
-        <div class="script-line"><span class="spk" style="color:#4f46e5;">ALL:</span><span>Goodbye! 👋</span></div>
+      <div class="skit-split">
+        <div class="card" style="align-items:stretch;text-align:left;justify-content:space-between;padding:7px 14px;border-color:#a5b4fc;gap:1px;min-height:0;overflow:hidden;">
+          <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>Hi!</span></div>
+          <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>Hi! How are you?</span></div>
+          <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>I'm fine, thanks! How about you?</span></div>
+          <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>I'm fine also!</span></div>
+          <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a {_blank('col1','colour')} bag!</span></div>
+          <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span><b>What's this inside the bag?</b></span></div>
+          <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>This is a {_blank('a','1 item')}. This is an {_blank('an','vowel')}. <b>What are these?</b></span></div>
+          <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>These are {_blank('pl','2+ items')}! Hey, that's my {_blank('col2','colour')} bag! <b>Put the</b> {_blank('put','item')} <b>IN the bag, please!</b></span></div>
+          <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Yes! Here you are!</span></div>
+          <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Thank you!</span></div>
+          <div class="script-line"><span class="spk" style="color:#4f46e5;">ALL:</span><span>Goodbye! 👋</span></div>
+        </div>
+        <div id="skit-vid-box" class="vid-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span class="fd" style="color:#fde68a;font-size:14px;font-weight:800;">🎬 Watch &amp; Listen!</span>
+            <button id="vid-exp-btn" onclick="toggleSkitVid()" class="fd" style="background:#f59e0b;color:#fff;font-weight:800;font-size:12.5px;padding:4px 11px;border-radius:9px;">⛶ Bigger</button>
+          </div>
+          <video id="skit-video" class="vid-el" controls playsinline preload="metadata" src="{skit_vid_uri}"></video>
+          <div style="text-align:center;font-size:10.5px;font-weight:800;color:#c7d2fe;">Offline MP4 embedded · <a href="https://youtu.be/iLNFzLZ1lNg" target="_blank" style="color:#fde68a;">youtu.be/iLNFzLZ1lNg</a></div>
+        </div>
       </div>
     </section>
 

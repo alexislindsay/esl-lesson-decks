@@ -20,7 +20,8 @@ def main():
     hello_uri = _uri(SHARED_ASSETS / "hello_chant.mp3", "audio/mpeg")
     goodbye_uri = _uri(SHARED_ASSETS / "goodbye_chant.mp3", "audio/mpeg")
     draw_gif_uri = _uri(SHARED_ASSETS / "draw_school_bag.gif", "image/gif")
-    slides_html = build_day2_slides_p1(draw_gif_uri) + build_day2_slides_p2()
+    skit_vid_uri = _uri(BASE_DIR / "assets" / "thats_my_bag.mp4", "video/mp4")
+    slides_html = build_day2_slides_p1(draw_gif_uri) + build_day2_slides_p2(skit_vid_uri)
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
