@@ -569,7 +569,7 @@ let d5 = 300, d5Iv = null;
 function toggleDraw5() { const b = document.getElementById('draw5-btn'); if (d5Iv) { clearInterval(d5Iv); d5Iv = null; b.textContent = 'Resume'; } else { b.textContent = 'Pause'; d5Iv = setInterval(() => { if (d5 > 0) { d5--; document.getElementById('draw5-disp').textContent = fmtMMSS(d5); } else { clearInterval(d5Iv); d5Iv = null; playDing(); } }, 1000); } }
 function resetDraw5() { clearInterval(d5Iv); d5Iv = null; d5 = 300; document.getElementById('draw5-disp').textContent = '05:00'; document.getElementById('draw5-btn').textContent = 'Start 5m'; }
 
-const banks = { col1:['blue','red','green','pink','orange','purple'], col2:['blue','red','green','pink','orange','purple'], a:['ruler','pencil','book','pen','notebook'], an:['eraser','apple'], pl:['three crayons','two books','four pencils'], put:['ruler','eraser','crayons','pencil','book'] };
+const banks = { col1:['blue','red','green','pink','orange','purple'], col2:['blue','red','green','pink','orange','purple'], a:['ruler','pencil','book','pen','notebook'], an:['eraser','apple'], pl:['crayons','books','pencils','erasers','apples','rulers'], put:['ruler','eraser','crayons','pencil','book'] };
 const bSt = {};
 function cycleBlank(btn, k) { bSt[k] = ((bSt[k] ?? -1) + 1) % banks[k].length; btn.textContent = banks[k][bSt[k]]; btn.classList.add('filled'); playDing(); }
 function setGTab(n) { [1,2,3].forEach(i => { document.getElementById(`gp${i}`).style.display = i===n?'grid':'none'; document.getElementById(`gt${i}`).classList.toggle('on', i===n); }); }
