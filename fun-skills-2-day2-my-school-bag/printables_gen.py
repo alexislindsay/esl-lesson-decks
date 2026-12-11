@@ -20,35 +20,35 @@ def _draw_unified_page(page):
     page.insert_text((m + 12, 32), "CLASS IV C  •  MY SCHOOL BAG (SKIT & READING CHECK-UP)", fontsize=13.2, fontname="hebo", color=BLACK)
     page.insert_text((m + 12, 46.5), "Name: ___________________________     Group: _____     Date: Friday, 11 December", fontsize=9.2, fontname="hebo", color=DARK)
 
-    # --- SECTION 1: GROUP SKIT (EVERY SPEAKER BOLDED ON THEIR OWN LINE!) ---
+    # --- SECTION 1: GROUP SKIT (ROXY RACCOON, PAULIE PIGEON, LARRY LIZARD, REENIE RABBIT!) ---
     y = 67
-    page.insert_text((m + 12, y), "1. GROUP SKIT: \"THAT'S MY BAG!\"   (A: _______  B: _______  C: _______  D: _______)", fontsize=9.8, fontname="hebo", color=BLACK)
+    page.insert_text((m + 12, y), "1. GROUP SKIT: \"THAT'S MY BAG!\"   (Roxy: ______  Paulie: ______  Larry: ______  Reenie: ______)", fontsize=9.2, fontname="hebo", color=BLACK)
     page.draw_line((m + 10, y + 4.5), (A4_W - m - 10, y + 4.5), color=LINE, width=0.8)
 
     lines = [
-        ("A:", "Hi!"),
-        ("B:", "Hi! How are you?"),
-        ("A:", "I'm fine, thanks! How about you?"),
-        ("B:", "I'm fine also!"),
-        ("C:", "Look! I've got a ______________ bag!"),
-        ("A:", "What's this inside the bag?"),
-        ("C:", "This is a ______________.   This is an ______________.   What are these?"),
-        ("D:", "These are ______________!   Hey, that's my ______________ bag!"),
+        ("Roxy:", "Hi!   (Roxy Raccoon)"),
+        ("Paulie:", "Hi! How are you?   (Paulie Pigeon)"),
+        ("Roxy:", "I'm fine, thanks! How about you?"),
+        ("Paulie:", "I'm fine also!"),
+        ("Larry:", "Look! I've got a ______________ bag!   (Larry Lizard)"),
+        ("Roxy:", "What's this inside the bag?"),
+        ("Larry:", "This is a ______________.   This is an ______________.   What are these?"),
+        ("Reenie:", "These are ______________!   Hey, that's my ______________ bag!   (Reenie Rabbit)"),
         ("", "Put the ______________ IN the bag, please!"),
-        ("C:", "Yes! Here you are!"),
-        ("D:", "Thank you!"),
+        ("Larry:", "Yes! Here you are!"),
+        ("Reenie:", "Thank you!"),
         ("ALL:", "Goodbye!  (Wave!)"),
     ]
     y += 16.5
     for idx, (spk, txt) in enumerate(lines):
         if spk:
-            page.insert_text((m + 12, y), spk, fontsize=10, fontname="hebo", color=BLACK)
-        page.insert_text((m + 40, y), txt, fontsize=10, fontname="helv", color=DARK)
+            page.insert_text((m + 12, y), spk, fontsize=9.8, fontname="hebo", color=BLACK)
+        page.insert_text((m + 58, y), txt, fontsize=9.8, fontname="helv", color=DARK)
         if idx == 4:
-            page.insert_text((m + 139, y + 6.8), "colour", fontsize=7.0, fontname="hebi", color=GRAY)
+            page.insert_text((m + 155, y + 6.8), "colour", fontsize=7.0, fontname="hebi", color=GRAY)
             y += 19
         elif idx == 7:
-            page.insert_text((m + 286, y + 6.8), "colour", fontsize=7.0, fontname="hebi", color=GRAY)
+            page.insert_text((m + 298, y + 6.8), "colour", fontsize=7.0, fontname="hebi", color=GRAY)
             y += 19
         else:
             y += 14.8

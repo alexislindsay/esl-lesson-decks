@@ -58,21 +58,21 @@ def build_day2_slides_p2(skit_vid_uri: str) -> str:
     <!-- SLIDE 6: DUAL LISTENING & READING "THAT'S MY BAG!" (SCRIPT + EMBEDDED OFFLINE VIDEO INLAY!) -->
     <section class="slide" data-step="5. Listen &amp; Read: 'That's My Bag!'" data-target="Hour 1 · 14 min">
       <div class="banner" style="background:#e0f2fe;border-color:#38bdf8;padding:6px 14px;">
-        <h2 style="font-size:20px;color:#0c4a6e;">🎬📖 "That's My Bag!" — Watch, Listen &amp; Fill Blanks!</h2>
-        <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:10px;">Matches Handout + 100% Offline Video!</span>
+        <h2 style="font-size:19.5px;color:#0c4a6e;">🎬📖 "That's My Bag!" — Watch, Listen &amp; Fill Blanks!</h2>
+        <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:11.5px;padding:4px 10px;border-radius:10px;">🦝 Roxy · 🐦 Paulie · 🦎 Larry · 🐰 Reenie</span>
       </div>
       <div class="skit-split">
         <div class="card" style="align-items:stretch;text-align:left;justify-content:space-between;padding:7px 14px;border-color:#a5b4fc;gap:1px;min-height:0;overflow:hidden;">
-          <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>Hi!</span></div>
-          <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>Hi! How are you?</span></div>
-          <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>I'm fine, thanks! How about you?</span></div>
-          <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>I'm fine also!</span></div>
-          <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a {_blank('col1','colour')} bag!</span></div>
-          <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span><b>What's this inside the bag?</b></span></div>
-          <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>This is a {_blank('a','1 item')}. This is an {_blank('an','vowel')}. <b>What are these?</b></span></div>
-          <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>These are {_blank('pl','2+ items')}! Hey, that's my {_blank('col2','colour')} bag! <b>Put the</b> {_blank('put','item')} <b>IN the bag, please!</b></span></div>
-          <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Yes! Here you are!</span></div>
-          <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Thank you!</span></div>
+          <div class="script-line"><span class="spk" style="color:#d97706;">Roxy:</span><span>Hi!</span></div>
+          <div class="script-line"><span class="spk" style="color:#059669;">Paulie:</span><span>Hi! How are you?</span></div>
+          <div class="script-line"><span class="spk" style="color:#d97706;">Roxy:</span><span>I'm fine, thanks! How about you?</span></div>
+          <div class="script-line"><span class="spk" style="color:#059669;">Paulie:</span><span>I'm fine also!</span></div>
+          <div class="script-line"><span class="spk" style="color:#0284c7;">Larry:</span><span>Look! I've got a {_blank('col1','colour')} bag!</span></div>
+          <div class="script-line"><span class="spk" style="color:#d97706;">Roxy:</span><span><b>What's this inside the bag?</b></span></div>
+          <div class="script-line"><span class="spk" style="color:#0284c7;">Larry:</span><span>This is a {_blank('a','1 item')}. This is an {_blank('an','vowel')}. <b>What are these?</b></span></div>
+          <div class="script-line"><span class="spk" style="color:#e11d48;">Reenie:</span><span>These are {_blank('pl','2+ items')}! Hey, that's my {_blank('col2','colour')} bag! <b>Put the</b> {_blank('put','item')} <b>IN the bag, please!</b></span></div>
+          <div class="script-line"><span class="spk" style="color:#0284c7;">Larry:</span><span>Yes! Here you are!</span></div>
+          <div class="script-line"><span class="spk" style="color:#e11d48;">Reenie:</span><span>Thank you!</span></div>
           <div class="script-line"><span class="spk" style="color:#4f46e5;">ALL:</span><span>Goodbye! 👋</span></div>
         </div>
         <div id="skit-vid-box" class="vid-box">
@@ -162,7 +162,7 @@ def build_day2_slides_p2(skit_vid_uri: str) -> str:
         </div>
       </div>
       <div class="g4">
-        <div class="card" style="border-color:#818cf8;"><span class="fd" style="background:#4f46e5;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;">Step 1</span><div style="font-size:44px;">👥</div><b class="fd" style="font-size:17px;">Groups of 4<br/>(A, B, C, D)</b></div>
+        <div class="card" style="border-color:#818cf8;"><span class="fd" style="background:#4f46e5;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;">Step 1</span><div style="font-size:44px;">👥</div><b class="fd" style="font-size:15.5px;">Groups of 4<br/>(Roxy, Paulie, Larry, Reenie)</b></div>
         <div class="card" style="border-color:#34d399;"><span class="fd" style="background:#059669;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;">Step 2</span><div style="font-size:44px;">🎒</div><b class="fd" style="font-size:17px;">Put 3–4 items<br/>in 1 bag</b></div>
         <div class="card" style="border-color:#f472b6;"><span class="fd" style="background:#db2777;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;">Step 3</span><div style="font-size:44px;">✍️</div><b class="fd" style="font-size:17px;">Fill blanks on<br/>your script</b></div>
         <div class="card" style="border-color:#fb923c;"><span class="fd" style="background:#ea580c;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;">Step 4</span><div style="font-size:44px;">🌟</div><b class="fd" style="font-size:17px;">Perform at<br/>the front!</b></div>

@@ -148,16 +148,16 @@ def main():
     _hdr(s, "HOUR 1  •  STEP 5  •  14 MIN", "Listen & Read: \"That's My Bag!\"", "Video: assets/thats_my_bag.mp4  •  Backup link: youtu.be/iLNFzLZ1lNg")
     _pic(s, "books2", 11.20, 0.35, h=1.35)
     script = (
-        "A: Hi!\n"
-        "B: Hi! How are you?\n"
-        "A: I'm fine, thanks! How about you?\n"
-        "B: I'm fine also!\n"
-        "C: Look! I've got a ________ (colour) bag!\n"
-        "A: What's this inside the bag?\n"
-        "C: This is a ________.  This is an ________.  What are these?\n"
-        "D: These are ________!  Hey, that's my ________ (colour) bag!  Put the ________ IN the bag, please!\n"
-        "C: Yes! Here you are!\n"
-        "D: Thank you!\n"
+        "Roxy (Raccoon): Hi!\n"
+        "Paulie (Pigeon): Hi! How are you?\n"
+        "Roxy: I'm fine, thanks! How about you?\n"
+        "Paulie: I'm fine also!\n"
+        "Larry (Lizard): Look! I've got a ________ (colour) bag!\n"
+        "Roxy: What's this inside the bag?\n"
+        "Larry: This is a ________.  This is an ________.  What are these?\n"
+        "Reenie (Rabbit): These are ________!  Hey, that's my ________ (colour) bag!  Put the ________ IN the bag, please!\n"
+        "Larry: Yes! Here you are!\n"
+        "Reenie: Thank you!\n"
         "ALL: Goodbye!"
     )
     _box(s, 0.55, 1.95, 12.23, 5.15, fill=WHITE, border=INDIGO, text=script, pt=17.5, col=NAVY, align=PP_ALIGN.LEFT)
@@ -186,7 +186,7 @@ def main():
     # SLIDE 8: Hour 2 Skit Prep & Performances + Icons
     s = prs.slides.add_slide(b); _bg(s)
     _hdr(s, "HOUR 2  •  STEPS 7-8  •  35 MIN", "Act Out \"That's My Bag!\"", "10 min Prep  +  25 min Group Performances (Groups 1-6)")
-    for i, (t, ic, c) in enumerate([("STEP 1\nGroups of 4\n(A, B, C, D)", "books2", INDIGO), ("STEP 2\nPut 3-4 items\nin 1 bag", "bag", GREEN), ("STEP 3\nFill blanks on\nyour script", "pencil", PINK), ("STEP 4\nPerform at\nthe front!", "star", ORANGE)]):
+    for i, (t, ic, c) in enumerate([("STEP 1\nGroups of 4\nRoxy, Paulie,\nLarry, Reenie", "books2", INDIGO), ("STEP 2\nPut 3-4 items\nin 1 bag", "bag", GREEN), ("STEP 3\nFill blanks on\nyour script", "pencil", PINK), ("STEP 4\nPerform at\nthe front!", "star", ORANGE)]):
         x = 0.55 + i * 3.10
         _box(s, x, 2.05, 2.92, 3.68, fill=WHITE, border=c)
         _pic(s, ic, x + 0.84, 2.25, h=1.22)

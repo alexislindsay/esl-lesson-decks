@@ -80,8 +80,8 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
 
 /* Slide 6: Script Lines, Under-Blank Prompts & Expandable Video Inlay */
 .skit-split { position: relative; display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; flex: 1; min-height: 0; }
-.script-line { display: flex; align-items: flex-start; gap: 6px; padding: 1px 0; font-size: 14.5px; font-weight: 800; line-height: 1.2; }
-.spk { min-width: 32px; font-family: var(--fd); font-weight: 900; }
+.script-line { display: flex; align-items: flex-start; gap: 6px; padding: 1px 0; font-size: 14px; font-weight: 800; line-height: 1.2; }
+.spk { min-width: 56px; font-family: var(--fd); font-weight: 900; }
 .blank-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
 .blank-btn { min-width: 82px; background: #fff; border: none; border-bottom: 3px solid #4f46e5; border-radius: 6px 6px 0 0; padding: 1px 6px; font-family: var(--fd); font-weight: 800; font-size: 14px; color: #1e1b4b; }
 .blank-btn.filled { background: #fef3c7; border-bottom-color: #d97706; color: #78350f; }

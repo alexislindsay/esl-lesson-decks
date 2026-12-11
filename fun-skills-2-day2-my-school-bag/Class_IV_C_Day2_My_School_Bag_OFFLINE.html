@@ -84,8 +84,8 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
 
 /* Slide 6: Script Lines, Under-Blank Prompts & Expandable Video Inlay */
 .skit-split { position: relative; display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; flex: 1; min-height: 0; }
-.script-line { display: flex; align-items: flex-start; gap: 6px; padding: 1px 0; font-size: 14.5px; font-weight: 800; line-height: 1.2; }
-.spk { min-width: 32px; font-family: var(--fd); font-weight: 900; }
+.script-line { display: flex; align-items: flex-start; gap: 6px; padding: 1px 0; font-size: 14px; font-weight: 800; line-height: 1.2; }
+.spk { min-width: 56px; font-family: var(--fd); font-weight: 900; }
 .blank-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
 .blank-btn { min-width: 82px; background: #fff; border: none; border-bottom: 3px solid #4f46e5; border-radius: 6px 6px 0 0; padding: 1px 6px; font-family: var(--fd); font-weight: 800; font-size: 14px; color: #1e1b4b; }
 .blank-btn.filled { background: #fef3c7; border-bottom-color: #d97706; color: #78350f; }
@@ -288,21 +288,21 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
     <!-- SLIDE 6: DUAL LISTENING & READING "THAT'S MY BAG!" (SCRIPT + EMBEDDED OFFLINE VIDEO INLAY!) -->
     <section class="slide" data-step="5. Listen &amp; Read: 'That's My Bag!'" data-target="Hour 1 · 14 min">
       <div class="banner" style="background:#e0f2fe;border-color:#38bdf8;padding:6px 14px;">
-        <h2 style="font-size:20px;color:#0c4a6e;">🎬📖 "That's My Bag!" — Watch, Listen &amp; Fill Blanks!</h2>
-        <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:10px;">Matches Handout + 100% Offline Video!</span>
+        <h2 style="font-size:19.5px;color:#0c4a6e;">🎬📖 "That's My Bag!" — Watch, Listen &amp; Fill Blanks!</h2>
+        <span class="fd" style="background:#0284c7;color:#fff;font-weight:800;font-size:11.5px;padding:4px 10px;border-radius:10px;">🦝 Roxy · 🐦 Paulie · 🦎 Larry · 🐰 Reenie</span>
       </div>
       <div class="skit-split">
         <div class="card" style="align-items:stretch;text-align:left;justify-content:space-between;padding:7px 14px;border-color:#a5b4fc;gap:1px;min-height:0;overflow:hidden;">
-          <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>Hi!</span></div>
-          <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>Hi! How are you?</span></div>
-          <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span>I'm fine, thanks! How about you?</span></div>
-          <div class="script-line"><span class="spk" style="color:#059669;">B:</span><span>I'm fine also!</span></div>
-          <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Look! I've got a <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'col1')">________</button><span class="blank-sub">colour</span></span> bag!</span></div>
-          <div class="script-line"><span class="spk" style="color:#d97706;">A:</span><span><b>What's this inside the bag?</b></span></div>
-          <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>This is a <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'a')">________</button><span class="blank-sub">1 item</span></span>. This is an <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'an')">________</button><span class="blank-sub">vowel</span></span>. <b>What are these?</b></span></div>
-          <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>These are <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'pl')">________</button><span class="blank-sub">2+ items</span></span>! Hey, that's my <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'col2')">________</button><span class="blank-sub">colour</span></span> bag! <b>Put the</b> <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'put')">________</button><span class="blank-sub">item</span></span> <b>IN the bag, please!</b></span></div>
-          <div class="script-line"><span class="spk" style="color:#0284c7;">C:</span><span>Yes! Here you are!</span></div>
-          <div class="script-line"><span class="spk" style="color:#e11d48;">D:</span><span>Thank you!</span></div>
+          <div class="script-line"><span class="spk" style="color:#d97706;">Roxy:</span><span>Hi!</span></div>
+          <div class="script-line"><span class="spk" style="color:#059669;">Paulie:</span><span>Hi! How are you?</span></div>
+          <div class="script-line"><span class="spk" style="color:#d97706;">Roxy:</span><span>I'm fine, thanks! How about you?</span></div>
+          <div class="script-line"><span class="spk" style="color:#059669;">Paulie:</span><span>I'm fine also!</span></div>
+          <div class="script-line"><span class="spk" style="color:#0284c7;">Larry:</span><span>Look! I've got a <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'col1')">________</button><span class="blank-sub">colour</span></span> bag!</span></div>
+          <div class="script-line"><span class="spk" style="color:#d97706;">Roxy:</span><span><b>What's this inside the bag?</b></span></div>
+          <div class="script-line"><span class="spk" style="color:#0284c7;">Larry:</span><span>This is a <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'a')">________</button><span class="blank-sub">1 item</span></span>. This is an <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'an')">________</button><span class="blank-sub">vowel</span></span>. <b>What are these?</b></span></div>
+          <div class="script-line"><span class="spk" style="color:#e11d48;">Reenie:</span><span>These are <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'pl')">________</button><span class="blank-sub">2+ items</span></span>! Hey, that's my <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'col2')">________</button><span class="blank-sub">colour</span></span> bag! <b>Put the</b> <span class="blank-wrap"><button class="blank-btn" onclick="cycleBlank(this,'put')">________</button><span class="blank-sub">item</span></span> <b>IN the bag, please!</b></span></div>
+          <div class="script-line"><span class="spk" style="color:#0284c7;">Larry:</span><span>Yes! Here you are!</span></div>
+          <div class="script-line"><span class="spk" style="color:#e11d48;">Reenie:</span><span>Thank you!</span></div>
           <div class="script-line"><span class="spk" style="color:#4f46e5;">ALL:</span><span>Goodbye! 👋</span></div>
         </div>
         <div id="skit-vid-box" class="vid-box">
@@ -392,7 +392,7 @@ button:disabled { opacity: .28; cursor: default; transform: none; }
         </div>
       </div>
       <div class="g4">
-        <div class="card" style="border-color:#818cf8;"><span class="fd" style="background:#4f46e5;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;">Step 1</span><div style="font-size:44px;">👥</div><b class="fd" style="font-size:17px;">Groups of 4<br/>(A, B, C, D)</b></div>
+        <div class="card" style="border-color:#818cf8;"><span class="fd" style="background:#4f46e5;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;">Step 1</span><div style="font-size:44px;">👥</div><b class="fd" style="font-size:15.5px;">Groups of 4<br/>(Roxy, Paulie, Larry, Reenie)</b></div>
         <div class="card" style="border-color:#34d399;"><span class="fd" style="background:#059669;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;">Step 2</span><div style="font-size:44px;">🎒</div><b class="fd" style="font-size:17px;">Put 3–4 items<br/>in 1 bag</b></div>
         <div class="card" style="border-color:#f472b6;"><span class="fd" style="background:#db2777;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;">Step 3</span><div style="font-size:44px;">✍️</div><b class="fd" style="font-size:17px;">Fill blanks on<br/>your script</b></div>
         <div class="card" style="border-color:#fb923c;"><span class="fd" style="background:#ea580c;color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;">Step 4</span><div style="font-size:44px;">🌟</div><b class="fd" style="font-size:17px;">Perform at<br/>the front!</b></div>
