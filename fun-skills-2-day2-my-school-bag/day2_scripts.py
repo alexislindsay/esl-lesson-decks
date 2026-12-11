@@ -152,8 +152,8 @@ const wsQs = [
   { ico:'✏️', lbl:'1 pencil', starters:['This is',"It's"], art:'a', obj:'pencil.' },
   { ico:'📚📚', lbl:'2 books', starters:['These are',"They're"], art:'— (none)', obj:'books.' },
   { ico:'🍎', lbl:'1 apple', starters:['This is',"It's"], art:'an', obj:'apple.' },
-  { ico:'🪑', lbl:'1 chair', starters:['This is',"It's"], art:'a', obj:'chair.' },
-  { ico:'🪵', lbl:'1 desk', starters:['This is',"It's"], art:'a', obj:'desk.' },
+  { ico:'🪑', starters:['This is',"It's"], art:'a', obj:'chair.' },
+  { ico:'<svg viewBox="0 0 64 56" style="width:46px;height:40px;"><rect x="6" y="12" width="52" height="10" rx="3" fill="#b45309" stroke="#1e293b" stroke-width="3"/><rect x="10" y="22" width="7" height="28" fill="#92400e" stroke="#1e293b" stroke-width="2.5"/><rect x="47" y="22" width="7" height="28" fill="#92400e" stroke="#1e293b" stroke-width="2.5"/><rect x="17" y="22" width="30" height="12" fill="#d97706" stroke="#1e293b" stroke-width="2.5"/><circle cx="32" cy="28" r="2.5" fill="#fde047"/></svg>', starters:['This is',"It's"], art:'a', obj:'desk.' },
 ];
 function setTeam(n) {
   team = n;
@@ -174,7 +174,7 @@ function toggleRush30() {
   }
 }
 function resetRush30() { clearInterval(rushIv); rushIv = null; rushS = 30; document.getElementById('rush-disp').textContent = '00:30'; document.getElementById('rush-btn').textContent = 'Start 30s'; scores = {1:0,2:0}; document.getElementById('t1-sc').textContent = '0'; document.getElementById('t2-sc').textContent = '0'; loadBuilderQ(); }
-function loadBuilderQ() { const q = wsQs[wsIdx]; document.getElementById('ws-icon').textContent = q.ico; document.getElementById('ws-prompt').textContent = q.lbl; document.getElementById('ws-q').textContent = q.art === '— (none)' ? '❓ "What are these?"' : '❓ "What\'s this?"'; clearBuilder(); }
+function loadBuilderQ() { const q = wsQs[wsIdx]; document.getElementById('ws-icon').innerHTML = q.ico; document.getElementById('ws-q').textContent = q.art === '— (none)' ? '❓ "What are these?"' : '❓ "What\'s this?"'; clearBuilder(); }
 function dragChip(ev, el) { ev.dataTransfer.setData('text/plain', JSON.stringify({slotIdx: Number(el.dataset.slot), val: el.dataset.val})); }
 function placeChip(el) { placePiece(Number(el.dataset.slot), el.dataset.val); }
 function allowDrop(ev, el) { ev.preventDefault(); el.classList.add('over'); }

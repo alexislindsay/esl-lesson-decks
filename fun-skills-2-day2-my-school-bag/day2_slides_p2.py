@@ -98,12 +98,9 @@ def build_day2_slides_p2(skit_vid_uri: str) -> str:
             <button onclick="resetRush30()" style="background:#e2e8f0;font-weight:800;font-size:12px;padding:4px 7px;border-radius:8px;">↺</button>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span id="ws-icon" style="font-size:36px;">📏</span>
-          <div>
-            <div id="ws-q" style="font-size:11.5px;font-weight:900;color:#4f46e5;">❓ "What's this?"</div>
-            <div id="ws-prompt" class="fd" style="font-size:19px;font-weight:800;color:#1e1b4b;">1 ruler</div>
-          </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span id="ws-icon" style="font-size:44px;line-height:1;display:inline-flex;align-items:center;">📏</span>
+          <div id="ws-q" class="fd" style="font-size:18px;font-weight:800;color:#4f46e5;">❓ "What's this?"</div>
           <span id="ws-feedback" class="fd" style="font-weight:800;font-size:14px;color:#059669;"></span>
           <button onclick="nextBuilderQ()" class="fd" style="background:#4f46e5;color:#fff;font-weight:800;font-size:13px;padding:6px 11px;border-radius:9px;">Skip ▶</button>
         </div>
