@@ -38,7 +38,7 @@ def _story_slide(num: int, title: str, mins: str, img_uri: str, text_html: str) 
       <div class="g2">
         <div class="card" style="background:#fef3c7;border-color:#f59e0b;padding:8px;"><img class="story-img" src="{img_uri}" alt="{title}"/></div>
         <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:0;">
-          <div class="card" style="flex:1;padding:18px;border-color:#fde68a;"><p class="fd" style="font-size:24px;line-height:1.45;color:#1e293b;">{text_html}</p></div>
+          <div class="card" style="flex:1;padding:18px 22px;border-color:#fde68a;text-align:left;align-items:flex-start;"><p class="fd" style="font-size:23px;line-height:1.5;color:#1e293b;">{text_html}</p></div>
           <button class="gold-btn" onclick="goldSparkle()">✨ Shout: GOLD! ✨</button>
         </div>
       </div>
@@ -81,9 +81,9 @@ def main():
         _story_slide(3, "Goldie at School (Snack &amp; Bag!)", "16–19 Min", s_imgs["goldie_2b_school_snack"],
             '"Even at snack, I eat chocolate that looks like <span class=\'gold-word\'>gold</span> bars!<br/><br/>And I have a <span class=\'gold-word\'>gold</span> bag for all my school books — all filled with <span class=\'gold-word\'>gold</span> <span class=\'v-pill\'>⭐ stars</span>!"'),
         _story_slide(4, "The Christmas Tree!", "19–22 Min", s_imgs["goldie_3_tree"],
-            '"I\'m so happy! This year Mom and Dad covered our <span class=\'v-pill\'>🎄 Christmas tree</span> in <span class=\'gold-word\'>gold</span> jingle <span class=\'v-pill\'>🔔 bells</span>, and all our <b>presents</b> have <span class=\'gold-word\'>gold</span> ribbon and <span class=\'gold-word\'>gold</span> wrapping as well!"'),
+            '"I\'m so happy, this year Mom and Dad covered our <span class=\'v-pill\'>🎄 Christmas tree</span> in <span class=\'gold-word\'>gold</span> jingle <span class=\'v-pill\'>🔔 bells</span>, and all our <span class=\'v-pill\'>🎁 presents</span> have <span class=\'gold-word\'>gold</span> ribbon and <span class=\'gold-word\'>gold</span> wrapping as well!"'),
         _story_slide(5, "Dear Santa...", "22–24 Min", s_imgs["goldie_4_santa"],
-            '"I like <span class=\'gold-word\'>gold</span>, but I really love <b>presents</b> too!<br/><br/>I hope this year <span class=\'v-pill\'>🎅 Santa</span> brings me <span class=\'gold-word\'>gold</span> shoes with <span class=\'gold-word\'>gold</span> <span class=\'v-pill\'>🔔 bells</span> like the ones on the <span class=\'v-pill\'>🎄 Christmas tree</span>.<br/><br/>They\'ll match my <span class=\'gold-word\'>gold</span> dress and be so cute and comfy!"'),
+            '"I like <span class=\'gold-word\'>gold</span>, but I really love <span class=\'v-pill\'>🎁 presents</span> too!<br/><br/>I hope this year <span class=\'v-pill\'>🎅 Santa</span> brings me <span class=\'gold-word\'>gold</span> shoes with <span class=\'gold-word\'>gold</span> <span class=\'v-pill\'>🔔 bells</span> like the ones on the <span class=\'v-pill\'>🎄 Christmas tree</span>.<br/><br/>They\'ll match my <span class=\'gold-word\'>gold</span> dress and be so cute and comfy!"'),
     ])
 
     slides_html = f"""
