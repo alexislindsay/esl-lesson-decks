@@ -1,6 +1,6 @@
 """Build 3 print-shop-ready PDFs for Year 2 'Goldie Loves Gold':
 1. 5 Full-Color Storybook Visuals (A4/B4/A3 scalable landscape, School split into 2 scenes!)
-2. 6 Full-Color Flashcards (2-up per landscape page: gold, star, snowman, tree, santa, bell)
+2. 6 Full-Color Duplex A4 Flashcards (12 pages: Front = picture only, Back = big picture + big word!)
 3. Crisp B&W 'My Favourite Colour Crayon!' Year 2 Craft Sheet (replaces mismatched pre-K sheet)
 """
 
@@ -63,7 +63,7 @@ def build_storybook_pdf():
 
 
 def build_flashcards_pdf():
-    """6 giant 2-sided A4 flashcards (12 pages: Odd = Picture Front ONLY, Even = Giant Word Back!)."""
+    """6 giant 2-sided A4 flashcards (12 pages: Odd = Picture Front ONLY, Even = Big Picture + Big Word Back!)."""
     cards = [
         ("gold.jpg", "GOLD", (0.85, 0.47, 0.02), (1.0, 0.97, 0.88)),
         ("star.jpg", "STAR", (0.92, 0.58, 0.04), (1.0, 0.98, 0.90)),
@@ -80,21 +80,20 @@ def build_flashcards_pdf():
         front.draw_rect(fitz.Rect(24, 24, PORT_W - 24, PORT_H - 24), color=border_col, fill=WHITE, width=7.0)
         front.insert_image(fitz.Rect(48, 145, PORT_W - 48, PORT_H - 145), filename=str(FC_DIR / fname), keep_proportion=True)
 
-        # BACK PAGE (Even): Giant bold word centered (print 2-sided, flip on long edge!)
+        # BACK PAGE (Even): Full-A4 scale of original card (BIG picture square + BIG bold word banner!)
         back = doc.new_page(width=PORT_W, height=PORT_H)
-        back.draw_rect(fitz.Rect(0, 0, PORT_W, PORT_H), fill=bg_col)
-        back.draw_rect(fitz.Rect(24, 24, PORT_W - 24, PORT_H - 24), color=border_col, fill=WHITE, width=7.0)
-        # Centered colored word pill + giant bold white word
-        pill = fitz.Rect(46, 315, PORT_W - 46, 527)
-        back.draw_rect(pill, color=border_col, fill=border_col)
-        fsize = 82 if len(word) <= 5 else 68
+        back.draw_rect(fitz.Rect(24, 24, PORT_W - 24, PORT_H - 24), color=border_col, fill=bg_col, width=7.0)
+        # Big crisp white art square on top
+        art_box = fitz.Rect(52, 54, PORT_W - 52, 560)
+        back.draw_rect(art_box, color=border_col, fill=WHITE, width=2.8)
+        back.insert_image(fitz.Rect(64, 66, PORT_W - 64, 548), filename=str(FC_DIR / fname), keep_proportion=True)
+        # Big bold colored word banner on bottom
+        banner = fitz.Rect(52, 592, PORT_W - 52, PORT_H - 54)
+        back.draw_rect(banner, color=border_col, fill=border_col)
+        fsize = 86 if len(word) <= 5 else 70
         tw = fitz.get_text_length(word, fontname="hebo", fontsize=fsize)
-        back.insert_text(((PORT_W - tw) / 2, 421 + fsize * 0.34), word, fontsize=fsize, fontname="hebo", color=WHITE)
-        # Small matching mini-icon at top & bottom of back so teacher always knows card orientation
-        back.insert_image(fitz.Rect(PORT_W / 2 - 60, 62, PORT_W / 2 + 60, 182), filename=str(FC_DIR / fname), keep_proportion=True)
-        cue = "Year 2 English  •  Goldie Loves Gold!"
-        cw = fitz.get_text_length(cue, fontname="hebo", fontsize=14)
-        back.insert_text(((PORT_W - cw) / 2, PORT_H - 64), cue, fontsize=14, fontname="hebo", color=border_col)
+        mid_y = (banner.y0 + banner.y1) / 2
+        back.insert_text(((PORT_W - tw) / 2, mid_y + fsize * 0.35), word, fontsize=fsize, fontname="hebo", color=WHITE)
 
     out = BASE_DIR / "Year2_Goldie_6_Flashcards_COLOR_PRINTABLE.pdf"
     doc.save(str(out), deflate=True)
