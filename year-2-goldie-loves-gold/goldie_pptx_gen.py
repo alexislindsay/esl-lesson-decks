@@ -7,9 +7,13 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
+from goldie_anim_gen import build_crayon_gif
+from goldie_story_cards_gen import build_all_story_cards
+
 BASE_DIR = Path(__file__).resolve().parent
 STORY_DIR = BASE_DIR / "assets" / "story"
 FC_DIR = BASE_DIR / "assets" / "flashcards"
+CARDS_DIR = BASE_DIR / "assets" / "cards"
 OUT_PPTX = BASE_DIR / "Year2_Goldie_Loves_Gold.pptx"
 
 GOLD_DARK = RGBColor(180, 83, 9)
@@ -47,6 +51,8 @@ def _hdr(s, badge, title):
 
 
 def main():
+    build_all_story_cards()
+    build_crayon_gif()
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     b = prs.slide_layouts[6]
@@ -79,25 +85,20 @@ def main():
     s.shapes.add_picture(str(talk_dir / "talk_left.png"), Inches(8.85), Inches(2.05), height=Inches(1.40))
     _box(s, 7.13, 3.70, 5.35, 2.95, fill=GREEN, border=GREEN, text="\"I'm fine, thank you!\nHow about you?\"", pt=30, col=WHITE)
 
-    # SLIDES 3–7: 5-Part Goldie Story (School Split Into Two Visuals!)
+    # SLIDES 3–7: 5-Part Goldie Story (Rich Gold Pills + Inline Mini Vocab Icons — Identical to HTML!)
     story = [
-        ("STORY  •  1 OF 5", "Meet Goldie!", "goldie_1_morning.jpg",
-         "\"Hi! I'm Goldie, and I love GOLD!\n\nIn the morning, I eat honey gold jam on toasted gold bread, and I put a gold bow right on my head!\""),
-        ("STORY  •  2 OF 5", "Goldie at School (Snowman!)", "goldie_2a_school_snowman.jpg",
-         "\"At school, we all drew a snowy white snowman and I gave mine a GOLD hat with GOLD buttons too!\n\nI like gold so much there was nothing else I could do!\""),
-        ("STORY  •  3 OF 5", "Goldie at School (Snack & Bag!)", "goldie_2b_school_snack.jpg",
-         "\"Even at snack, I eat chocolate that looks like GOLD bars!\n\nAnd I have a GOLD bag for all my school books - all filled with GOLD stars!\""),
-        ("STORY  •  4 OF 5", "The Christmas Tree!", "goldie_3_tree.jpg",
-         "\"I'm so happy! This year Mom and Dad covered our Christmas tree in GOLD jingle bells, and all our presents have GOLD ribbon and GOLD wrapping as well!\""),
-        ("STORY  •  5 OF 5", "Dear Santa...", "goldie_4_santa.jpg",
-         "\"I like gold, but I really love presents too!\n\nI hope this year Santa brings me gold shoes with gold bells like the ones on the Christmas tree.\n\nThey'll match my gold dress and be so cute and comfy!\""),
+        ("STORY  •  1 OF 5", "Meet Goldie!", "goldie_1_morning.jpg", 1),
+        ("STORY  •  2 OF 5", "Goldie at School (Snowman!)", "goldie_2a_school_snowman.jpg", 2),
+        ("STORY  •  3 OF 5", "Goldie at School (Snack & Bag!)", "goldie_2b_school_snack.jpg", 3),
+        ("STORY  •  4 OF 5", "The Christmas Tree!", "goldie_3_tree.jpg", 4),
+        ("STORY  •  5 OF 5", "Dear Santa...", "goldie_4_santa.jpg", 5),
     ]
-    for badge, title, fname, txt in story:
+    for badge, title, fname, c_idx in story:
         s = prs.slides.add_slide(b); _bg(s)
         _hdr(s, badge, title)
         _box(s, 0.55, 1.72, 6.60, 5.25, fill=WHITE, border=GOLD)
         s.shapes.add_picture(str(STORY_DIR / fname), Inches(0.70), Inches(1.86), width=Inches(6.30))
-        _box(s, 7.38, 1.72, 5.40, 5.25, fill=WHITE, border=GOLD, text=txt, pt=22, col=NAVY, align=PP_ALIGN.LEFT)
+        s.shapes.add_picture(str(CARDS_DIR / f"story_card_{c_idx}.png"), Inches(7.35), Inches(1.70), height=Inches(5.30))
 
     # SLIDE 8: 6 Christmas Flashcards Grid
     s = prs.slides.add_slide(b); _bg(s)
@@ -118,13 +119,14 @@ def main():
     for i, (w, bgc, tc) in enumerate(cols):
         _box(s, 0.55 + (i % 3) * 4.18, 1.80 + (i // 3) * 2.70, 3.92, 2.40, fill=bgc, border=NAVY, text=w, pt=36, col=tc)
 
-    # SLIDE 10: Big Crayon Craft
+    # SLIDE 10: Big Crayon Craft (With Looping Male-Hand Modeling GIF!)
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "STEP 5  •  17 MIN", "My Favourite Colour Crayon! (Goldie likes GOLD! What do YOU like?)")
-    for i, (t, c) in enumerate([("STEP 1\n\nColour your crayon\nin YOUR favourite colour!", RED),
-                                ("STEP 2\n\nWrite your name!\n\"Hi! I'm ___! I like ___!\"", BLUE),
-                                ("STEP 3\n\nTell Teacher:\n\"Hello, I'm ___!\"", GREEN)]):
-        _box(s, 0.55 + i * 4.18, 1.90, 3.92, 4.95, fill=WHITE, border=c, text=t, pt=24, col=c)
+    _hdr(s, "STEP 5  •  17 MIN", "My Favourite Colour Crayon!")
+    _box(s, 7.75, 0.72, 5.03, 0.72, fill=RGBColor(254, 243, 199), border=GOLD, text="Goldie likes GOLD! What do YOU like?", pt=17, col=GOLD_DARK)
+    _box(s, 0.55, 1.78, 6.95, 5.15, fill=WHITE, border=PURPLE)
+    s.shapes.add_picture(str(BASE_DIR / "assets" / "draw_crayon_craft.gif"), Inches(0.70), Inches(1.92), width=Inches(6.65))
+    for i, (t, c) in enumerate([("1. Colour your crayon!", RED), ("2. Write: Hi! I'm ___!  I like ___!", BLUE), ("3. Tell Teacher: \"Hello, I'm ___!\"", GREEN)]):
+        _box(s, 7.75, 1.78 + i * 1.78, 5.03, 1.56, fill=WHITE, border=c, text=t, pt=21, col=c)
 
     # SLIDE 11: Goodbye + Embedded Offline Bye Bye Goodbye Video!
     s = prs.slides.add_slide(b); _bg(s, NAVY)

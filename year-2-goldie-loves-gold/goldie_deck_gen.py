@@ -65,6 +65,7 @@ def main():
     goodbye_uri = _uri(SHARED_AUDIO / "goodbye_chant.mp3", "audio/mpeg")
     hello_vid_uri = _uri(BASE_DIR / "assets" / "hello_song.mp4", "video/mp4")
     goodbye_vid_uri = _uri(BASE_DIR / "assets" / "goodbye_song.mp4", "video/mp4")
+    craft_gif_uri = _uri(BASE_DIR / "assets" / "draw_crayon_craft.gif", "image/gif")
     s_imgs = {k: _uri(STORY_DIR / f"{k}.jpg", "image/jpeg") for k in [
         "goldie_1_morning", "goldie_2a_school_snowman", "goldie_2b_school_snack", "goldie_3_tree", "goldie_4_santa"
     ]}
@@ -204,10 +205,15 @@ def main():
         <h1 style="font-size:27px;">🖍️ My Favourite Colour Crayon!</h1>
         <span class="fd" style="background:#fef3c7;border:2px solid #f59e0b;color:#78350f;font-weight:800;padding:5px 14px;border-radius:12px;">✨ Goldie likes GOLD! What colour do YOU like?</span>
       </div>
-      <div class="g3">
-        <div class="card" style="border-color:#fb7185;"><div style="font-size:56px;">🖍️</div><span class="fd" style="background:#e11d48;color:#fff;padding:2px 12px;border-radius:999px;font-weight:800;">STEP 1</span><h2 style="font-size:22px;">Colour your crayon!</h2></div>
-        <div class="card" style="border-color:#60a5fa;"><div style="font-size:56px;">✏️</div><span class="fd" style="background:#2563eb;color:#fff;padding:2px 12px;border-radius:999px;font-weight:800;">STEP 2</span><h2 style="font-size:22px;">Write your name!</h2></div>
-        <div class="card" style="border-color:#34d399;"><div style="font-size:56px;">👋</div><span class="fd" style="background:#059669;color:#fff;padding:2px 12px;border-radius:999px;font-weight:800;">STEP 3</span><h2 style="font-size:22px;">Say "Hello, I'm ___!"</h2></div>
+      <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:14px;flex:1;min-height:0;">
+        <div class="card" style="border-color:#7c3aed;background:#faf5ff;padding:8px;">
+          <img src="{craft_gif_uri}" alt="Hand modelling crayon colouring and writing" style="width:100%;height:100%;max-height:310px;object-fit:contain;border-radius:14px;"/>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;justify-content:space-between;">
+          <div class="card" style="flex:1;flex-direction:row;border-color:#fb7185;gap:12px;padding:10px 16px;"><span style="font-size:36px;">🖍️</span><h2 style="font-size:21px;text-align:left;">1. Colour your crayon!</h2></div>
+          <div class="card" style="flex:1;flex-direction:row;border-color:#60a5fa;gap:12px;padding:10px 16px;"><span style="font-size:36px;">✏️</span><h2 style="font-size:21px;text-align:left;">2. Write: Hi! I'm ___! I like ___!</h2></div>
+          <div class="card" style="flex:1;flex-direction:row;border-color:#34d399;gap:12px;padding:10px 16px;"><span style="font-size:36px;">👋</span><h2 style="font-size:21px;text-align:left;">3. Say "Hello, I'm ___!"</h2></div>
+        </div>
       </div>
       <div style="background:#0f172a;color:#fff;border-radius:16px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
         <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:24px;">⏱️</span><span id="craft-disp" class="fd" style="font-size:28px;font-weight:800;color:#fde68a;">15:00</span></div>
