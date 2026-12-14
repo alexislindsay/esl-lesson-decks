@@ -63,7 +63,7 @@ def build_storybook_pdf():
 
 
 def build_flashcards_pdf():
-    """6 large full-color flashcards (2-up per landscape page -> 3 pages with center dashed cut line)."""
+    """6 giant 2-sided A4 flashcards (12 pages: Odd = Picture Front ONLY, Even = Giant Word Back!)."""
     cards = [
         ("gold.jpg", "GOLD", (0.85, 0.47, 0.02), (1.0, 0.97, 0.88)),
         ("star.jpg", "STAR", (0.92, 0.58, 0.04), (1.0, 0.98, 0.90)),
@@ -73,31 +73,33 @@ def build_flashcards_pdf():
         ("bell.jpg", "BELL", (0.76, 0.42, 0.04), (1.0, 0.97, 0.90)),
     ]
     doc = fitz.open()
-    for pair_idx in range(0, 6, 2):
-        page = doc.new_page(width=LAND_W, height=LAND_H)
-        # Center dashed scissor cut line
-        mid_x = LAND_W / 2
-        page.draw_line((mid_x, 16), (mid_x, LAND_H - 16), color=SLATE, width=1.0, dashes="[6 5]")
-        for col_i in range(2):
-            fname, word, border_col, bg_col = cards[pair_idx + col_i]
-            x0 = 22 if col_i == 0 else mid_x + 18
-            cw = mid_x - 40
-            # Outer card frame
-            page.draw_rect(fitz.Rect(x0, 24, x0 + cw, LAND_H - 24), color=border_col, fill=bg_col, width=4.5)
-            # Crisp white art square
-            art_box = fitz.Rect(x0 + 22, 46, x0 + cw - 22, 412)
-            page.draw_rect(art_box, color=border_col, fill=WHITE, width=2.0)
-            page.insert_image(fitz.Rect(x0 + 30, 54, x0 + cw - 30, 404), filename=str(FC_DIR / fname), keep_proportion=True)
-            # Giant bold word banner at bottom
-            wbox = fitz.Rect(x0 + 22, 434, x0 + cw - 22, LAND_H - 46)
-            page.draw_rect(wbox, color=border_col, fill=border_col)
-            tw = fitz.get_text_length(word, fontname="hebo", fontsize=44)
-            page.insert_text((x0 + (cw - tw) / 2, 505), word, fontsize=44, fontname="hebo", color=WHITE)
+    for fname, word, border_col, bg_col in cards:
+        # FRONT PAGE (Odd): Giant full-A4 picture ONLY (no text!)
+        front = doc.new_page(width=PORT_W, height=PORT_H)
+        front.draw_rect(fitz.Rect(0, 0, PORT_W, PORT_H), fill=bg_col)
+        front.draw_rect(fitz.Rect(24, 24, PORT_W - 24, PORT_H - 24), color=border_col, fill=WHITE, width=7.0)
+        front.insert_image(fitz.Rect(48, 145, PORT_W - 48, PORT_H - 145), filename=str(FC_DIR / fname), keep_proportion=True)
+
+        # BACK PAGE (Even): Giant bold word centered (print 2-sided, flip on long edge!)
+        back = doc.new_page(width=PORT_W, height=PORT_H)
+        back.draw_rect(fitz.Rect(0, 0, PORT_W, PORT_H), fill=bg_col)
+        back.draw_rect(fitz.Rect(24, 24, PORT_W - 24, PORT_H - 24), color=border_col, fill=WHITE, width=7.0)
+        # Centered colored word pill + giant bold white word
+        pill = fitz.Rect(46, 315, PORT_W - 46, 527)
+        back.draw_rect(pill, color=border_col, fill=border_col)
+        fsize = 82 if len(word) <= 5 else 68
+        tw = fitz.get_text_length(word, fontname="hebo", fontsize=fsize)
+        back.insert_text(((PORT_W - tw) / 2, 421 + fsize * 0.34), word, fontsize=fsize, fontname="hebo", color=WHITE)
+        # Small matching mini-icon at top & bottom of back so teacher always knows card orientation
+        back.insert_image(fitz.Rect(PORT_W / 2 - 60, 62, PORT_W / 2 + 60, 182), filename=str(FC_DIR / fname), keep_proportion=True)
+        cue = "Year 2 English  •  Goldie Loves Gold!"
+        cw = fitz.get_text_length(cue, fontname="hebo", fontsize=14)
+        back.insert_text(((PORT_W - cw) / 2, PORT_H - 64), cue, fontsize=14, fontname="hebo", color=border_col)
 
     out = BASE_DIR / "Year2_Goldie_6_Flashcards_COLOR_PRINTABLE.pdf"
     doc.save(str(out), deflate=True)
     doc.close()
-    print(f"Created {out.name} ({out.stat().st_size:,} B, 3 pages / 6 cards)")
+    print(f"Created {out.name} ({out.stat().st_size:,} B, 12 pages / 6 duplex A4 cards)")
 
 
 def build_crayon_craft_pdf():
