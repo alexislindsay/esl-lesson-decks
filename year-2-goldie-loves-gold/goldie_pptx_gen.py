@@ -77,7 +77,7 @@ def main():
         ("STORY  •  4 OF 5", "The Christmas Tree!", "goldie_3_tree.jpg",
          "\"I'm so happy! This year Mom and Dad covered our Christmas tree in GOLD jingle bells, and all our presents have GOLD ribbon and GOLD wrapping as well!\""),
         ("STORY  •  5 OF 5", "Dear Santa...", "goldie_4_santa.jpg",
-         "\"I like gold, but I really love presents too!\n\nI hope Santa brings me GOLD shoes with GOLD bells to match my GOLD dress!\""),
+         "\"I like gold, but I really love presents too!\n\nI hope this year Santa brings me gold shoes with gold bells like the ones on the Christmas tree.\n\nThey'll match my gold dress and be so cute and comfy!\""),
     ]
     for badge, title, fname, txt in story:
         s = prs.slides.add_slide(b); _bg(s)

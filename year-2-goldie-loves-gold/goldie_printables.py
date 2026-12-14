@@ -28,15 +28,15 @@ def build_storybook_pdf():
     """5 full-page color storybook cards (1 per landscape page, ideal for A4/B4/A3 color print!)."""
     scenes = [
         ("goldie_1_morning.jpg", "1 / 5  •  Meet Goldie!",
-         "\"Hi! I'm Goldie, and I love GOLD! Honey gold jam on toasted gold bread, and a gold bow on my head!\""),
+         "\"Hi! I'm Goldie, and I love GOLD! In the morning, I eat honey gold jam on toasted gold bread, and I put a gold bow right on my head!\""),
         ("goldie_2a_school_snowman.jpg", "2 / 5  •  Goldie at School (Part A: Snowman!)",
-         "\"At school, we drew a snowy white snowman, and I gave mine a GOLD hat and GOLD buttons too!\""),
+         "\"At school, we all drew a snowy white snowman and I gave mine a gold hat with gold buttons too! I like gold so much there was nothing else I could do.\""),
         ("goldie_2b_school_snack.jpg", "3 / 5  •  Goldie at School (Part B: Snack & Gold Bag!)",
-         "\"At snack, I eat chocolate like GOLD bars! And my GOLD bag is filled with books and GOLD stars!\""),
+         "\"Even at snack, I eat chocolate that looks like gold bars! And I have a gold bag for all my school books - all filled with gold stars!\""),
         ("goldie_3_tree.jpg", "4 / 5  •  The Christmas Tree!",
-         "\"Mom and Dad covered our Christmas tree in GOLD jingle bells, and presents with GOLD ribbon!\""),
+         "\"I'm so happy, this year Mom and Dad covered our Christmas tree in gold jingle bells, and all our presents have gold ribbon and gold wrapping as well!\""),
         ("goldie_4_santa.jpg", "5 / 5  •  Dear Santa...",
-         "\"I hope Santa brings me GOLD shoes with GOLD bells to match my GOLD dress!\""),
+         "\"I like gold, but I really love presents too! I hope this year Santa brings me gold shoes with gold bells like the ones on the Christmas tree. They'll match my gold dress and be so cute and comfy!\""),
     ]
     doc = fitz.open()
     for fname, title, caption in scenes:
@@ -47,14 +47,14 @@ def build_storybook_pdf():
         page.draw_rect(fitz.Rect(24, 24, LAND_W - 24, LAND_H - 24), color=GOLD_DARK, width=1.2)
 
         # Giant centered full-color illustration (4:3 ratio fills main stage cleanly!)
-        img_rect = fitz.Rect(98, 34, LAND_W - 98, LAND_H - 86)
+        img_rect = fitz.Rect(108, 32, LAND_W - 108, LAND_H - 96)
         page.insert_image(img_rect, filename=str(STORY_DIR / fname), keep_proportion=True)
 
-        # Clean bottom storybook caption bar
-        bar = fitz.Rect(34, LAND_H - 78, LAND_W - 34, LAND_H - 32)
+        # Clean bottom storybook caption bar (supports 2 wrapped lines comfortably!)
+        bar = fitz.Rect(34, LAND_H - 90, LAND_W - 34, LAND_H - 30)
         page.draw_rect(bar, color=GOLD_MID, fill=WHITE, width=1.8)
-        page.insert_text((48, LAND_H - 59), title, fontsize=13.5, fontname="hebo", color=GOLD_DARK)
-        page.insert_text((48, LAND_H - 42), caption, fontsize=11.5, fontname="helv", color=NAVY)
+        page.insert_text((48, LAND_H - 72), title, fontsize=13, fontname="hebo", color=GOLD_DARK)
+        page.insert_textbox(fitz.Rect(48, LAND_H - 66, LAND_W - 48, LAND_H - 32), caption, fontsize=11, fontname="helv", color=NAVY)
 
     out = BASE_DIR / "Year2_Goldie_Storybook_5_Visuals_COLOR_PRINTABLE.pdf"
     doc.save(str(out), deflate=True)
@@ -149,12 +149,15 @@ def build_crayon_craft_pdf():
     page.draw_polyline(spts + [spts[0]], color=BLACK, width=2.8)
     page.insert_text((sx - 18, 764), "STAR", fontsize=13, fontname="hebo", color=BLACK)
 
-    # Doodle 2: Bold Jingle Bell
-    bx, by = 298, 682
-    page.draw_circle((bx, by), 46, color=BLACK, width=2.8)
-    page.draw_circle((bx, by - 54), 10, color=BLACK, width=2.5)
-    page.draw_line((bx - 44, by + 4), (bx + 44, by + 4), color=BLACK, width=2.5)
-    page.draw_circle((bx, by + 22), 8, color=BLACK, width=2.5)
+    # Doodle 2: Classic Flared Christmas Bell with Clapper
+    bx, by = 298, 676
+    bell_pts = [
+        (bx - 22, by - 36), (bx + 22, by - 36), (bx + 30, by + 4),
+        (bx + 46, by + 34), (bx - 46, by + 34), (bx - 30, by + 4), (bx - 22, by - 36),
+    ]
+    page.draw_circle((bx, by - 44), 8, color=BLACK, width=2.5)
+    page.draw_polyline(bell_pts, color=BLACK, fill=WHITE, width=2.8)
+    page.draw_circle((bx, by + 42), 9, color=BLACK, fill=WHITE, width=2.5)
     page.insert_text((bx - 18, 764), "BELL", fontsize=13, fontname="hebo", color=BLACK)
 
     # Doodle 3: Cute Snowman with Top Hat

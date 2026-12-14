@@ -83,7 +83,7 @@ def main():
         _story_slide(4, "The Christmas Tree!", "19–22 Min", s_imgs["goldie_3_tree"],
             '"I\'m so happy! This year Mom and Dad covered our <span class=\'v-pill\'>🎄 Christmas tree</span> in <span class=\'gold-word\'>gold</span> jingle <span class=\'v-pill\'>🔔 bells</span>, and all our <b>presents</b> have <span class=\'gold-word\'>gold</span> ribbon and <span class=\'gold-word\'>gold</span> wrapping as well!"'),
         _story_slide(5, "Dear Santa...", "22–24 Min", s_imgs["goldie_4_santa"],
-            '"I like <span class=\'gold-word\'>gold</span>, but I really love presents too!<br/><br/>I hope <span class=\'v-pill\'>🎅 Santa</span> brings me <span class=\'gold-word\'>gold</span> shoes with <span class=\'gold-word\'>gold</span> <span class=\'v-pill\'>🔔 bells</span> to match my <span class=\'gold-word\'>gold</span> dress!"'),
+            '"I like <span class=\'gold-word\'>gold</span>, but I really love <b>presents</b> too!<br/><br/>I hope this year <span class=\'v-pill\'>🎅 Santa</span> brings me <span class=\'gold-word\'>gold</span> shoes with <span class=\'gold-word\'>gold</span> <span class=\'v-pill\'>🔔 bells</span> like the ones on the <span class=\'v-pill\'>🎄 Christmas tree</span>.<br/><br/>They\'ll match my <span class=\'gold-word\'>gold</span> dress and be so cute and comfy!"'),
     ])
 
     slides_html = f"""
