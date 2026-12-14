@@ -63,6 +63,8 @@ def _story_slide(num: int, title: str, mins: str, img_uri: str, text_html: str) 
 def main():
     hello_uri = _uri(SHARED_AUDIO / "hello_chant.mp3", "audio/mpeg")
     goodbye_uri = _uri(SHARED_AUDIO / "goodbye_chant.mp3", "audio/mpeg")
+    hello_vid_uri = _uri(BASE_DIR / "assets" / "hello_song.mp4", "video/mp4")
+    goodbye_vid_uri = _uri(BASE_DIR / "assets" / "goodbye_song.mp4", "video/mp4")
     s_imgs = {k: _uri(STORY_DIR / f"{k}.jpg", "image/jpeg") for k in [
         "goldie_1_morning", "goldie_2a_school_snowman", "goldie_2b_school_snack", "goldie_3_tree", "goldie_4_santa"
     ]}
@@ -117,8 +119,8 @@ def main():
             <button id="tab-days" onclick="switchTab('days')" class="fd" style="flex:1;padding:7px;border-radius:10px;background:#e2e8f0;color:#334155;font-weight:800;">📅 Days of the Week</button>
           </div>
           <div id="pan-hello" style="flex:1;display:flex;flex-direction:column;gap:6px;min-height:0;">
-            <iframe style="width:100%;flex:1;border:none;border-radius:12px;background:#0f172a;" src="https://www.youtube.com/embed/tVlcKp3bWH8?si=ZC0ywrDoTPLl_beY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            {_audio_bar('hello', 'Hello Chant', 'https://youtu.be/tVlcKp3bWH8')}
+            <video controls playsinline preload="metadata" src="{hello_vid_uri}" style="width:100%;flex:1;min-height:0;border-radius:12px;background:#000;object-fit:contain;"></video>
+            <div style="text-align:center;font-size:11.5px;font-weight:800;color:#475569;">Super Simple Songs · "Hello!" (100% Offline MP4!)</div>
           </div>
           <div id="pan-days" style="flex:1;display:none;flex-direction:column;gap:6px;min-height:0;">
             <div class="fd" style="background:#fde047;color:#713f12;font-weight:800;padding:5px;border-radius:10px;text-align:center;">🌟 TODAY IS MONDAY! 🌟</div>
@@ -200,7 +202,7 @@ def main():
     <section class="slide" data-step="5. My Favourite Colour Crayon! (17 min)">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h1 style="font-size:27px;">🖍️ My Favourite Colour Crayon!</h1>
-        <span class="fd" style="background:#fef3c7;border:2px solid #f59e0b;color:#78350f;font-weight:800;padding:5px 14px;border-radius:12px;">✨ Goldie loves GOLD! What do YOU love?</span>
+        <span class="fd" style="background:#fef3c7;border:2px solid #f59e0b;color:#78350f;font-weight:800;padding:5px 14px;border-radius:12px;">✨ Goldie likes GOLD! What colour do YOU like?</span>
       </div>
       <div class="g3">
         <div class="card" style="border-color:#fb7185;"><div style="font-size:56px;">🖍️</div><span class="fd" style="background:#e11d48;color:#fff;padding:2px 12px;border-radius:999px;font-weight:800;">STEP 1</span><h2 style="font-size:22px;">Colour your crayon!</h2></div>
@@ -222,8 +224,8 @@ def main():
         <h1 style="font-size:28px;">🎉 Great Job, Year 2!</h1>
         <div style="display:flex;gap:8px;"><span class="fd" style="background:#d1fae5;color:#065f46;padding:4px 12px;border-radius:999px;font-weight:800;">🧹 Tidy Up</span><span class="fd" style="background:#fef3c7;color:#78350f;padding:4px 12px;border-radius:999px;font-weight:800;">⭐ Stickers</span><span class="fd" style="background:#dbeafe;color:#1e40af;padding:4px 12px;border-radius:999px;font-weight:800;">👋 Goodbye!</span></div>
       </div>
-      <iframe style="width:100%;flex:1;border:4px solid #fbbf24;border-radius:20px;background:#0f172a;min-height:0;" src="https://www.youtube.com/embed/PraN5ZoSjiY?si=FrfpvzAesFbMB36S" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      {_audio_bar('goodbye', 'Goodbye Chant', 'https://youtu.be/PraN5ZoSjiY')}
+      <video controls playsinline preload="metadata" src="{goodbye_vid_uri}" style="width:100%;flex:1;min-height:0;border:4px solid #fbbf24;border-radius:20px;background:#000;object-fit:contain;"></video>
+      <div style="text-align:center;font-size:13px;font-weight:800;color:#64748b;">Super Simple Songs · "Bye Bye Goodbye!" (100% Offline MP4!)</div>
     </section>
     """
 

@@ -110,11 +110,11 @@ def build_crayon_craft_pdf():
     # Clean B&W Title Banner
     page.draw_rect(fitz.Rect(m, 24, PORT_W - m, 90), color=BLACK, fill=(0.94, 0.94, 0.94), width=1.6)
     page.insert_text((m + 20, 56), "MY FAVOURITE COLOUR CRAYON!", fontsize=21, fontname="hebo", color=BLACK)
-    page.insert_text((m + 20, 77), "Goldie loves GOLD!  Colour your crayon in YOUR favourite colour!", fontsize=11.5, fontname="hebo", color=(0.2, 0.2, 0.2))
+    page.insert_text((m + 20, 77), "Goldie likes GOLD!  What colour do YOU like?  Colour your crayon!", fontsize=11.5, fontname="hebo", color=(0.2, 0.2, 0.2))
 
     # Name & Favourite Colour writing lines
     page.insert_text((m + 24, 130), "Hi!  I'm  ______________________________________ !", fontsize=16, fontname="hebo", color=BLACK)
-    page.insert_text((m + 24, 168), "I love  ________________________________________ !", fontsize=16, fontname="hebo", color=BLACK)
+    page.insert_text((m + 24, 168), "I like  ________________________________________ !", fontsize=16, fontname="hebo", color=BLACK)
 
     # GIANT Bold Crayon Outline (horizontal across the middle, tons of room to color!)
     cy = 340
@@ -149,15 +149,22 @@ def build_crayon_craft_pdf():
     page.draw_polyline(spts + [spts[0]], color=BLACK, width=2.8)
     page.insert_text((sx - 18, 764), "STAR", fontsize=13, fontname="hebo", color=BLACK)
 
-    # Doodle 2: Classic Flared Christmas Bell with Clapper
+    # Doodle 2: Classic Curved Christmas Bell with Bow & Clapper (Bezier smooth bell!)
     bx, by = 298, 676
-    bell_pts = [
-        (bx - 22, by - 36), (bx + 22, by - 36), (bx + 30, by + 4),
-        (bx + 46, by + 34), (bx - 46, by + 34), (bx - 30, by + 4), (bx - 22, by - 36),
-    ]
-    page.draw_circle((bx, by - 44), 8, color=BLACK, width=2.5)
-    page.draw_polyline(bell_pts, color=BLACK, fill=WHITE, width=2.8)
-    page.draw_circle((bx, by + 42), 9, color=BLACK, fill=WHITE, width=2.5)
+    sh = page.new_shape()
+    # Smooth curved bell dome & flared bottom lip
+    sh.draw_bezier((bx - 28, by - 12), (bx - 26, by - 46), (bx + 26, by - 46), (bx + 28, by - 12))
+    sh.draw_bezier((bx + 28, by - 12), (bx + 30, by + 10), (bx + 42, by + 22), (bx + 48, by + 32))
+    sh.draw_bezier((bx + 48, by + 32), (bx + 24, by + 40), (bx - 24, by + 40), (bx - 48, by + 32))
+    sh.draw_bezier((bx - 48, by + 32), (bx - 42, by + 22), (bx - 30, by + 10), (bx - 28, by - 12))
+    sh.finish(color=BLACK, fill=WHITE, width=2.8)
+    sh.commit()
+    # Inner decorative rim band + round clapper + cute top bow
+    page.draw_line((bx - 38, by + 23), (bx + 38, by + 23), color=BLACK, width=1.8)
+    page.draw_circle((bx, by + 42), 9, color=BLACK, fill=WHITE, width=2.6)
+    page.draw_oval(fitz.Rect(bx - 26, by - 56, bx - 4, by - 36), color=BLACK, fill=WHITE, width=2.4)
+    page.draw_oval(fitz.Rect(bx + 4, by - 56, bx + 26, by - 36), color=BLACK, fill=WHITE, width=2.4)
+    page.draw_circle((bx, by - 46), 6, color=BLACK, fill=WHITE, width=2.4)
     page.insert_text((bx - 18, 764), "BELL", fontsize=13, fontname="hebo", color=BLACK)
 
     # Doodle 3: Cute Snowman with Top Hat

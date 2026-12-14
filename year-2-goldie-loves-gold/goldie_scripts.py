@@ -12,7 +12,12 @@ function updateView() {
   ['next-btn','side-next'].forEach(id => document.getElementById(id).disabled = cur === slides.length - 1);
   document.getElementById('slide-dots').innerHTML = slides.map((_, i) => `<button class="dot ${i===cur?'active':''}" onclick="goTo(${i})"></button>`).join('');
 }
-function goTo(i) { if (i >= 0 && i < slides.length) { cur = i; updateView(); } }
+function goTo(i) {
+  if (i >= 0 && i < slides.length) {
+    document.querySelectorAll('video').forEach(v => { if (!v.paused) v.pause(); });
+    cur = i; updateView();
+  }
+}
 function changeSlide(d) { goTo(cur + d); }
 document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);

@@ -51,13 +51,21 @@ def main():
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     b = prs.slide_layouts[6]
 
-    # SLIDE 1: Today's Plan
+    # SLIDE 1: Today's Plan + Embedded Offline Hello Song Video!
     s = prs.slides.add_slide(b); _bg(s)
     _hdr(s, "YEAR 2  •  MONDAY, 14 DECEMBER  •  55 MIN", "Welcome to English! — Goldie Loves Gold!")
     steps = [("1. Hello & Monday (6m)", RED), ("2. Elf Greeting (5m)", BLUE), ("3. Goldie Story (13m)", GOLD),
              ("4. Point & Play (9m)", GREEN), ("5. Big Crayon Craft (17m)", PURPLE), ("6. Goodbye (5m)", RED)]
     for i, (t, c) in enumerate(steps):
-        _box(s, 0.55 + (i % 3) * 4.18, 1.85 + (i // 3) * 2.15, 3.92, 1.85, fill=WHITE, border=c, text=t, pt=22, col=c)
+        _box(s, 0.55 + (i % 2) * 3.40, 1.80 + (i // 2) * 1.48, 3.22, 1.30, fill=WHITE, border=c, text=t, pt=18, col=c)
+    _box(s, 7.45, 1.80, 5.33, 4.26, fill=NAVY, border=GOLD)
+    _box(s, 7.62, 1.92, 5.00, 0.42, fill=GOLD, border=GOLD, text="HELLO SONG (CLICK TO PLAY OFFLINE!)", pt=13, col=WHITE)
+    s.shapes.add_movie(
+        str(BASE_DIR / "assets" / "hello_song.mp4"),
+        Inches(7.62), Inches(2.48), Inches(5.00), Inches(3.40),
+        poster_frame_image=str(STORY_DIR / "goldie_1_morning.jpg"),
+        mime_type="video/mp4",
+    )
     _box(s, 0.55, 6.25, 12.23, 0.80, fill=GOLD, border=GOLD_DARK, text="TODAY IS MONDAY!  •  Hello Song & Days of the Week", pt=22, col=WHITE)
 
     # SLIDE 2: Half-and-Half Greeting (With Facing Shouting Heads!)
@@ -112,16 +120,21 @@ def main():
 
     # SLIDE 10: Big Crayon Craft
     s = prs.slides.add_slide(b); _bg(s)
-    _hdr(s, "STEP 5  •  17 MIN", "My Favourite Colour Crayon! (Goldie loves GOLD!)")
+    _hdr(s, "STEP 5  •  17 MIN", "My Favourite Colour Crayon! (Goldie likes GOLD! What do YOU like?)")
     for i, (t, c) in enumerate([("STEP 1\n\nColour your crayon\nin YOUR favourite colour!", RED),
-                                ("STEP 2\n\nWrite your name!\n\"Hi! I'm ___!\"", BLUE),
+                                ("STEP 2\n\nWrite your name!\n\"Hi! I'm ___! I like ___!\"", BLUE),
                                 ("STEP 3\n\nTell Teacher:\n\"Hello, I'm ___!\"", GREEN)]):
         _box(s, 0.55 + i * 4.18, 1.90, 3.92, 4.95, fill=WHITE, border=c, text=t, pt=24, col=c)
 
-    # SLIDE 11: Goodbye!
+    # SLIDE 11: Goodbye + Embedded Offline Bye Bye Goodbye Video!
     s = prs.slides.add_slide(b); _bg(s, NAVY)
-    _box(s, 0.55, 0.65, 12.23, 1.15, fill=GOLD, border=GOLD, text="GREAT JOB, YEAR 2!  •  TIDY UP  •  STICKERS", pt=26, col=WHITE)
-    _box(s, 0.55, 2.25, 12.23, 4.35, fill=WHITE, border=GOLD, text="BYE BYE GOODBYE!\n\nWave goodbye and see you next time!", pt=38, col=NAVY)
+    _box(s, 0.55, 0.45, 12.23, 0.90, fill=GOLD, border=GOLD, text="GREAT JOB, YEAR 2!  •  TIDY UP  •  STICKERS  •  BYE BYE GOODBYE!", pt=22, col=WHITE)
+    s.shapes.add_movie(
+        str(BASE_DIR / "assets" / "goodbye_song.mp4"),
+        Inches(2.45), Inches(1.58), Inches(8.43), Inches(5.35),
+        poster_frame_image=str(STORY_DIR / "goldie_4_santa.jpg"),
+        mime_type="video/mp4",
+    )
 
     prs.save(str(OUT_PPTX))
     print(f"Generated {OUT_PPTX.name} ({len(prs.slides)} slides, {OUT_PPTX.stat().st_size:,} B)")
