@@ -60,11 +60,16 @@ def main():
         _box(s, 0.55 + (i % 3) * 4.18, 1.85 + (i // 3) * 2.15, 3.92, 1.85, fill=WHITE, border=c, text=t, pt=22, col=c)
     _box(s, 0.55, 6.25, 12.23, 0.80, fill=GOLD, border=GOLD_DARK, text="TODAY IS MONDAY!  •  Hello Song & Days of the Week", pt=22, col=WHITE)
 
-    # SLIDE 2: Half-and-Half Greeting
+    # SLIDE 2: Half-and-Half Greeting (With Facing Shouting Heads!)
     s = prs.slides.add_slide(b); _bg(s)
     _hdr(s, "STEP 2  •  5 MIN", "Half-and-Half Greeting! (Loud / Swap / Whisper)")
-    _box(s, 0.55, 1.85, 5.95, 5.10, fill=BLUE, border=BLUE, text="LEFT SIDE:\n\n\"Hello, hello!\nHow are you?\"", pt=32, col=WHITE)
-    _box(s, 6.83, 1.85, 5.95, 5.10, fill=GREEN, border=GREEN, text="RIGHT SIDE:\n\n\"I'm fine, thank you!\nHow about you?\"", pt=32, col=WHITE)
+    talk_dir = BASE_DIR.parent / "fun-skills-2-day2-my-school-bag" / "assets" / "icons"
+    _box(s, 0.55, 1.85, 5.95, 5.10, fill=RGBColor(219, 234, 254), border=BLUE)
+    s.shapes.add_picture(str(talk_dir / "talk_right.png"), Inches(2.55), Inches(2.05), height=Inches(1.40))
+    _box(s, 0.85, 3.70, 5.35, 2.95, fill=BLUE, border=BLUE, text="\"Hello, hello!\nHow are you?\"", pt=32, col=WHITE)
+    _box(s, 6.83, 1.85, 5.95, 5.10, fill=RGBColor(209, 250, 229), border=GREEN)
+    s.shapes.add_picture(str(talk_dir / "talk_left.png"), Inches(8.85), Inches(2.05), height=Inches(1.40))
+    _box(s, 7.13, 3.70, 5.35, 2.95, fill=GREEN, border=GREEN, text="\"I'm fine, thank you!\nHow about you?\"", pt=30, col=WHITE)
 
     # SLIDES 3–7: 5-Part Goldie Story (School Split Into Two Visuals!)
     story = [
