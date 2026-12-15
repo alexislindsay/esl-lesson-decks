@@ -168,23 +168,29 @@ def build_pptx():
     add_txt(s, 0.55, 6.32, 12.23, 0.78, 'DIDN\'T HEAR THE QUESTION?   Say:   "Can you say that again, please?"', 20, NAVY, True, PP_ALIGN.CENTER)
     set_notes(s, 7)
 
-    # SLIDE 9: PAIR Q&A DESK CHALLENGE (USING REAL ITEMS!)
+    # SLIDE 9: PAIR Q&A DESK CHALLENGE (ALL 4 QUESTIONS ON BOARD!)
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
-    add_header(s, "Pair Q&A Challenge! Use Your Own Desk & Bag!", "5 min · Speak!", SKY)
+    add_header(s, "Pair Q&A Challenge! Ask 1 -> 2 -> 3 -> 4 in Pairs!", "5 min · Take Turns!", SKY)
+    add_rect(s, 0.35, 1.14, 12.63, 0.62, INDIGO_LT, INDIGO, 2.2)
+    add_txt(s, 0.55, 1.18, 12.23, 0.54, "PARTNER A asks 1-4  ->  PARTNER B answers  ->  SWAP! (Then B asks 1-4!)", 18, NAVY, True, PP_ALIGN.CENTER)
     prompts = [
-        ('1. Point to 1 thing:\n"What\'s this?"', '"It\'s a / an ________!"', EMERALD, EMERALD_LT),
-        ('2. Point to 2+ things:\n"What are these?"', '"They\'re ________s!"', SKY, SKY_LT),
-        ('3. Count things:\n"How many pencils?"', '"There are ___ pencils!"', PINK, PINK_LT),
+        ("1. Point to 1 thing", 'A: "What\'s this?"', 'B: "It\'s a / an ________!"', EMERALD, EMERALD_LT),
+        ("2. Point to 2+ things", 'A: "What are these?"', 'B: "They\'re ________s!"', SKY, SKY_LT),
+        ("3. Count on desk", 'A: "How many ____s?"', 'B: "There are ___ ____s!"', PINK, PINK_LT),
+        ("4. Look in bag", 'A: "What\'s in your bag?"', 'B: "I\'ve got a / an ____!"', AMBER, AMBER_LT),
     ]
-    for i, (q, a, col, lt) in enumerate(prompts):
-        x = 0.45 + i * 4.22
-        add_rect(s, x, 1.32, 3.96, 4.25, lt, col, 3.0)
-        add_txt(s, x + 0.18, 1.56, 3.60, 1.70, q, 22, NAVY, True, PP_ALIGN.CENTER)
-        add_rect(s, x + 0.24, 3.50, 3.48, 1.75, WHITE, col, 2.4)
-        add_txt(s, x + 0.34, 3.62, 3.28, 1.50, a, 22, col, True, PP_ALIGN.CENTER)
-    add_rect(s, 0.45, 5.88, 12.43, 1.20, AMBER_LT, AMBER, 2.8)
-    add_txt(s, 0.65, 5.96, 12.03, 1.04, 'Swap roles after 2 minutes!  Need help?  ->  "Can you say that again, please?"', 21, NAVY, True, PP_ALIGN.CENTER)
+    for i, (tag, q, a, col, lt) in enumerate(prompts):
+        ci, ri = i % 2, i // 2
+        x, y = 0.35 + ci * 6.45, 1.92 + ri * 2.18
+        add_rect(s, x, y, 6.18, 2.02, lt, col, 2.8)
+        add_rect(s, x + 0.18, y + 0.14, 2.75, 0.42, col)
+        add_txt(s, x + 0.18, y + 0.14, 2.75, 0.42, tag, 14, WHITE, True, PP_ALIGN.CENTER)
+        add_txt(s, x + 0.22, y + 0.62, 5.74, 0.54, q, 22, NAVY, True, PP_ALIGN.LEFT)
+        add_rect(s, x + 0.20, y + 1.22, 5.78, 0.64, WHITE, col, 2.0)
+        add_txt(s, x + 0.32, y + 1.26, 5.54, 0.56, a, 20, col, True, PP_ALIGN.LEFT)
+    add_rect(s, 0.35, 6.32, 12.63, 0.84, AMBER_LT, AMBER, 2.6)
+    add_txt(s, 0.55, 6.36, 12.23, 0.76, 'Didn\'t hear? Say:   "Can you say that again, please?"', 20, NAVY, True, PP_ALIGN.CENTER)
     set_notes(s, 8)
 
     # SLIDE 10: GOODBYE SONG & WRAP-UP

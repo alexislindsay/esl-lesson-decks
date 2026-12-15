@@ -103,24 +103,48 @@ def build_ivc_slides_p2(bags_uri: str) -> str:
       </div>
     </section>
 
-    <!-- SLIDE 9: PAIR Q&A DESK CHALLENGE (SPINNER + 3-MIN TIMER!) -->
-    <section class="slide" data-step="6B. Pair Q&amp;A Desk Challenge!" data-target="5 min · Speak in Pairs!">
-      <div class="banner" style="background:#e0f2fe;border-color:#0284c7;padding:5px 14px;">
-        <h2 class="fd" style="font-size:21px;color:#0c4a6e;">👥 Pair Q&amp;A Challenge! Use Your Own Desk &amp; Bag!</h2>
-        <div class="pill-box">
-          <span>⏱️</span><span id="pqa-disp" class="fd" style="font-weight:900;font-size:16px;width:48px;text-align:center;">03:00</span>
-          <button id="pqa-btn" onclick="togglePQA()" class="fd" style="background:#0284c7;color:#fff;font-weight:900;font-size:12px;padding:4px 9px;border-radius:8px;">Start 3m</button>
-          <button onclick="resetPQA()" style="background:#e2e8f0;font-weight:900;font-size:12px;padding:4px 7px;border-radius:8px;">↺</button>
+    <!-- SLIDE 9: PAIR Q&A DESK CHALLENGE (ALL 4 QUESTIONS ON BOARD + A/B SWAP!) -->
+    <section class="slide" data-step="6B. Pair Q&amp;A Desk Challenge!" data-target="5 min · All 4 Questions!">
+      <div class="banner" style="background:#e0f2fe;border-color:#0284c7;padding:5px 12px;">
+        <h2 class="fd" style="font-size:19.5px;color:#0c4a6e;">👥 Pair Q&amp;A! Ask 1 → 2 → 3 → 4 with Your Desk Partner!</h2>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="swap-ab-btn" onclick="swapAB()" class="fd" style="background:#db2777;color:#fff;font-weight:900;font-size:12.5px;padding:5px 11px;border-radius:9px;">🔄 Swap A ↔ B</button>
+          <div class="pill-box">
+            <span>⏱️</span><span id="pqa-disp" class="fd" style="font-weight:900;font-size:15px;width:44px;text-align:center;">03:00</span>
+            <button id="pqa-btn" onclick="togglePQA()" class="fd" style="background:#0284c7;color:#fff;font-weight:900;font-size:12px;padding:4px 8px;border-radius:8px;">Start 3m</button>
+            <button onclick="resetPQA()" style="background:#e2e8f0;font-weight:900;font-size:12px;padding:4px 7px;border-radius:8px;">↺</button>
+          </div>
         </div>
       </div>
-      <div class="card" style="flex:1;border-color:#818cf8;gap:14px;padding:16px;">
-        <span class="fd" style="background:#4f46e5;color:#fff;font-size:13.5px;font-weight:900;padding:4px 16px;border-radius:999px;">PARTNER A ASKS → PARTNER B ANSWERS!</span>
-        <div id="spin-q" class="fd" style="font-size:34px;font-weight:900;color:#1e1b4b;">❓ "What's this?" (Point to 1 thing!)</div>
-        <div id="spin-a" class="fd" style="background:#ecfdf5;border:3px solid #10b981;border-radius:16px;padding:12px 24px;font-size:28px;font-weight:900;color:#065f46;">💬 "It's a / an ________!"</div>
-        <button onclick="spinQA()" class="fd" style="background:#db2777;color:#fff;font-weight:900;font-size:20px;padding:10px 28px;border-radius:14px;">🎲 Spin Next Question!</button>
+      <div id="ab-role-bar" class="banner" style="background:#eef2ff;border-color:#6366f1;justify-content:center;gap:18px;padding:5px 12px;">
+        <span class="fd" style="background:#d97706;color:#fff;font-weight:900;font-size:14.5px;padding:3px 14px;border-radius:999px;">🅰️ ASKER = PARTNER A (asks 1–4)</span>
+        <span class="fd" style="font-size:18px;font-weight:900;color:#4f46e5;">➡️</span>
+        <span class="fd" style="background:#0284c7;color:#fff;font-weight:900;font-size:14.5px;padding:3px 14px;border-radius:999px;">🅱️ ANSWERER = PARTNER B</span>
       </div>
-      <div class="banner" style="background:#fef3c7;border-color:#f59e0b;justify-content:center;">
-        <span class="fd" style="font-size:16.5px;font-weight:900;color:#78350f;">✨ Swap A &amp; B after 1:30 · Ask <u>"Can you say that again, please?"</u> if you need help!</span>
+      <div class="g2" style="grid-template-rows:repeat(2,1fr);gap:10px;">
+        <div class="card" style="border-color:#059669;background:#ecfdf5;align-items:stretch;gap:7px;padding:10px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span class="fd" style="background:#059669;color:#fff;font-weight:900;font-size:13.5px;padding:2px 10px;border-radius:8px;">1️⃣ Point to 1 thing</span><span class="ab-ask fd" style="background:#d97706;color:#fff;font-weight:900;font-size:12.5px;padding:2px 9px;border-radius:8px;">🅰️ asks</span></div>
+          <div class="fd" style="font-size:23px;font-weight:900;color:#1e1b4b;text-align:left;">❓ "What's this?"</div>
+          <div class="fd" style="background:#fff;border:2.5px solid #059669;border-radius:11px;padding:6px 11px;font-size:20px;font-weight:900;color:#065f46;text-align:left;"><span class="ab-ans" style="color:#0284c7;">🅱️</span> "It's a / an ________!"</div>
+        </div>
+        <div class="card" style="border-color:#0284c7;background:#e0f2fe;align-items:stretch;gap:7px;padding:10px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span class="fd" style="background:#0284c7;color:#fff;font-weight:900;font-size:13.5px;padding:2px 10px;border-radius:8px;">2️⃣ Point to 2+ things</span><span class="ab-ask fd" style="background:#d97706;color:#fff;font-weight:900;font-size:12.5px;padding:2px 9px;border-radius:8px;">🅰️ asks</span></div>
+          <div class="fd" style="font-size:23px;font-weight:900;color:#1e1b4b;text-align:left;">❓ "What are these?"</div>
+          <div class="fd" style="background:#fff;border:2.5px solid #0284c7;border-radius:11px;padding:6px 11px;font-size:20px;font-weight:900;color:#0c4a6e;text-align:left;"><span class="ab-ans" style="color:#0284c7;">🅱️</span> "They're ________s!"</div>
+        </div>
+        <div class="card" style="border-color:#db2777;background:#fdf2f8;align-items:stretch;gap:7px;padding:10px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span class="fd" style="background:#db2777;color:#fff;font-weight:900;font-size:13.5px;padding:2px 10px;border-radius:8px;">3️⃣ Count on desk</span><span class="ab-ask fd" style="background:#d97706;color:#fff;font-weight:900;font-size:12.5px;padding:2px 9px;border-radius:8px;">🅰️ asks</span></div>
+          <div class="fd" style="font-size:23px;font-weight:900;color:#1e1b4b;text-align:left;">❓ "How many ____s?"</div>
+          <div class="fd" style="background:#fff;border:2.5px solid #db2777;border-radius:11px;padding:6px 11px;font-size:20px;font-weight:900;color:#9d174d;text-align:left;"><span class="ab-ans" style="color:#0284c7;">🅱️</span> "There are [number] ____s!"</div>
+        </div>
+        <div class="card" style="border-color:#d97706;background:#fef3c7;align-items:stretch;gap:7px;padding:10px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span class="fd" style="background:#d97706;color:#fff;font-weight:900;font-size:13.5px;padding:2px 10px;border-radius:8px;">4️⃣ Look in bag</span><span class="ab-ask fd" style="background:#d97706;color:#fff;font-weight:900;font-size:12.5px;padding:2px 9px;border-radius:8px;">🅰️ asks</span></div>
+          <div class="fd" style="font-size:23px;font-weight:900;color:#1e1b4b;text-align:left;">❓ "What's in your bag?"</div>
+          <div class="fd" style="background:#fff;border:2.5px solid #d97706;border-radius:11px;padding:6px 11px;font-size:20px;font-weight:900;color:#78350f;text-align:left;"><span class="ab-ans" style="color:#0284c7;">🅱️</span> "I've got a / an ________!"</div>
+        </div>
+      </div>
+      <div class="banner" style="background:#fef3c7;border-color:#f59e0b;justify-content:center;padding:5px 12px;">
+        <span class="fd" style="font-size:16px;font-weight:900;color:#78350f;">👂 Didn't hear? Say: <u style="color:#db2777;">"Can you say that again, please?"</u></span>
       </div>
     </section>
 

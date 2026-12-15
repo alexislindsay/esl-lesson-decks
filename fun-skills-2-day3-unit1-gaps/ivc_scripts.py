@@ -188,20 +188,24 @@ function resetQA() {{
   document.getElementById('qa-status').textContent = '👆 Tap a Question on the left → then tap its matching Answer on the right!';
 }}
 
-/* Slide 9: Pair Q&A Spinner */
-const SPINS = [
-  ['❓ "What\\'s this?" (Point to 1 thing!)', '💬 "It\\'s a / an ________!"'],
-  ['❓ "What are these?" (Point to 2+ things!)', '💬 "They\\'re ________s!"'],
-  ['❓ "How many pencils have you got?"', '💬 "I\\'ve got [number] pencils!"'],
-  ['❓ "How many books are on your desk?"', '💬 "There are [number] books!"'],
-  ['❓ "How do you spell your name?"', '💬 "M - A - R - C - O !"'],
-  ['❓ "What\\'s in your school bag?"', '💬 "In my bag, I\\'ve got a ____!"'],
-];
-let spIdx = 0;
-function spinQA() {{
-  spIdx = (spIdx + 1) % SPINS.length;
-  document.getElementById('spin-q').textContent = SPINS[spIdx][0];
-  document.getElementById('spin-a').textContent = SPINS[spIdx][1];
+/* Slide 9: Swap Partner A <-> B Role Badges */
+let abSwapped = false;
+function swapAB() {{
+  abSwapped = !abSwapped;
+  const bar = document.getElementById('ab-role-bar');
+  if (!abSwapped) {{
+    bar.innerHTML = '<span class="fd" style="background:#d97706;color:#fff;font-weight:900;font-size:14.5px;padding:3px 14px;border-radius:999px;">🅰️ ASKER = PARTNER A (asks 1–4)</span><span class="fd" style="font-size:18px;font-weight:900;color:#4f46e5;">➡️</span><span class="fd" style="background:#0284c7;color:#fff;font-weight:900;font-size:14.5px;padding:3px 14px;border-radius:999px;">🅱️ ANSWERER = PARTNER B</span>';
+  }} else {{
+    bar.innerHTML = '<span class="fd" style="background:#0284c7;color:#fff;font-weight:900;font-size:14.5px;padding:3px 14px;border-radius:999px;">🅱️ ASKER = PARTNER B (asks 1–4)</span><span class="fd" style="font-size:18px;font-weight:900;color:#4f46e5;">➡️</span><span class="fd" style="background:#d97706;color:#fff;font-weight:900;font-size:14.5px;padding:3px 14px;border-radius:999px;">🅰️ ANSWERER = PARTNER A</span>';
+  }}
+  document.querySelectorAll('.ab-ask').forEach(el => {{
+    el.textContent = abSwapped ? '🅱️ asks' : '🅰️ asks';
+    el.style.background = abSwapped ? '#0284c7' : '#d97706';
+  }});
+  document.querySelectorAll('.ab-ans').forEach(el => {{
+    el.textContent = abSwapped ? '🅰️' : '🅱️';
+    el.style.color = abSwapped ? '#d97706' : '#0284c7';
+  }});
 }}
 
 /* Audio Players (Track 2 + Goodbye) */
