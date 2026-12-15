@@ -4,12 +4,13 @@ import json
 from iiiab_data import MISSING_WORDS, TEACHER_NOTES
 
 
-def build_iiiab_js(rasp_uri: str, gb_uri: str) -> str:
+def build_iiiab_js(rasp_uri: str, t2_uri: str, gb_uri: str) -> str:
     mg_payload = [{"w": w, "g": g, "ico": ico} for w, g, ico in MISSING_WORDS]
     return f"""
 const NOTES = {json.dumps(TEACHER_NOTES)};
 const MG = {json.dumps(mg_payload)};
 const RASP_URI = {json.dumps(rasp_uri)};
+const T2_SRC = {json.dumps(t2_uri)};
 const GB_SRC = {json.dumps(gb_uri)};
 const slides = Array.from(document.querySelectorAll('.slide'));
 let cur = 0;
@@ -47,6 +48,7 @@ function renderSlide() {{
   document.getElementById('top-target').textContent = s.dataset.target || '';
   document.getElementById('notes-body').textContent = NOTES[cur] || '';
   if (cur !== 0) {{ const hv = document.getElementById('hello-video'); if (hv && !hv.paused) hv.pause(); }}
+  if (cur !== 6 && !t2Audio.paused) {{ t2Audio.pause(); document.getElementById('btn-t2').textContent = '▶ Play Track 2'; }}
 }}
 function goTo(i) {{ const n = Math.max(0, Math.min(slides.length - 1, i)); if (n !== cur) startClassClock(); cur = n; renderSlide(); }}
 function stepSlide(d) {{ goTo(cur + d); }}
@@ -184,14 +186,25 @@ function resetSecret() {{ secShown = false; document.querySelectorAll('.sec-tile
 buildSecretRow('sec-row-1', 'I LIKE ICE CREAM!');
 buildSecretRow('sec-row-2', "I DON'T LIKE PEAS!");
 
-/* Slide 8: Goodbye MP3 Player */
-const gbAudio = new Audio(GB_SRC);
-gbAudio.addEventListener('timeupdate', () => {{
-  const d = gbAudio.duration || 1, s = Math.floor(gbAudio.currentTime);
-  document.getElementById('fill-gb').style.width = ((gbAudio.currentTime / d) * 100) + '%';
-  document.getElementById('time-gb').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-}});
-gbAudio.addEventListener('ended', () => {{ document.getElementById('btn-gb').textContent = '▶ Play Goodbye Song'; }});
+/* Slide 7: Track 2 Hotspots & Audio */
+function revSpot(b) {{ b.textContent = b.dataset.name; b.style.background = '#d1fae5'; b.style.borderColor = '#059669'; b.style.color = '#065f46'; }}
+function revAllSpots() {{ document.querySelectorAll('.t2-spot').forEach(revSpot); }}
+function resetSpots() {{ document.querySelectorAll('.t2-spot').forEach(b => {{ b.textContent = '❓ Tap'; b.style.background = '#e2e8f0'; b.style.borderColor = '#64748b'; b.style.color = '#475569'; }}); }}
+function wireAudio(src, btnId, fillId, timeId, lbl) {{
+  const a = new Audio(src);
+  a.addEventListener('timeupdate', () => {{
+    const d = a.duration || 1, s = Math.floor(a.currentTime);
+    document.getElementById(fillId).style.width = ((a.currentTime / d) * 100) + '%';
+    document.getElementById(timeId).textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }});
+  a.addEventListener('ended', () => {{ document.getElementById(btnId).textContent = lbl; }});
+  return a;
+}}
+const t2Audio = wireAudio(T2_SRC, 'btn-t2', 'fill-t2', 'time-t2', '▶ Play Track 2');
+const gbAudio = wireAudio(GB_SRC, 'btn-gb', 'fill-gb', 'time-gb', '▶ Play Goodbye Song');
+function toggleT2() {{ if (t2Audio.paused) {{ t2Audio.play(); document.getElementById('btn-t2').textContent = '⏸ Pause'; }} else {{ t2Audio.pause(); document.getElementById('btn-t2').textContent = '▶ Play Track 2'; }} }}
+function restartT2() {{ t2Audio.currentTime = 0; t2Audio.play(); document.getElementById('btn-t2').textContent = '⏸ Pause'; }}
+function seekT2(e) {{ const r = e.currentTarget.getBoundingClientRect(); t2Audio.currentTime = ((e.clientX - r.left) / r.width) * (t2Audio.duration || 0); }}
 function toggleGB() {{ if (gbAudio.paused) {{ gbAudio.play(); document.getElementById('btn-gb').textContent = '⏸ Pause'; }} else {{ gbAudio.pause(); document.getElementById('btn-gb').textContent = '▶ Play Goodbye Song'; }} }}
 function restartGB() {{ gbAudio.currentTime = 0; gbAudio.play(); document.getElementById('btn-gb').textContent = '⏸ Pause'; }}
 function seekGB(e) {{ const r = e.currentTarget.getBoundingClientRect(); gbAudio.currentTime = ((e.clientX - r.left) / r.width) * (gbAudio.duration || 0); }}

@@ -15,11 +15,14 @@ def to_data_uri(path: Path, mime: str) -> str:
 
 def build_html():
     hello_uri = to_data_uri(ASSETS / "hello_song.mp4", "video/mp4")
+    t2_uri = to_data_uri(ASSETS / "track2_classroom.mp3", "audio/mpeg")
     gb_uri = to_data_uri(ASSETS / "goodbye_chant.mp3", "audio/mpeg")
     rasp_uri = to_data_uri(ASSETS / "raspberry.png", "image/png")
+    t2_blank_uri = to_data_uri(ASSETS / "track2_blank.jpg", "image/jpeg")
+    t2_ans_uri = to_data_uri(ASSETS / "track2_answers.jpg", "image/jpeg")
 
-    slides_html = build_iiiab_slides(hello_uri, rasp_uri)
-    js_code = build_iiiab_js(rasp_uri, gb_uri)
+    slides_html = build_iiiab_slides(hello_uri, rasp_uri, t2_blank_uri, t2_ans_uri)
+    js_code = build_iiiab_js(rasp_uri, t2_uri, gb_uri)
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -34,7 +37,7 @@ def build_html():
   <header class="topbar">
     <div class="top-l">
       <button onclick="goTo(0)" class="step-pill fd">🏠 Plan</button>
-      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 8</span>
+      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 10</span>
       <span id="top-title" class="top-title fd">Today's 55-Min Plan!</span>
     </div>
     <div class="top-r">

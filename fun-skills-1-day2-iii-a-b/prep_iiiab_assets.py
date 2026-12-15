@@ -44,7 +44,7 @@ def draw_raspberry(out_path: Path):
 
 
 def main():
-    for name in ("hello_song.mp4", "goodbye_chant.mp3", "play_audio_icon.png"):
+    for name in ("hello_song.mp4", "goodbye_chant.mp3", "play_audio_icon.png", "track2_blank.jpg", "track2_answers.jpg", "track2_classroom.mp3"):
         shutil.copy2(SRC_FS1 / name, ASSETS / name)
     for name in ("talk_right.png", "talk_left.png"):
         shutil.copy2(SRC_IVC / name, ASSETS / name)

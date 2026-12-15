@@ -25,12 +25,12 @@ def _talk_svg(col: str, flip: bool = False) -> str:
     )
 
 
-def build_iiiab_slides(hello_uri: str, rasp_uri: str) -> str:
+def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_uri: str) -> str:
     tiles = "".join([
         _sq_tile(1, "👋", "1. Weather & Class Hello", "6 min", "#f59e0b"),
-        _sq_tile(3, "🔍", "2. Bobbie Spelling Bank", "14 min", "#db2777"),
+        _sq_tile(3, "🔍", "2. Bobbie Spelling Bank", "12 min", "#db2777"),
         _sq_tile(4, "🔤", "3. ABC & Missing Letters", "18 min", "#0284c7"),
-        _sq_tile(6, "🕵️", "4. Secret Message & Bye!", "11 min", "#10b981"),
+        _sq_tile(6, "🎧", "4. Track 2 Listening & Bye!", "15 min", "#10b981"),
     ])
 
     sky_btns = "".join(
@@ -74,6 +74,15 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str) -> str:
         )
     abc_tiles.append('<div class="abc-tile vow" style="cursor:default;"><span class="fd" style="font-size:13px;font-weight:900;color:#db2777;">🩷 VOWELS</span><span class="fd" style="font-size:15px;font-weight:900;color:#9d174d;">A · E · I · O · U</span></div>')
     abc_tiles.append('<div class="abc-tile" style="background:#fef3c7;border-color:#f59e0b;cursor:default;"><span class="fd" style="font-size:12px;font-weight:900;color:#b45309;">⚠️ WATCH OUT</span><span class="fd" style="font-size:13px;font-weight:900;color:#78350f;">G/J · V/W</span></div>')
+
+    spots_html = "".join(
+        f'<button class="t2-spot fd" data-name="{nm}" onclick="revSpot(this)" style="position:absolute;left:{lx};top:{ty};transform:translate(-50%,-50%);background:#e2e8f0;border:2.5px solid #64748b;color:#475569;font-weight:900;font-size:clamp(13px,2.1vh,18px);padding:4px 13px;border-radius:10px;min-width:72px;box-shadow:0 2px 8px rgba(0,0,0,.22);">❓ Tap</button>'
+        for nm, lx, ty in [("Hugo", "10.5%", "43.5%"), ("Bill", "36.5%", "42.0%"), ("Lucy", "50.8%", "24.5%"), ("Alice", "8.5%", "73.5%"), ("Sam", "34.5%", "68.0%"), ("Sue", "72.5%", "65.0%")]
+    )
+    t2_cards = "".join(
+        f'<div class="fd" style="background:#fff;border:2.5px solid #0284c7;border-radius:10px;padding:6px 10px;font-size:15px;font-weight:900;text-align:left;"><span style="color:#0284c7;">{nm}</span> — {act}</div>'
+        for nm, act in [("1. Hugo", "drawing on the board"), ("2. Alice", "playing on the computer"), ("3. Bill", "putting a book in bookcase"), ("4. Sam", "learning on a tablet"), ("5. Sue", "sitting at her desk"), ("6. Lucy", "in front of the window")]
+    )
 
     return f"""
     <!-- SLIDE 1: 55-MIN PLAN + HELLO MP4 -->
@@ -172,7 +181,42 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str) -> str:
       </div>
     </section>
 
-    <!-- SLIDE 7: BONUS SECRET MESSAGE SPELLING DICTATION (IF TIME!) -->
+    <!-- SLIDE 7: UNIT 1 P. 7 TRACK 2 LISTENING (6 HOTSPOTS + OFFLINE MP3!) -->
+    <section class="slide" data-step="4A. Track 2 Listening: Classroom!" data-target="10 min · Track 2">
+      <div class="banner" style="background:#ecfdf5;border-color:#10b981;padding:5px 12px;">
+        <h2 class="fd" style="font-size:19.5px;color:#065f46;">🎧 Listen to Track 2 &amp; Point! (Hugo · Alice · Bill · Sam · Sue · Lucy)</h2>
+        <div style="display:flex;gap:6px;">
+          <button onclick="revAllSpots()" class="fd" style="background:#10b981;color:#fff;font-weight:900;font-size:12.5px;padding:5px 11px;border-radius:9px;">👁️ Reveal All</button>
+          <button onclick="resetSpots()" class="fd" style="background:#fff;border:2px solid #10b981;color:#065f46;font-weight:900;font-size:12.5px;padding:5px 10px;border-radius:9px;">↺ Reset</button>
+        </div>
+      </div>
+      <div class="card" style="flex:1;border-color:#10b981;padding:6px;overflow:hidden;">
+        <div style="position:relative;height:100%;aspect-ratio:790/405;max-width:100%;margin:0 auto;">
+          <img src="{t2_blank_uri}" alt="Track 2 Classroom Scene" style="width:100%;height:100%;object-fit:contain;border-radius:10px;display:block;"/>
+          {spots_html}
+        </div>
+      </div>
+      <div class="audio-bar">
+        <span class="fd" style="font-size:14px;font-weight:900;color:#fde68a;">🎧 Track 2 (Unit 1, p. 7)</span>
+        <button id="btn-t2" class="song-btn fd" onclick="toggleT2()">▶ Play Track 2</button>
+        <button onclick="restartT2()" style="background:#4338ca;color:#fff;font-weight:900;padding:7px 11px;border-radius:9px;">↺</button>
+        <div class="scrub" onclick="seekT2(event)"><div id="fill-t2" class="scrub-fill"></div></div>
+        <span id="time-t2" class="fd" style="font-weight:900;font-size:13px;min-width:44px;text-align:right;">0:00</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: TRACK 2 ANSWER KEY -->
+    <section class="slide" data-step="4B. Track 2 Answer Key!" data-target="2 min · Answers!">
+      <div class="banner" style="background:#e0f2fe;border-color:#0284c7;padding:5px 14px;">
+        <h2 class="fd" style="font-size:20px;color:#0c4a6e;">✅ Track 2 Answer Key — Who Is Who?</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:10px;flex:1;min-height:0;">
+        <div class="card" style="border-color:#0284c7;padding:6px;"><img src="{t2_ans_uri}" alt="Track 2 Answer Key" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;"/></div>
+        <div class="card" style="background:#e0f2fe;border-color:#0284c7;align-items:stretch;justify-content:space-between;gap:5px;padding:9px;">{t2_cards}</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: BONUS SECRET MESSAGE SPELLING DICTATION (IF TIME!) -->
     <section class="slide" data-step="BONUS: Secret Message Spelling!" data-target="BONUS · If Time!">
       <div class="banner" style="background:#eef2ff;border-color:#4f46e5;padding:5px 14px;">
         <div>

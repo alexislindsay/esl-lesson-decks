@@ -26,9 +26,9 @@ def build_pptx():
     add_header(s, "Classes III A & III B — Today's Plan!", "Wed 16 Dec · 55 min", INDIGO)
     tiles = [
         ("1. Weather & Class Hello", "6 min", AMBER),
-        ("2. Bobbie Spelling Bank", "14 min", PINK),
+        ("2. Bobbie Spelling Bank", "12 min", PINK),
         ("3. ABC & Missing Letters", "18 min", SKY),
-        ("4. Secret Message & Bye!", "11 min", EMERALD),
+        ("4. Track 2 Listening & Bye!", "15 min", EMERALD),
     ]
     for i, (lbl, m, col) in enumerate(tiles):
         ci, ri = i % 2, i // 2
@@ -150,7 +150,37 @@ def build_pptx():
             add_txt(s, 0.75, 6.50, 11.83, 0.64, foot_txt, 18, NAVY, True, PP_ALIGN.CENTER)
             set_notes(s, 5)
 
-    # SLIDE 7A & 7B: BONUS SECRET MESSAGE DICTATION (BLANK -> TAP TO REVEAL!)
+    # SLIDE 7: UNIT 1 P. 7 TRACK 2 LISTENING — CLASSROOM SCENE (EMBEDDED MP3!)
+    s = prs.slides.add_slide(blank)
+    add_bg(s, CREAM)
+    add_header(s, "Listening (Track 2): Who Is Who in the Classroom?", "10 min · Track 2", EMERALD)
+    add_rect(s, 0.35, 1.16, 9.15, 5.98, WHITE, EMERALD, 2.6)
+    add_img_fit(s, ASSETS / "track2_blank.jpg", 0.48, 1.28, 8.89, 5.74)
+    add_rect(s, 9.68, 1.16, 3.30, 5.98, NAVY, AMBER, 2.8)
+    add_txt(s, 9.80, 1.32, 3.06, 2.40, "LISTEN & POINT!\n\nHugo  ·  Alice\nBill  ·  Sam\nSue  ·  Lucy\n\nTAP PLAY ICON ->", 18, WHITE, True, PP_ALIGN.CENTER)
+    s.shapes.add_movie(str(ASSETS / "track2_classroom.mp3"), Inches(10.63), Inches(4.05), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="audio/mpeg")
+    add_txt(s, 9.80, 5.70, 3.06, 1.25, "Tap Next slide\nfor Answer Key!", 16, AMBER_LT, True, PP_ALIGN.CENTER)
+    set_notes(s, 6)
+
+    # SLIDE 8: TRACK 2 ANSWER KEY
+    s = prs.slides.add_slide(blank)
+    add_bg(s, CREAM)
+    add_header(s, "Track 2 Answer Key — Check Every Student!", "2 min · Answers!", SKY)
+    add_rect(s, 0.35, 1.16, 8.20, 5.98, WHITE, SKY, 2.6)
+    add_img_fit(s, ASSETS / "track2_answers.jpg", 0.48, 1.28, 7.94, 5.74)
+    ans_list = [
+        "1. Hugo — drawing on the board", "2. Alice — playing on the computer",
+        "3. Bill — putting a book in bookcase", "4. Sam — learning on a tablet",
+        "5. Sue — sitting at her desk", "6. Lucy — in front of the window",
+    ]
+    add_rect(s, 8.72, 1.16, 4.26, 5.98, SKY_LT, SKY, 2.6)
+    for i, line in enumerate(ans_list):
+        y = 1.32 + i * 0.94
+        add_rect(s, 8.90, y, 3.90, 0.80, WHITE, SKY, 1.8)
+        add_txt(s, 9.02, y + 0.04, 3.66, 0.72, line, 14.5, NAVY, True, PP_ALIGN.LEFT)
+    set_notes(s, 7)
+
+    # SLIDE 9A & 9B: BONUS SECRET MESSAGE DICTATION (BLANK -> TAP TO REVEAL!)
     for is_ans in (False, True):
         s = prs.slides.add_slide(blank)
         add_bg(s, CREAM)
@@ -167,7 +197,7 @@ def build_pptx():
         add_rect(s, 0.35, 6.24, 12.63, 0.88, AMBER_LT, AMBER, 2.6)
         ft = "HAHA! Read the secret message aloud together!" if is_ans else "Shhh! Can you crack the SECRET MESSAGE? (Tap Next to reveal!)"
         add_txt(s, 0.55, 6.28, 12.23, 0.80, ft, 20, NAVY, True, PP_ALIGN.CENTER)
-        set_notes(s, 6)
+        set_notes(s, 8)
 
     # FINAL SLIDE: SIMPLE CLOSER (I LIKE / I DON'T LIKE) + CUSTOM GOODBYE SONG MP3
     s = prs.slides.add_slide(blank)
@@ -180,7 +210,7 @@ def build_pptx():
     add_rect(s, 0.35, 5.42, 12.63, 1.74, NAVY, AMBER, 2.8)
     add_txt(s, 0.65, 5.62, 9.40, 1.34, 'GOODBYE CHANT SONG (Your Custom Audio — TAP PLAY ICON ->)\n"1, 2, 3, let\'s go! Goodbye, goodbye... Hope to see you next time!"', 19, WHITE)
     s.shapes.add_movie(str(ASSETS / "goodbye_chant.mp3"), Inches(10.65), Inches(5.60), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="audio/mpeg")
-    set_notes(s, 7)
+    set_notes(s, 9)
 
     out = BASE_DIR / "Classes_III_A_B_Day2_Bobbie_Spelling.pptx"
     prs.save(str(out))
