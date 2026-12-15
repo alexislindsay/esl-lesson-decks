@@ -1,0 +1,188 @@
+"""HTML Slides 1-7 for Classes III A & III B Day 2 (55 min, Bobbie Spelling Bank with real raspberry, ABC, Missing Letters, I Like + Goodbye)."""
+
+from iiiab_data import ABC_LIST, SPELLING_GROUPS
+
+
+def _sq_tile(idx, ico, title, mins, col):
+    return (
+        f'<button class="sq-tile" style="border-color:{col};" onclick="goTo({idx})">'
+        f'<span class="sq-ico">{ico}</span><span class="sq-lbl fd">{title}</span>'
+        f'<span class="sq-min fd" style="background:{col};">{mins}</span></button>'
+    )
+
+
+def _talk_svg(col: str, flip: bool = False) -> str:
+    tr = ' transform="translate(130,0) scale(-1,1)"' if flip else ""
+    return (
+        f'<svg class="talk-svg" viewBox="0 0 130 92" aria-hidden="true"><g{tr}>'
+        f'<path d="M22 86 C22 68 32 62 40 60 L40 53 C30 50 24 41 24 30 C24 15 36 6 51 6 C65 6 75 16 75 29 '
+        f'L80 35 C81 37 79 39 76 39 L74 39 L74 44 L66 46 L74 49 L73 54 C72 58 66 60 58 60 L58 62 C68 65 76 72 76 86 Z" '
+        f'fill="{col}" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>'
+        f'<line x1="88" y1="32" x2="114" y2="20" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>'
+        f'<line x1="90" y1="45" x2="120" y2="45" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>'
+        f'<line x1="88" y1="58" x2="114" y2="70" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>'
+        f'</g></svg>'
+    )
+
+
+def build_iiiab_slides(hello_uri: str, rasp_uri: str) -> str:
+    tiles = "".join([
+        _sq_tile(1, "👋", "1. Weather & Class Hello", "6 min", "#f59e0b"),
+        _sq_tile(3, "🔍", "2. Bobbie Spelling Bank", "15 min", "#db2777"),
+        _sq_tile(4, "🔤", "3. ABC & Missing Letters", "23 min", "#0284c7"),
+        _sq_tile(6, "✏️", "4. I Like... & Goodbye!", "7 min", "#10b981"),
+    ])
+
+    sky_btns = "".join(
+        f'<button class="wbtn{" on" if w == "sunny" else ""}" data-sky="{w}" onclick="pickSky(this)"><span style="font-size:20px;">{e}</span><span class="fd" style="font-size:11.5px;">{lbl}</span></button>'
+        for e, w, lbl in [("☀️", "sunny", "Sunny"), ("⛅", "cloudy", "Cloudy"), ("🌧️", "rainy", "Rainy"), ("💨", "windy", "Windy")]
+    )
+    temp_btns = "".join(
+        f'<button class="tbtn{" on" if t == "cold" else ""}" data-temp="{t}" onclick="pickTemp(this)"><span style="font-size:20px;">{e}</span><span class="fd" style="font-size:11.5px;">{lbl}</span></button>'
+        for e, t, lbl in [("❄️", "cold", "Cold"), ("🌤️", "cool", "Cool"), ("🌡️", "warm", "Warm")]
+    )
+
+    # Slide 4: 4 Spelling Detective Buckets (with real pink-red raspberry PNG!)
+    bucket_cols = [("#d97706", "#fef3c7"), ("#db2777", "#fdf2f8"), ("#0284c7", "#e0f2fe"), ("#059669", "#ecfdf5")]
+    buckets_html = []
+    for (g_title, _c, _lt, words), (hc, hlt) in zip(SPELLING_GROUPS, bucket_cols):
+        pills = []
+        for word, p1, p2, p3, ico in words:
+            ic_html = (
+                f'<img src="{rasp_uri}" alt="raspberry" style="width:26px;height:26px;object-fit:contain;vertical-align:middle;"/>'
+                if ico == "RASPBERRY" else f'<span style="font-size:22px;line-height:1;">{ico}</span>'
+            )
+            pills.append(
+                f'<button onclick="speakTxt(\'{word}\')" style="display:flex;align-items:center;gap:8px;background:#fff;border:2px solid {hc};border-radius:10px;padding:5px 10px;">'
+                f'{ic_html}<span class="fd" style="font-size:19.5px;font-weight:900;color:#1e1b4b;">{p1}<span style="color:{hc};text-decoration:underline;">{p2}</span>{p3}</span></button>'
+            )
+        buckets_html.append(
+            f'<div class="card" style="background:{hlt};border-color:{hc};align-items:stretch;justify-content:flex-start;gap:7px;padding:8px 10px;">'
+            f'<div class="fd" style="background:{hc};color:#fff;font-weight:900;font-size:14.5px;padding:3px 10px;border-radius:8px;text-align:center;">{g_title}</div>'
+            f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;align-content:center;">{"".join(pills)}</div></div>'
+        )
+
+    # Slide 5: ABC Grid
+    abc_tiles = []
+    for ltr, ph, is_v in ABC_LIST:
+        cls = "abc-tile vow" if is_v else "abc-tile"
+        col = "#db2777" if is_v else "#4338ca"
+        abc_tiles.append(
+            f'<button class="{cls}" data-ltr="{ltr}" data-ph="{ph}" onclick="tapABC(this)">'
+            f'<span class="fd" style="font-size:24px;font-weight:900;color:{col};line-height:1;">{ltr} {ltr.lower()}</span>'
+            f'<span style="font-size:11.5px;font-weight:900;color:#64748b;">{ph}</span></button>'
+        )
+    abc_tiles.append('<div class="abc-tile vow" style="cursor:default;"><span class="fd" style="font-size:13px;font-weight:900;color:#db2777;">🩷 VOWELS</span><span class="fd" style="font-size:15px;font-weight:900;color:#9d174d;">A · E · I · O · U</span></div>')
+    abc_tiles.append('<div class="abc-tile" style="background:#fef3c7;border-color:#f59e0b;cursor:default;"><span class="fd" style="font-size:12px;font-weight:900;color:#b45309;">⚠️ WATCH OUT</span><span class="fd" style="font-size:13px;font-weight:900;color:#78350f;">G/J · V/W</span></div>')
+
+    return f"""
+    <!-- SLIDE 1: 55-MIN PLAN + HELLO MP4 -->
+    <section class="slide active" data-step="Today's 55-Min Plan!" data-target="Wed 16 Dec · III A &amp; III B">
+      <div class="banner" style="padding:5px 14px;">
+        <div>
+          <h1 class="fd" style="font-size:22px;color:#1e1b4b;">🏫 Classes III A &amp; III B — Bobbie Spelling &amp; ABC!</h1>
+          <p style="font-size:12.5px;font-weight:800;color:#92400e;">Press Play on Hello Song or tap Next ▶ — class timer starts automatically!</p>
+        </div>
+        <span class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:14px;padding:5px 13px;border-radius:10px;">⏱️ 55 Min</span>
+      </div>
+      <div class="sq-grid">{tiles}</div>
+      <div class="vid-bar">
+        <div id="hello-box" class="vid-box"><video id="hello-video" controls playsinline preload="auto" src="{hello_uri}"></video></div>
+        <div style="flex:1;"><div class="fd" style="font-size:17px;font-weight:900;color:#fde68a;">🎵 Super Simple Songs — Hello!</div><div style="font-size:12.5px;color:#e0e7ff;font-weight:700;">"Hello! Hello! Can you clap your hands?"</div></div>
+        <button onclick="playHello()" class="song-btn fd">▶ Play / Pause</button>
+        <button id="exp-hello" onclick="toggleExp('hello-box','exp-hello')" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:13px;padding:7px 12px;border-radius:10px;">⛶ Bigger</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: DATE, 2-PART WEATHER & CLASS HELLO -->
+    <section class="slide" data-step="1. Date, Weather &amp; Class Hello!" data-target="6 min · Call &amp; Response">
+      <div class="banner" style="background:#e0f2fe;border-color:#0284c7;padding:5px 12px;">
+        <button onclick="cycleDate()" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:16px;padding:6px 14px;border-radius:11px;">📅 <span id="date-text">Wednesday, 16 December</span></button>
+        <div style="display:flex;gap:5px;">{sky_btns}</div>
+        <div style="display:flex;gap:5px;">{temp_btns}</div>
+      </div>
+      <div class="g2">
+        <div class="card" style="background:#fef3c7;border-color:#f59e0b;justify-content:space-between;padding:10px 14px;">
+          <div style="display:flex;align-items:center;gap:10px;width:100%;"><span class="fd" style="background:#d97706;color:#fff;font-weight:900;font-size:16px;padding:5px 14px;border-radius:999px;">LEFT HALF</span>{_talk_svg('#f59e0b', False)}</div>
+          <div style="background:#fff;border:2.5px solid #f59e0b;border-radius:13px;padding:10px 14px;width:100%;text-align:left;"><div class="fd" style="font-size:24px;font-weight:900;color:#1e1b4b;">1. "Hi! Hello! How are you?"</div></div>
+          <div style="background:#fff;border:2.5px solid #f59e0b;border-radius:13px;padding:10px 14px;width:100%;text-align:left;"><div class="fd" style="font-size:23px;font-weight:900;color:#1e1b4b;">3. "Fine also!<br/>How's the weather today?"</div></div>
+        </div>
+        <div class="card" style="background:#e0f2fe;border-color:#0284c7;justify-content:space-between;padding:10px 14px;">
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;width:100%;">{_talk_svg('#0284c7', True)}<span class="fd" style="background:#0284c7;color:#fff;font-weight:900;font-size:16px;padding:5px 14px;border-radius:999px;">RIGHT HALF</span></div>
+          <div style="background:#fff;border:2.5px solid #0284c7;border-radius:13px;padding:10px 14px;width:100%;text-align:left;"><div class="fd" style="font-size:22px;font-weight:900;color:#1e1b4b;">2. "Hi! Hello! I'm fine, thanks!<br/>How about you?"</div></div>
+          <div style="background:#fff;border:2.5px solid #0284c7;border-radius:13px;padding:10px 14px;width:100%;text-align:left;"><div class="fd" style="font-size:22px;font-weight:900;color:#0284c7;">4. "The weather today is<br/><u class="w-fill">sunny and cold</u>!"</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: YEAR 3 CLASSROOM RULE — LOOK -> READ -> ASK! -->
+    <section class="slide" data-step="Class Rule: LOOK -> READ -> ASK!" data-target="2 min · Class Habit">
+      <div class="banner" style="background:#fdf2f8;border-color:#ec4899;padding:6px 14px;">
+        <h2 class="fd" style="font-size:22px;color:#9d174d;">🛑 Class Rule: LOOK → READ → ASK!</h2>
+      </div>
+      <div class="g3">
+        <div class="card" style="background:#eef2ff;border-color:#4f46e5;gap:8px;"><div style="font-size:44px;">👀</div><span class="fd" style="background:#4f46e5;color:#fff;font-size:19px;font-weight:900;padding:4px 16px;border-radius:10px;">1. LOOK</span><p class="fd" style="font-size:18px;font-weight:800;color:#1e1b4b;">Look at the board &amp; Spelling Bank first!</p></div>
+        <div class="card" style="background:#fef3c7;border-color:#d97706;gap:8px;"><div style="font-size:44px;">📖</div><span class="fd" style="background:#d97706;color:#fff;font-size:19px;font-weight:900;padding:4px 16px;border-radius:10px;">2. READ</span><p class="fd" style="font-size:18px;font-weight:800;color:#1e1b4b;">Find your circled word &amp; check every letter!</p></div>
+        <div class="card" style="background:#ecfdf5;border-color:#059669;gap:8px;"><div style="font-size:44px;">🙋</div><span class="fd" style="background:#059669;color:#fff;font-size:19px;font-weight:900;padding:4px 16px;border-radius:10px;">3. ASK</span><p class="fd" style="font-size:18px;font-weight:800;color:#1e1b4b;">Still stuck? Stay seated &amp; raise your hand!</p></div>
+      </div>
+      <div class="g2" style="flex:none;height:84px;">
+        <div class="card" style="background:#fef2f2;border-color:#dc2626;flex-direction:row;gap:12px;"><span style="font-size:32px;">🚫</span><span class="fd" style="font-size:19px;font-weight:900;color:#b91c1c;">NO LINE AT TEACHER'S DESK!</span></div>
+        <div class="card" style="background:#ecfdf5;border-color:#059669;flex-direction:row;gap:12px;"><span style="font-size:32px;">✅</span><span class="fd" style="font-size:19px;font-weight:900;color:#065f46;">SIT &amp; RAISE YOUR HAND!</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: BOBBIE SPELLING DETECTIVE BANK (18 WORDS + REAL RASPBERRY!) -->
+    <section class="slide" data-step="2. Bobbie Spelling Detective Bank" data-target="15 min · Fix Your Paper!">
+      <div class="banner" style="background:#fdf2f8;border-color:#db2777;padding:5px 14px;">
+        <h2 class="fd" style="font-size:20px;color:#9d174d;">🔍 Spelling Detective Bank! Find Your Circled Words &amp; Fix Them!</h2>
+        <span class="fd" style="background:#db2777;color:#fff;font-weight:900;font-size:13px;padding:4px 12px;border-radius:9px;">🔊 Tap any word to hear it!</span>
+      </div>
+      <div class="g2" style="grid-template-rows:1fr 1fr;gap:9px;">{"".join(buckets_html)}</div>
+    </section>
+
+    <!-- SLIDE 5: ABC ALPHABET PHONICS BOARD -->
+    <section class="slide" data-step="3A. ABC Alphabet Phonics!" data-target="8 min · Say A-Z!">
+      <div class="banner" style="background:#eef2ff;border-color:#4f46e5;padding:5px 14px;">
+        <h2 class="fd" style="font-size:21px;color:#1e1b4b;">🔤 ABC Alphabet Phonics! Tap Any Letter to Hear It!</h2>
+        <div id="abc-spot" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:16px;padding:4px 16px;border-radius:10px;">A a · /eɪ/</div>
+      </div>
+      <div class="abc-grid">{"".join(abc_tiles)}</div>
+    </section>
+
+    <!-- SLIDE 6: PLAIN MISSING LETTERS TEAM GAME (18 BOBBIE WORDS!) -->
+    <section class="slide" data-step="3B. Team Game: Missing Letters!" data-target="15 min · 18 Words!">
+      <div class="banner" style="background:#e0f2fe;border-color:#0284c7;padding:5px 12px;">
+        <h2 class="fd" style="font-size:20px;color:#0c4a6e;">🏆 Team Game: Missing Letters! (<span id="mg-num">1</span> / 18)</h2>
+        <div style="display:flex;gap:7px;align-items:center;">
+          <button onclick="addPt(1)" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:14px;padding:5px 12px;border-radius:9px;">⭐ Team 1: <span id="t1-sc">0</span> (+1)</button>
+          <button onclick="addPt(2)" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:14px;padding:5px 12px;border-radius:9px;">🚀 Team 2: <span id="t2-sc">0</span> (+1)</button>
+        </div>
+      </div>
+      <div class="card" style="flex:1;border-color:#0284c7;gap:16px;padding:14px;">
+        <div id="mg-ico" style="min-height:74px;display:flex;align-items:center;justify-content:center;font-size:66px;line-height:1;">3️⃣</div>
+        <div id="mg-slots" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;"></div>
+        <div style="display:flex;gap:10px;margin-top:4px;">
+          <button onclick="prevMG()" class="fd" style="background:#e2e8f0;color:#1e293b;font-weight:900;font-size:16px;padding:8px 18px;border-radius:11px;">◀ Prev</button>
+          <button onclick="revealMG()" class="fd" style="background:#10b981;color:#fff;font-weight:900;font-size:16px;padding:8px 20px;border-radius:11px;">👁️ Reveal Word</button>
+          <button onclick="speakMG()" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:16px;padding:8px 16px;border-radius:11px;">🔊 Say It</button>
+          <button onclick="nextMG()" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:16px;padding:8px 20px;border-radius:11px;">Next Word ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: SIMPLE CLOSER (I LIKE / I DON'T LIKE) + GOODBYE SONG MP3 -->
+    <section class="slide" data-step="4. I Like... Closer &amp; Goodbye Song!" data-target="5 min · Wrap-Up">
+      <div class="banner" style="background:#ecfdf5;border-color:#059669;padding:5px 14px;">
+        <h2 class="fd" style="font-size:20px;color:#065f46;">✏️ Notebook Closer: Pick 2 Words from Today's Bank!</h2>
+      </div>
+      <div class="card" style="flex:1;background:#ecfdf5;border-color:#059669;"><div class="fd" style="font-size:36px;font-weight:900;color:#065f46;">😊 I like ______________________ .</div></div>
+      <div class="card" style="flex:1;background:#fef2f2;border-color:#dc2626;"><div class="fd" style="font-size:36px;font-weight:900;color:#b91c1c;">🙅 I don't like __________________ .</div></div>
+      <div class="audio-bar">
+        <span class="fd" style="font-size:14.5px;font-weight:900;color:#fde68a;">🎧 Your Goodbye Song</span>
+        <button id="btn-gb" class="song-btn fd" onclick="toggleGB()">▶ Play Goodbye Song</button>
+        <button onclick="restartGB()" style="background:#4338ca;color:#fff;font-weight:900;padding:7px 11px;border-radius:9px;">↺</button>
+        <div class="scrub" onclick="seekGB(event)"><div id="fill-gb" class="scrub-fill"></div></div>
+        <span id="time-gb" class="fd" style="font-weight:900;font-size:13px;min-width:44px;text-align:right;">0:00</span>
+      </div>
+    </section>
+    """
