@@ -135,7 +135,7 @@ def build_pptx():
             add_bg(s, CREAM)
             accent = EMERALD if is_ans else SKY
             badge = f"Word {idx} / 18 · ANSWER!" if is_ans else f"Word {idx} / 18 · Tap Next!"
-            add_header(s, "Team Game: Missing Letters! (2 Teams)", badge, accent)
+            add_header(s, "Solo Challenge: Missing Letters! (30-45s per word!)", badge, accent)
             card_bg = EMERALD_LT if is_ans else WHITE
             add_rect(s, 0.55, 1.28, 12.23, 5.00, card_bg, accent, 3.6)
             if ico == "RASPBERRY":
@@ -145,7 +145,7 @@ def build_pptx():
             txt_col = EMERALD if is_ans else NAVY
             disp = f"{spaced}   ✅" if is_ans else masked
             add_txt(s, 0.75, 3.65, 11.83, 1.70, disp, 54, txt_col, True, PP_ALIGN.CENTER)
-            foot_txt = "AWARD +1 POINT!  Tap Next for the next word ->" if is_ans else "Shout the missing letter in English!  (Tap Next to reveal!)"
+            foot_txt = "Got it right? Give yourself +1 ⭐!  Tap Next ->" if is_ans else "Write the FULL word in your notebook! (30-45s -> Tap Next!)"
             add_rect(s, 0.55, 6.46, 12.23, 0.72, AMBER_LT, AMBER, 2.4)
             add_txt(s, 0.75, 6.50, 11.83, 0.64, foot_txt, 18, NAVY, True, PP_ALIGN.CENTER)
             set_notes(s, 5)

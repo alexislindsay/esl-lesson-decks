@@ -158,13 +158,18 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_
       <div class="abc-grid">{"".join(abc_tiles)}</div>
     </section>
 
-    <!-- SLIDE 6: PLAIN MISSING LETTERS TEAM GAME (18 BOBBIE WORDS!) -->
-    <section class="slide" data-step="3B. Team Game: Missing Letters!" data-target="15 min · 18 Words!">
+    <!-- SLIDE 6: SOLO CHALLENGE — MISSING LETTERS (30s / 45s PER WORD + LETTER BANK!) -->
+    <section class="slide" data-step="3B. Solo Challenge: Missing Letters!" data-target="12 min · 30s / 45s!">
       <div class="banner" style="background:#e0f2fe;border-color:#0284c7;padding:5px 12px;">
-        <h2 class="fd" style="font-size:20px;color:#0c4a6e;">🏆 Team Game: Missing Letters! (<span id="mg-num">1</span> / 18)</h2>
-        <div style="display:flex;gap:7px;align-items:center;">
-          <button onclick="addPt(1)" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:14px;padding:5px 12px;border-radius:9px;">⭐ Team 1: <span id="t1-sc">0</span> (+1)</button>
-          <button onclick="addPt(2)" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:14px;padding:5px 12px;border-radius:9px;">🚀 Team 2: <span id="t2-sc">0</span> (+1)</button>
+        <h2 class="fd" style="font-size:19.5px;color:#0c4a6e;">⭐ Solo Challenge: Write the Full Word! (<span id="mg-num">1</span> / 18)</h2>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="mg-m30" onclick="setMGSec(30)" class="fd" style="background:#0284c7;color:#fff;font-weight:900;font-size:12.5px;padding:4px 9px;border-radius:8px;">30s</button>
+          <button id="mg-m45" onclick="setMGSec(45)" class="fd" style="background:#fff;border:2px solid #0284c7;color:#0c4a6e;font-weight:900;font-size:12.5px;padding:4px 9px;border-radius:8px;">45s</button>
+          <div class="pill-box">
+            <span>⏱️</span><span id="mg-disp" class="fd" style="font-weight:900;font-size:16px;width:46px;text-align:center;">00:30</span>
+            <button id="mg-tbtn" onclick="toggleMGTimer()" class="fd" style="background:#10b981;color:#fff;font-weight:900;font-size:12px;padding:4px 9px;border-radius:8px;">Start</button>
+            <button onclick="resetMGTimer()" style="background:#e2e8f0;font-weight:900;font-size:12px;padding:4px 7px;border-radius:8px;">↺</button>
+          </div>
         </div>
       </div>
       <div class="card" style="flex:1;border-color:#0284c7;gap:12px;padding:12px;">

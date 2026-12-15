@@ -83,16 +83,34 @@ function tapABC(b) {{
   speakTxt(b.dataset.ltr);
 }}
 
-/* Slide 6: Plain 18-Word Missing Letters Team Game (with Interactive Letter Bank!) */
-let mgIdx = 0, sc = [0, 0];
+/* Slide 6: Solo Challenge — Missing Letters (30s / 45s Timer + Interactive Letter Bank!) */
+let mgIdx = 0, mgLen = 30, mgRem = 30, mgIv = null;
 const DISTRACT = ['a','e','i','o','u','r','s','t','l','n','p','c','k','y','b'];
-function addPt(t) {{ sc[t - 1]++; document.getElementById('t' + t + '-sc').textContent = sc[t - 1]; }}
+const drawMGTime = () => {{ const el = document.getElementById('mg-disp'); el.textContent = '00:' + String(mgRem).padStart(2, '0'); el.style.color = mgRem <= 5 ? '#dc2626' : '#0f172a'; }};
+function setMGSec(s) {{
+  mgLen = s;
+  document.getElementById('mg-m30').style.cssText = s === 30 ? 'background:#0284c7;color:#fff;font-weight:900;font-size:12.5px;padding:4px 9px;border-radius:8px;' : 'background:#fff;border:2px solid #0284c7;color:#0c4a6e;font-weight:900;font-size:12.5px;padding:4px 9px;border-radius:8px;';
+  document.getElementById('mg-m45').style.cssText = s === 45 ? 'background:#0284c7;color:#fff;font-weight:900;font-size:12.5px;padding:4px 9px;border-radius:8px;' : 'background:#fff;border:2px solid #0284c7;color:#0c4a6e;font-weight:900;font-size:12.5px;padding:4px 9px;border-radius:8px;';
+  resetMGTimer();
+}}
+function toggleMGTimer() {{
+  const b = document.getElementById('mg-tbtn');
+  if (mgIv) {{ clearInterval(mgIv); mgIv = null; b.textContent = 'Start'; return; }}
+  if (mgRem === 0) mgRem = mgLen;
+  b.textContent = 'Pause';
+  mgIv = setInterval(() => {{
+    if (mgRem > 0) {{ mgRem--; drawMGTime(); }}
+    else {{ clearInterval(mgIv); mgIv = null; b.textContent = 'Time!'; document.getElementById('mg-fb').textContent = '⏰ TIME! Pencils down — tap Reveal & check (+1 ⭐)!'; }}
+  }}, 1000);
+}}
+function resetMGTimer() {{ clearInterval(mgIv); mgIv = null; mgRem = mgLen; drawMGTime(); document.getElementById('mg-tbtn').textContent = 'Start'; }}
 function renderMG() {{
+  resetMGTimer();
   const item = MG[mgIdx];
   document.getElementById('mg-num').textContent = mgIdx + 1;
   const fb = document.getElementById('mg-fb');
   fb.style.color = '#0284c7';
-  fb.textContent = '👆 Tap the missing letter from the bank below!';
+  fb.textContent = '✏️ Write the full word in your notebook! Then check from the letter bank!';
   const icoBox = document.getElementById('mg-ico');
   if (item.ico === 'RASPBERRY') {{
     icoBox.innerHTML = '<img src="' + RASP_URI + '" alt="raspberry" style="height:68px;width:68px;object-fit:contain;"/>';
@@ -137,7 +155,7 @@ function pickMGLetter(ltr, btn) {{
     }}
     const left = document.querySelectorAll('#mg-slots .gap:not(.rev)').length;
     if (left === 0) {{
-      fb.style.color = '#059669'; fb.textContent = '🎉 ' + MG[mgIdx].w.toUpperCase() + '! Award +1 Point!';
+      fb.style.color = '#059669'; fb.textContent = '🎉 ' + MG[mgIdx].w.toUpperCase() + '! Got it right? Give yourself +1 ⭐!';
       speakTxt(MG[mgIdx].w);
     }} else {{
       fb.style.color = '#059669'; fb.textContent = '✅ Yes! "' + ltr + '"! Keep going!';
