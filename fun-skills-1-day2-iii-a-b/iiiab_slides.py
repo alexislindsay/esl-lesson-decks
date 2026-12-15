@@ -158,14 +158,16 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str) -> str:
           <button onclick="addPt(2)" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:14px;padding:5px 12px;border-radius:9px;">🚀 Team 2: <span id="t2-sc">0</span> (+1)</button>
         </div>
       </div>
-      <div class="card" style="flex:1;border-color:#0284c7;gap:16px;padding:14px;">
-        <div id="mg-ico" style="min-height:74px;display:flex;align-items:center;justify-content:center;font-size:66px;line-height:1;">3️⃣</div>
+      <div class="card" style="flex:1;border-color:#0284c7;gap:12px;padding:12px;">
+        <div id="mg-ico" style="min-height:66px;display:flex;align-items:center;justify-content:center;font-size:58px;line-height:1;">3️⃣</div>
         <div id="mg-slots" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;"></div>
-        <div style="display:flex;gap:10px;margin-top:4px;">
-          <button onclick="prevMG()" class="fd" style="background:#e2e8f0;color:#1e293b;font-weight:900;font-size:16px;padding:8px 18px;border-radius:11px;">◀ Prev</button>
-          <button onclick="revealMG()" class="fd" style="background:#10b981;color:#fff;font-weight:900;font-size:16px;padding:8px 20px;border-radius:11px;">👁️ Reveal Word</button>
-          <button onclick="speakMG()" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:16px;padding:8px 16px;border-radius:11px;">🔊 Say It</button>
-          <button onclick="nextMG()" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:16px;padding:8px 20px;border-radius:11px;">Next Word ▶</button>
+        <div id="mg-fb" class="fd" style="font-size:17px;font-weight:900;min-height:24px;color:#0284c7;">👆 Tap the missing letter from the bank below!</div>
+        <div id="mg-bank" style="display:flex;flex-wrap:wrap;justify-content:center;gap:9px;background:#eef2ff;border:2.5px solid #818cf8;border-radius:14px;padding:10px 14px;width:100%;"></div>
+        <div style="display:flex;gap:10px;">
+          <button onclick="prevMG()" class="fd" style="background:#e2e8f0;color:#1e293b;font-weight:900;font-size:15px;padding:7px 16px;border-radius:11px;">◀ Prev</button>
+          <button onclick="revealMG()" class="fd" style="background:#10b981;color:#fff;font-weight:900;font-size:15px;padding:7px 18px;border-radius:11px;">👁️ Reveal Word</button>
+          <button onclick="speakMG()" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:15px;padding:7px 15px;border-radius:11px;">🔊 Say It</button>
+          <button onclick="nextMG()" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:15px;padding:7px 18px;border-radius:11px;">Next Word ▶</button>
         </div>
       </div>
     </section>

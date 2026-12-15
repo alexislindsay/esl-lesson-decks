@@ -81,34 +81,72 @@ function tapABC(b) {{
   speakTxt(b.dataset.ltr);
 }}
 
-/* Slide 6: Plain 18-Word Missing Letters Team Game */
+/* Slide 6: Plain 18-Word Missing Letters Team Game (with Interactive Letter Bank!) */
 let mgIdx = 0, sc = [0, 0];
+const DISTRACT = ['a','e','i','o','u','r','s','t','l','n','p','c','k','y','b'];
 function addPt(t) {{ sc[t - 1]++; document.getElementById('t' + t + '-sc').textContent = sc[t - 1]; }}
 function renderMG() {{
   const item = MG[mgIdx];
   document.getElementById('mg-num').textContent = mgIdx + 1;
+  const fb = document.getElementById('mg-fb');
+  fb.style.color = '#0284c7';
+  fb.textContent = '👆 Tap the missing letter from the bank below!';
   const icoBox = document.getElementById('mg-ico');
   if (item.ico === 'RASPBERRY') {{
-    icoBox.innerHTML = '<img src="' + RASP_URI + '" alt="raspberry" style="height:74px;width:74px;object-fit:contain;"/>';
+    icoBox.innerHTML = '<img src="' + RASP_URI + '" alt="raspberry" style="height:68px;width:68px;object-fit:contain;"/>';
   }} else {{
     icoBox.textContent = item.ico;
   }}
   const slots = document.getElementById('mg-slots');
   slots.innerHTML = '';
+  const needed = [];
   Array.from(item.w).forEach((ch, idx) => {{
-    if (ch === ' ') {{
-      const sp = document.createElement('span'); sp.style.width = '20px'; slots.appendChild(sp); return;
-    }}
+    if (ch === ' ') {{ const sp = document.createElement('span'); sp.style.width = '20px'; slots.appendChild(sp); return; }}
     const el = document.createElement('button');
     const isGap = item.g.includes(idx);
     el.className = isGap ? 'ltr-slot gap fd' : 'ltr-slot fd';
     el.textContent = isGap ? '_' : ch;
     el.dataset.ch = ch;
-    if (isGap) el.onclick = () => {{ el.textContent = ch; el.classList.add('rev'); }};
+    if (isGap) {{ needed.push(ch); el.onclick = () => {{ el.textContent = ch; el.classList.add('rev'); }}; }}
     slots.appendChild(el);
   }});
+  const pool = Array.from(new Set(needed));
+  for (const d of DISTRACT) {{ if (pool.length >= Math.max(7, needed.length + 3)) break; if (!pool.includes(d)) pool.push(d); }}
+  pool.sort((a, b) => a.localeCompare(b));
+  const bank = document.getElementById('mg-bank');
+  bank.innerHTML = '';
+  pool.forEach(ltr => {{
+    const btn = document.createElement('button');
+    btn.className = 'fd';
+    btn.textContent = ltr;
+    btn.style.cssText = 'min-width:52px;height:52px;border-radius:12px;background:#fff;border:3px solid #4f46e5;font-size:26px;font-weight:900;color:#1e1b4b;box-shadow:0 3px 0 #4f46e5;';
+    btn.onclick = () => pickMGLetter(ltr, btn);
+    bank.appendChild(btn);
+  }});
 }}
-function revealMG() {{ document.querySelectorAll('#mg-slots .gap').forEach(el => {{ el.textContent = el.dataset.ch; el.classList.add('rev'); }}); }}
+function pickMGLetter(ltr, btn) {{
+  const openGaps = Array.from(document.querySelectorAll('#mg-slots .gap:not(.rev)'));
+  const match = openGaps.find(el => el.dataset.ch === ltr);
+  const fb = document.getElementById('mg-fb');
+  if (match) {{
+    match.textContent = ltr; match.classList.add('rev');
+    if (!openGaps.slice(1).some(el => el.dataset.ch === ltr) && openGaps.filter(el => el.dataset.ch === ltr).length <= 1) {{
+      btn.style.background = '#d1fae5'; btn.style.borderColor = '#059669'; btn.style.color = '#065f46';
+    }}
+    const left = document.querySelectorAll('#mg-slots .gap:not(.rev)').length;
+    if (left === 0) {{
+      fb.style.color = '#059669'; fb.textContent = '🎉 ' + MG[mgIdx].w.toUpperCase() + '! Award +1 Point!';
+      speakTxt(MG[mgIdx].w);
+    }} else {{
+      fb.style.color = '#059669'; fb.textContent = '✅ Yes! "' + ltr + '"! Keep going!';
+    }}
+  }} else {{
+    btn.style.background = '#fee2e2'; btn.style.borderColor = '#dc2626';
+    fb.style.color = '#dc2626'; fb.textContent = '🤔 Not "' + ltr + '" — try another letter!';
+    setTimeout(() => {{ btn.style.background = '#fff'; btn.style.borderColor = '#4f46e5'; }}, 450);
+  }}
+}}
+function revealMG() {{ document.querySelectorAll('#mg-slots .gap').forEach(el => {{ el.textContent = el.dataset.ch; el.classList.add('rev'); }}); document.getElementById('mg-fb').textContent = '✅ ' + MG[mgIdx].w.toUpperCase() + '!'; }}
 function speakMG() {{ speakTxt(MG[mgIdx].w); }}
 function nextMG() {{ mgIdx = (mgIdx + 1) % MG.length; renderMG(); }}
 function prevMG() {{ mgIdx = (mgIdx - 1 + MG.length) % MG.length; renderMG(); }}
