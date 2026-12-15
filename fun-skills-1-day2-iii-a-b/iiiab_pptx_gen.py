@@ -38,8 +38,8 @@ def build_pptx():
         add_rect(s, x + 2.18, y + 1.22, 1.72, 0.48, col)
         add_txt(s, x + 2.18, y + 1.22, 1.72, 0.48, m, 15, WHITE, True, PP_ALIGN.CENTER)
     add_rect(s, 0.35, 5.62, 12.63, 1.54, NAVY, AMBER, 2.8)
-    add_txt(s, 0.62, 5.80, 8.80, 1.18, 'HELLO SONG!  (Super Simple Songs — Press Play!)\n"Hello! Hello! Can you clap your hands?"', 19, WHITE)
-    s.shapes.add_movie(str(ASSETS / "hello_song.mp4"), Inches(10.50), Inches(5.73), Inches(1.32), Inches(1.32), poster_frame_image=play_ico, mime_type="video/mp4")
+    add_txt(s, 0.62, 5.80, 9.40, 1.18, 'HELLO SONG!  (Super Simple Songs — TAP PLAY ICON ->)\n"Hello! Hello! Can you clap your hands?"', 19, WHITE)
+    s.shapes.add_movie(str(ASSETS / "hello_song.mp4"), Inches(10.65), Inches(5.70), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="video/mp4")
     set_notes(s, 0)
 
     # SLIDE 2: DATE, 2-PART WEATHER COMBOS & CLASS CALL-AND-RESPONSE HELLO
@@ -126,37 +126,50 @@ def build_pptx():
     add_txt(s, 0.55, 6.30, 12.23, 0.84, "TRICKY LETTERS:    A (/eɪ/)  ·  E (/iː/)  ·  I (/aɪ/)  ·  U (/juː/)    |    G vs J    |    V vs W", 18, NAVY, True, PP_ALIGN.CENTER)
     set_notes(s, 4)
 
-    # SLIDE 6: PLAIN MISSING LETTERS TEAM GAME (ALL 18 BOBBIE WORDS!)
-    s = prs.slides.add_slide(blank)
-    add_bg(s, CREAM)
-    add_header(s, "Team Game: Missing Letters! (All 18 Bobbie Words!)", "15 min · 2 Teams!", SKY)
-    for idx, (word, gaps, ico) in enumerate(MISSING_WORDS):
-        ci, ri = idx % 3, idx // 3
-        x, y = 0.35 + ci * 4.28, 1.18 + ri * 0.98
-        masked = " ".join("_" if i in gaps else ch for i, ch in enumerate(word))
-        add_rect(s, x, y, 4.08, 0.86, WHITE, SKY, 2.2)
-        if ico == "RASPBERRY":
-            add_img_fit(s, rasp_img, x + 0.14, y + 0.16, 0.52, 0.52)
-            add_txt(s, x + 0.72, y + 0.10, 3.24, 0.66, masked, 21, NAVY, True, PP_ALIGN.LEFT)
-        else:
-            add_txt(s, x + 0.14, y + 0.10, 3.80, 0.66, f"{ico}   {masked}", 21, NAVY, True, PP_ALIGN.LEFT)
-    set_notes(s, 5)
+    # SLIDES 6A-6R: PROGRESSIVE CLICK-TO-REVEAL MISSING LETTERS GAME (18 QUESTION -> ANSWER PAIRS!)
+    for idx, (word, gaps, ico) in enumerate(MISSING_WORDS, 1):
+        masked = "  ".join("_" if i in gaps else ch for i, ch in enumerate(word))
+        spaced = "  ".join(word)
+        for is_ans in (False, True):
+            s = prs.slides.add_slide(blank)
+            add_bg(s, CREAM)
+            accent = EMERALD if is_ans else SKY
+            badge = f"Word {idx} / 18 · ANSWER!" if is_ans else f"Word {idx} / 18 · Tap Next!"
+            add_header(s, "Team Game: Missing Letters! (2 Teams)", badge, accent)
+            card_bg = EMERALD_LT if is_ans else WHITE
+            add_rect(s, 0.55, 1.28, 12.23, 5.00, card_bg, accent, 3.6)
+            if ico == "RASPBERRY":
+                add_img_fit(s, rasp_img, 5.72, 1.55, 1.90, 1.90)
+            else:
+                add_txt(s, 0.75, 1.48, 11.83, 1.90, ico, 84, NAVY, True, PP_ALIGN.CENTER)
+            txt_col = EMERALD if is_ans else NAVY
+            disp = f"{spaced}   ✅" if is_ans else masked
+            add_txt(s, 0.75, 3.65, 11.83, 1.70, disp, 54, txt_col, True, PP_ALIGN.CENTER)
+            foot_txt = "AWARD +1 POINT!  Tap Next for the next word ->" if is_ans else "Shout the missing letter in English!  (Tap Next to reveal!)"
+            add_rect(s, 0.55, 6.46, 12.23, 0.72, AMBER_LT, AMBER, 2.4)
+            add_txt(s, 0.75, 6.50, 11.83, 0.64, foot_txt, 18, NAVY, True, PP_ALIGN.CENTER)
+            set_notes(s, 5)
 
-    # SLIDE 7: SECRET MESSAGE SPELLING DICTATION! ("I LIKE ICE CREAM! I DON'T LIKE PEAS!")
-    s = prs.slides.add_slide(blank)
-    add_bg(s, CREAM)
-    add_header(s, "BONUS: Secret Message! Listen & Write!", "BONUS · If Time!", INDIGO)
-    add_rect(s, 0.35, 1.24, 12.63, 2.25, EMERALD_LT, EMERALD, 3.0)
-    add_txt(s, 0.55, 1.36, 12.23, 0.54, "LINE 1:  Listen carefully and write every letter!", 18, EMERALD, True, PP_ALIGN.CENTER)
-    add_txt(s, 0.55, 2.04, 12.23, 1.24, "_    _ _ _ _    _ _ _    _ _ _ _ _ !", 40, NAVY, True, PP_ALIGN.CENTER)
-    add_rect(s, 0.35, 3.74, 12.63, 2.25, PINK_LT, PINK, 3.0)
-    add_txt(s, 0.55, 3.86, 12.23, 0.54, "LINE 2:  Watch out for the apostrophe ( ' )!", 18, PINK, True, PP_ALIGN.CENTER)
-    add_txt(s, 0.55, 4.54, 12.23, 1.24, "_    _ _ _ ' _    _ _ _ _    _ _ _ _ !", 40, NAVY, True, PP_ALIGN.CENTER)
-    add_rect(s, 0.35, 6.24, 12.63, 0.88, AMBER_LT, AMBER, 2.6)
-    add_txt(s, 0.55, 6.28, 12.23, 0.80, "Shhh! Can you crack the SECRET MESSAGE? Write it in your notebook!", 20, NAVY, True, PP_ALIGN.CENTER)
-    set_notes(s, 6)
+    # SLIDE 7A & 7B: BONUS SECRET MESSAGE DICTATION (BLANK -> TAP TO REVEAL!)
+    for is_ans in (False, True):
+        s = prs.slides.add_slide(blank)
+        add_bg(s, CREAM)
+        accent = EMERALD if is_ans else INDIGO
+        add_header(s, "BONUS: Secret Message! Listen & Write!", "REVEALED!" if is_ans else "BONUS · If Time!", accent)
+        add_rect(s, 0.35, 1.24, 12.63, 2.25, EMERALD_LT, EMERALD, 3.0)
+        add_txt(s, 0.55, 1.36, 12.23, 0.54, "LINE 1:  🍦" if is_ans else "LINE 1:  Listen carefully and write every letter!", 18, EMERALD, True, PP_ALIGN.CENTER)
+        l1 = "I   LIKE   ICE   CREAM !   🍦" if is_ans else "_    _ _ _ _    _ _ _    _ _ _ _ _ !"
+        add_txt(s, 0.55, 2.04, 12.23, 1.24, l1, 40, EMERALD if is_ans else NAVY, True, PP_ALIGN.CENTER)
+        add_rect(s, 0.35, 3.74, 12.63, 2.25, PINK_LT, PINK, 3.0)
+        add_txt(s, 0.55, 3.86, 12.23, 0.54, "LINE 2:  🫛" if is_ans else "LINE 2:  Watch out for the apostrophe ( ' )!", 18, PINK, True, PP_ALIGN.CENTER)
+        l2 = "I   DON'T   LIKE   PEAS !   🫛" if is_ans else "_    _ _ _ ' _    _ _ _ _    _ _ _ _ !"
+        add_txt(s, 0.55, 4.54, 12.23, 1.24, l2, 40, PINK if is_ans else NAVY, True, PP_ALIGN.CENTER)
+        add_rect(s, 0.35, 6.24, 12.63, 0.88, AMBER_LT, AMBER, 2.6)
+        ft = "HAHA! Read the secret message aloud together!" if is_ans else "Shhh! Can you crack the SECRET MESSAGE? (Tap Next to reveal!)"
+        add_txt(s, 0.55, 6.28, 12.23, 0.80, ft, 20, NAVY, True, PP_ALIGN.CENTER)
+        set_notes(s, 6)
 
-    # SLIDE 8: SIMPLE CLOSER (I LIKE / I DON'T LIKE) + CUSTOM GOODBYE SONG MP3
+    # FINAL SLIDE: SIMPLE CLOSER (I LIKE / I DON'T LIKE) + CUSTOM GOODBYE SONG MP3
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
     add_header(s, "Your Turn! Notebook Closer & Goodbye Song!", "5 min · Wrap-Up", EMERALD)
@@ -165,8 +178,8 @@ def build_pptx():
     add_rect(s, 0.35, 3.26, 12.63, 1.85, RED_LT, RED, 3.0)
     add_txt(s, 0.60, 3.38, 12.13, 1.60, "🙅   I don't like ________________________ .", 34, RED, True, PP_ALIGN.CENTER)
     add_rect(s, 0.35, 5.42, 12.63, 1.74, NAVY, AMBER, 2.8)
-    add_txt(s, 0.65, 5.62, 8.80, 1.34, 'GOODBYE CHANT SONG (Your Custom Audio — Press Play!)\n"1, 2, 3, let\'s go! Goodbye, goodbye... Hope to see you next time!"', 19, WHITE)
-    s.shapes.add_movie(str(ASSETS / "goodbye_chant.mp3"), Inches(10.50), Inches(5.66), Inches(1.26), Inches(1.26), poster_frame_image=play_ico, mime_type="audio/mpeg")
+    add_txt(s, 0.65, 5.62, 9.40, 1.34, 'GOODBYE CHANT SONG (Your Custom Audio — TAP PLAY ICON ->)\n"1, 2, 3, let\'s go! Goodbye, goodbye... Hope to see you next time!"', 19, WHITE)
+    s.shapes.add_movie(str(ASSETS / "goodbye_chant.mp3"), Inches(10.65), Inches(5.60), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="audio/mpeg")
     set_notes(s, 7)
 
     out = BASE_DIR / "Classes_III_A_B_Day2_Bobbie_Spelling.pptx"
