@@ -27,7 +27,7 @@ function renderSlide() {{
   if (cur !== 0) {{ const hv = document.getElementById('hello-video'); if (hv && !hv.paused) hv.pause(); }}
   if (cur !== 6 && !t2Audio.paused) {{ t2Audio.pause(); document.getElementById('btn-t2').textContent = '▶ Play Track 2'; }}
 }}
-function goTo(i) {{ cur = Math.max(0, Math.min(slides.length - 1, i)); renderSlide(); }}
+function goTo(i) {{ const next = Math.max(0, Math.min(slides.length - 1, i)); if (next !== cur) startClassClock(); cur = next; renderSlide(); }}
 function stepSlide(d) {{ goTo(cur + d); }}
 document.addEventListener('keydown', e => {{
   if (e.key === 'ArrowRight' || e.key === 'PageDown') stepSlide(1);
@@ -36,7 +36,13 @@ document.addEventListener('keydown', e => {{
 }});
 function openNotes() {{ document.getElementById('notes-modal').classList.add('open'); }}
 function closeNotes() {{ document.getElementById('notes-modal').classList.remove('open'); }}
-function playHello() {{ const v = document.getElementById('hello-video'); if (v.paused) v.play(); else v.pause(); }}
+function playHello() {{ const v = document.getElementById('hello-video'); if (v.paused) {{ startClassClock(); v.play(); }} else v.pause(); }}
+let clsSec = 0, clsIv = null, clsStarted = false;
+const drawCls = () => {{ const el = document.getElementById('cls-clock'); el.textContent = String(Math.floor(clsSec / 60)).padStart(2, '0') + ':' + String(clsSec % 60).padStart(2, '0'); el.style.color = clsSec >= 3000 ? '#dc2626' : '#059669'; }};
+function startClassClock() {{ if (clsStarted) return; clsStarted = true; document.getElementById('cls-dot').style.background = '#10b981'; clsIv = setInterval(() => {{ clsSec++; drawCls(); }}, 1000); drawCls(); }}
+function toggleClassClock() {{ if (!clsStarted) {{ startClassClock(); return; }} if (clsIv) {{ clearInterval(clsIv); clsIv = null; document.getElementById('cls-dot').style.background = '#f59e0b'; }} else {{ document.getElementById('cls-dot').style.background = '#10b981'; clsIv = setInterval(() => {{ clsSec++; drawCls(); }}, 1000); }} }}
+function resetClassClock() {{ clearInterval(clsIv); clsIv = null; clsSec = 0; clsStarted = false; document.getElementById('cls-dot').style.background = '#94a3b8'; const el = document.getElementById('cls-clock'); el.textContent = '00:00'; el.style.color = '#1e1b4b'; }}
+document.getElementById('hello-video')?.addEventListener('play', startClassClock);
 function toggleExp(boxId, btnId) {{
   const on = document.getElementById(boxId).classList.toggle('expanded');
   document.getElementById(btnId).textContent = on ? '✕ Smaller' : '⛶ Bigger';

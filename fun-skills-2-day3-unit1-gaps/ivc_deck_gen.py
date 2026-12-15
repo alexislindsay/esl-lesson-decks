@@ -42,6 +42,11 @@ def build_html():
       <span id="top-title" class="top-title fd">Today's 55-Min Plan</span>
     </div>
     <div class="top-r">
+      <div class="pill-box" style="background:#eef2ff;border-color:#6366f1;padding:3px 8px;" title="Auto-starts on Play Hello or Next Slide · Tap time to pause/resume">
+        <span id="cls-dot" style="width:9px;height:9px;border-radius:50%;background:#94a3b8;display:inline-block;"></span>
+        <button id="cls-clock" onclick="toggleClassClock()" class="fd" style="background:transparent;font-weight:900;font-size:14px;color:#1e1b4b;min-width:46px;">00:00</button>
+        <button onclick="resetClassClock()" title="Reset class timer" style="background:#e2e8f0;font-weight:900;font-size:11px;padding:2px 6px;border-radius:6px;color:#334155;">↺</button>
+      </div>
       <span id="top-target" class="fd" style="font-size:13px;font-weight:900;color:#475569;background:#f1f5f9;padding:4px 10px;border-radius:999px;">Wed 16 Dec · 55 min</span>
       <button onclick="openNotes()" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:13px;padding:5px 12px;border-radius:10px;">📋 Teacher Notes</button>
     </div>
