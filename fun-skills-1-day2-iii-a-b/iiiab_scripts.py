@@ -113,7 +113,40 @@ function speakMG() {{ speakTxt(MG[mgIdx].w); }}
 function nextMG() {{ mgIdx = (mgIdx + 1) % MG.length; renderMG(); }}
 function prevMG() {{ mgIdx = (mgIdx - 1 + MG.length) % MG.length; renderMG(); }}
 
-/* Slide 7: Goodbye MP3 Player */
+/* Slide 7: Secret Message Spelling Dictation ("I LIKE ICE CREAM! / I DON'T LIKE PEAS!") */
+let secShown = false;
+function buildSecretRow(rowId, str) {{
+  const box = document.getElementById(rowId);
+  box.innerHTML = '';
+  Array.from(str).forEach(ch => {{
+    if (ch === ' ') {{ const sp = document.createElement('span'); sp.style.width = '22px'; box.appendChild(sp); return; }}
+    if (ch === "'" || ch === '!') {{
+      const p = document.createElement('span'); p.className = 'fd';
+      p.style.cssText = 'font-size:32px;font-weight:900;color:#4f46e5;padding:0 2px;'; p.textContent = ch;
+      box.appendChild(p); return;
+    }}
+    const b = document.createElement('button');
+    b.className = 'ltr-slot gap sec-tile fd';
+    b.style.cssText = 'min-width:42px;height:54px;font-size:30px;';
+    b.dataset.ch = ch; b.textContent = '_';
+    b.onclick = () => {{ b.textContent = ch; b.classList.add('rev'); }};
+    box.appendChild(b);
+  }});
+}}
+function toggleSecret() {{
+  secShown = !secShown;
+  document.querySelectorAll('.sec-tile').forEach(b => {{
+    b.textContent = secShown ? b.dataset.ch : '_';
+    b.classList.toggle('rev', secShown);
+  }});
+  document.getElementById('sec-btn').textContent = secShown ? '🙈 Hide Secret Message' : '👁️ Reveal Secret Message!';
+  if (secShown) speakTxt("I like ice cream! I don't like peas!");
+}}
+function resetSecret() {{ secShown = false; document.querySelectorAll('.sec-tile').forEach(b => {{ b.textContent = '_'; b.classList.remove('rev'); }}); document.getElementById('sec-btn').textContent = '👁️ Reveal Secret Message!'; }}
+buildSecretRow('sec-row-1', 'I LIKE ICE CREAM!');
+buildSecretRow('sec-row-2', "I DON'T LIKE PEAS!");
+
+/* Slide 8: Goodbye MP3 Player */
 const gbAudio = new Audio(GB_SRC);
 gbAudio.addEventListener('timeupdate', () => {{
   const d = gbAudio.duration || 1, s = Math.floor(gbAudio.currentTime);

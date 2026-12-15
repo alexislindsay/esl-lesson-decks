@@ -28,9 +28,9 @@ def _talk_svg(col: str, flip: bool = False) -> str:
 def build_iiiab_slides(hello_uri: str, rasp_uri: str) -> str:
     tiles = "".join([
         _sq_tile(1, "👋", "1. Weather & Class Hello", "6 min", "#f59e0b"),
-        _sq_tile(3, "🔍", "2. Bobbie Spelling Bank", "15 min", "#db2777"),
-        _sq_tile(4, "🔤", "3. ABC & Missing Letters", "23 min", "#0284c7"),
-        _sq_tile(6, "✏️", "4. I Like... & Goodbye!", "7 min", "#10b981"),
+        _sq_tile(3, "🔍", "2. Bobbie Spelling Bank", "14 min", "#db2777"),
+        _sq_tile(4, "🔤", "3. ABC & Missing Letters", "18 min", "#0284c7"),
+        _sq_tile(6, "🕵️", "4. Secret Message & Bye!", "11 min", "#10b981"),
     ])
 
     sky_btns = "".join(
@@ -170,8 +170,30 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str) -> str:
       </div>
     </section>
 
-    <!-- SLIDE 7: SIMPLE CLOSER (I LIKE / I DON'T LIKE) + GOODBYE SONG MP3 -->
-    <section class="slide" data-step="4. I Like... Closer &amp; Goodbye Song!" data-target="5 min · Wrap-Up">
+    <!-- SLIDE 7: BONUS SECRET MESSAGE SPELLING DICTATION (IF TIME!) -->
+    <section class="slide" data-step="BONUS: Secret Message Spelling!" data-target="BONUS · If Time!">
+      <div class="banner" style="background:#eef2ff;border-color:#4f46e5;padding:5px 14px;">
+        <div>
+          <h2 class="fd" style="font-size:20px;color:#1e1b4b;">🕵️ BONUS Secret Message! Listen to the Letters &amp; Write!</h2>
+          <p style="font-size:12px;font-weight:800;color:#4338ca;">Write each letter in your notebook — tap any box or Reveal at the end!</p>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="sec-btn" onclick="toggleSecret()" class="fd" style="background:#10b981;color:#fff;font-weight:900;font-size:13.5px;padding:6px 14px;border-radius:9px;">👁️ Reveal Secret Message!</button>
+          <button onclick="resetSecret()" class="fd" style="background:#fff;border:2px solid #4f46e5;color:#312e81;font-weight:900;font-size:13px;padding:5px 10px;border-radius:9px;">↺ Hide</button>
+        </div>
+      </div>
+      <div class="card" style="flex:1;background:#ecfdf5;border-color:#059669;gap:10px;padding:12px;">
+        <span class="fd" style="background:#059669;color:#fff;font-weight:900;font-size:14px;padding:3px 14px;border-radius:999px;">LINE 1 · 🍦</span>
+        <div id="sec-row-1" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;"></div>
+      </div>
+      <div class="card" style="flex:1;background:#fdf2f8;border-color:#db2777;gap:10px;padding:12px;">
+        <span class="fd" style="background:#db2777;color:#fff;font-weight:900;font-size:14px;padding:3px 14px;border-radius:999px;">LINE 2 · 🫛</span>
+        <div id="sec-row-2" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: SIMPLE CLOSER (I LIKE / I DON'T LIKE) + GOODBYE SONG MP3 -->
+    <section class="slide" data-step="4B. Your Turn &amp; Goodbye Song!" data-target="5 min · Wrap-Up">
       <div class="banner" style="background:#ecfdf5;border-color:#059669;padding:5px 14px;">
         <h2 class="fd" style="font-size:20px;color:#065f46;">✏️ Notebook Closer: Pick 2 Words from Today's Bank!</h2>
       </div>

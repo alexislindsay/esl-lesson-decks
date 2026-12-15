@@ -26,9 +26,9 @@ def build_pptx():
     add_header(s, "Classes III A & III B — Today's Plan!", "Wed 16 Dec · 55 min", INDIGO)
     tiles = [
         ("1. Weather & Class Hello", "6 min", AMBER),
-        ("2. Bobbie Spelling Bank", "15 min", PINK),
-        ("3. ABC & Missing Letters", "23 min", SKY),
-        ("4. I Like... & Goodbye!", "7 min", EMERALD),
+        ("2. Bobbie Spelling Bank", "14 min", PINK),
+        ("3. ABC & Missing Letters", "18 min", SKY),
+        ("4. Secret Message & Bye!", "11 min", EMERALD),
     ]
     for i, (lbl, m, col) in enumerate(tiles):
         ci, ri = i % 2, i // 2
@@ -142,10 +142,24 @@ def build_pptx():
             add_txt(s, x + 0.14, y + 0.10, 3.80, 0.66, f"{ico}   {masked}", 21, NAVY, True, PP_ALIGN.LEFT)
     set_notes(s, 5)
 
-    # SLIDE 7: SIMPLE CLOSER (I LIKE / I DON'T LIKE) + CUSTOM GOODBYE SONG MP3
+    # SLIDE 7: SECRET MESSAGE SPELLING DICTATION! ("I LIKE ICE CREAM! I DON'T LIKE PEAS!")
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
-    add_header(s, "Notebook Closer & Goodbye Song!", "5 min · Wrap-Up", EMERALD)
+    add_header(s, "BONUS: Secret Message! Listen & Write!", "BONUS · If Time!", INDIGO)
+    add_rect(s, 0.35, 1.24, 12.63, 2.25, EMERALD_LT, EMERALD, 3.0)
+    add_txt(s, 0.55, 1.36, 12.23, 0.54, "LINE 1:  Listen carefully and write every letter!", 18, EMERALD, True, PP_ALIGN.CENTER)
+    add_txt(s, 0.55, 2.04, 12.23, 1.24, "_    _ _ _ _    _ _ _    _ _ _ _ _ !", 40, NAVY, True, PP_ALIGN.CENTER)
+    add_rect(s, 0.35, 3.74, 12.63, 2.25, PINK_LT, PINK, 3.0)
+    add_txt(s, 0.55, 3.86, 12.23, 0.54, "LINE 2:  Watch out for the apostrophe ( ' )!", 18, PINK, True, PP_ALIGN.CENTER)
+    add_txt(s, 0.55, 4.54, 12.23, 1.24, "_    _ _ _ ' _    _ _ _ _    _ _ _ _ !", 40, NAVY, True, PP_ALIGN.CENTER)
+    add_rect(s, 0.35, 6.24, 12.63, 0.88, AMBER_LT, AMBER, 2.6)
+    add_txt(s, 0.55, 6.28, 12.23, 0.80, "Shhh! Can you crack the SECRET MESSAGE? Write it in your notebook!", 20, NAVY, True, PP_ALIGN.CENTER)
+    set_notes(s, 6)
+
+    # SLIDE 8: SIMPLE CLOSER (I LIKE / I DON'T LIKE) + CUSTOM GOODBYE SONG MP3
+    s = prs.slides.add_slide(blank)
+    add_bg(s, CREAM)
+    add_header(s, "Your Turn! Notebook Closer & Goodbye Song!", "5 min · Wrap-Up", EMERALD)
     add_rect(s, 0.35, 1.22, 12.63, 1.85, EMERALD_LT, EMERALD, 3.0)
     add_txt(s, 0.60, 1.34, 12.13, 1.60, "😊   I like ____________________________ .", 34, EMERALD, True, PP_ALIGN.CENTER)
     add_rect(s, 0.35, 3.26, 12.63, 1.85, RED_LT, RED, 3.0)
@@ -153,7 +167,7 @@ def build_pptx():
     add_rect(s, 0.35, 5.42, 12.63, 1.74, NAVY, AMBER, 2.8)
     add_txt(s, 0.65, 5.62, 8.80, 1.34, 'GOODBYE CHANT SONG (Your Custom Audio — Press Play!)\n"1, 2, 3, let\'s go! Goodbye, goodbye... Hope to see you next time!"', 19, WHITE)
     s.shapes.add_movie(str(ASSETS / "goodbye_chant.mp3"), Inches(10.50), Inches(5.66), Inches(1.26), Inches(1.26), poster_frame_image=play_ico, mime_type="audio/mpeg")
-    set_notes(s, 6)
+    set_notes(s, 7)
 
     out = BASE_DIR / "Classes_III_A_B_Day2_Bobbie_Spelling.pptx"
     prs.save(str(out))

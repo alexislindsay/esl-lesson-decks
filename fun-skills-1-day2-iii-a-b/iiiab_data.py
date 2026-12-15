@@ -89,14 +89,19 @@ MISSING_WORDS = [
     ("saying", [3, 4], "💬"),
 ]
 
+# Secret Message Spelling Dictation (Slide 7 — Teacher spells aloud letter by letter!)
+SECRET_LINE1 = [("I", 1), ("LIKE", 4), ("ICE", 3), ("CREAM!", 5)]
+SECRET_LINE2 = [("I", 1), ("DON'T", 4), ("LIKE", 4), ("PEAS!", 4)]
+
 TEACHER_NOTES = [
     "SLIDE 1 (Plan + Super Simple Songs Hello!, 4 min): Show today's 4 big squares. Press Play on the embedded Super Simple Songs 'Hello!' MP4 and get everyone moving! (HTML5 class count-up timer starts automatically!)",
     "SLIDE 2 (Date, 2-Part Weather & Class Hello, 6 min): Pick today's date (Wednesday, 16 December) and 2-part weather combo ('Today is sunny and cold!'). Then split the room Left vs Right for the classic shouting-heads Call & Response Hello!",
     "SLIDE 3 (Year 3 Rule — LOOK -> READ -> ASK!, 2 min): Quick visual reminder before handing back Bobbie worksheets: 1. LOOK at the board -> 2. READ the word -> 3. Sit & RAISE YOUR HAND! No line at the teacher's desk!",
-    "SLIDE 4 (Bobbie Spelling Detective Bank — 18 Words, 15 min): Hand back each student's actual Meet Bobbie worksheet with misspelled words circled. Students hunt for their circled words in the 4 buckets on the board and write the correct British English spelling on their paper! (Note: Ella went over Bobbie orally without their sheets, so this is their first time fixing their real papers!)",
-    "SLIDE 5 (ABC Alphabet Phonics Board, 8 min): Chant A-Z together! Tap any letter in HTML5 to hear it aloud. Spotlight tricky English vowels (A /eɪ/, E /iː/, I /aɪ/, U /juː/) plus G vs J and V vs W.",
-    "SLIDE 6 (Plain Missing Letters Team Game — 18 Words, 15 min): Zero extra twists! Split into Team 1 vs Team 2. Show a word with missing letters -> teams take turns calling out the missing letter in English! Tap the letter tiles (or Reveal) to award +1 point!",
-    "SLIDE 7 (Simple Closer + Goodbye Song, 5 min): If there is time left, students write just 2 sentences in their notebooks using words from today's Spelling Bank: 'I like ____.' and 'I don't like ____.' (connects cleanly to Ella's lesson!). Finish with your custom Goodbye Chant Song!",
+    "SLIDE 4 (Bobbie Spelling Detective Bank — 18 Words, 14 min): Hand back each student's actual Meet Bobbie worksheet with misspelled words circled. Students hunt for their circled words in the 4 buckets on the board and write the correct British English spelling on their paper!",
+    "SLIDE 5 (ABC Alphabet Phonics Board, 6 min): Chant A-Z together! Tap any letter in HTML5 to hear it aloud. Spotlight tricky English vowels (A /eɪ/, E /iː/, I /aɪ/, U /juː/) plus G vs J and V vs W.",
+    "SLIDE 6 (Plain Missing Letters Team Game — 18 Words, 12 min): Zero extra twists! Split into Team 1 vs Team 2. Show a word with missing letters -> teams take turns calling out the missing letter in English! Tap the letter tiles (or Reveal) to award +1 point!",
+    "SLIDE 7 (Secret Message Spelling Dictation!, 6 min): Tell students to open their notebook (or blank sheet) — 'LISTEN to the letters and crack the SECRET MESSAGE!' Spell slowly twice, pausing between words:\nLINE 1: I  (space)  L-I-K-E  (space)  I-C-E  (space)  C-R-E-A-M!\nLINE 2: I  (space)  D-O-N-apostrophe-T  (space)  L-I-K-E  (space)  P-E-A-S!\nWhen everyone finishes, tap 'Reveal Secret Message' and read it aloud together!",
+    "SLIDE 8 (Your Turn Closer + Goodbye Song, 5 min): If there is time left, students write their own 2 sentences below the secret message: 'I like ____.' and 'I don't like ____.' Finish with your custom Goodbye Chant Song!",
 ]
 
 

@@ -34,7 +34,7 @@ def build_html():
   <header class="topbar">
     <div class="top-l">
       <button onclick="goTo(0)" class="step-pill fd">🏠 Plan</button>
-      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 7</span>
+      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 8</span>
       <span id="top-title" class="top-title fd">Today's 55-Min Plan!</span>
     </div>
     <div class="top-r">
