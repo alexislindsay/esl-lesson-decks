@@ -9,8 +9,8 @@ from pptx.util import Inches
 from ivc_data import (
     ABC_LIST, AMBER, AMBER_LT, ASSETS, BASE_DIR, CREAM, DARK, EMERALD,
     EMERALD_LT, FC_DIR, INDIGO, INDIGO_LT, NAVY, PINK, PINK_LT, QA_PAIRS,
-    RED, RED_LT, SKY, SKY_LT, VOCAB_CARDS, WHITE, add_bg, add_header,
-    add_img_fit, add_rect, add_txt, set_notes,
+    RED, RED_LT, SKY, SKY_LT, SPELL_PART1, SPELL_PART2, VOCAB_CARDS, WHITE,
+    add_bg, add_header, add_img_fit, add_rect, add_txt, set_notes,
 )
 
 
@@ -26,9 +26,9 @@ def build_pptx():
     add_bg(s, CREAM)
     add_header(s, "Class IV C — Fun Skills 2 · Today's Plan", "Wed 16 Dec · 55 min", INDIGO)
     tiles = [
-        ("1. Weather & Pair Hello", "6m", AMBER), ("2. Class Rule (3 Before Me)", "1m", PINK),
-        ("3. 12 Classroom Cards", "8m", SKY), ("4. 1-Min Team Game (5 Rds)", "10m", INDIGO),
-        ("5. ABC & Track 2 Bags", "13m", EMERALD), ("6. Q&A Match & Bye", "17m", RED),
+        ("1. Weather & Pair Hello", "5m", AMBER), ("2. Class Rule (3 Before Me)", "1m", PINK),
+        ("3. 12 Classroom Cards", "7m", SKY), ("4. 1-Min Team Game (5 Rds)", "9m", INDIGO),
+        ("5. ABC, Bags & Spelling", "19m", EMERALD), ("6. Q&A Challenge & Bye", "10m", RED),
     ]
     for i, (lbl, m, col) in enumerate(tiles):
         ci, ri = i % 3, i // 3
@@ -149,10 +149,32 @@ def build_pptx():
     add_txt(s, 9.44, 5.10, 3.30, 1.76, 'Need a replay? Ask:\n"Can you say that\nagain, please?"', 16.5, NAVY, True, PP_ALIGN.CENTER)
     set_notes(s, 6)
 
-    # SLIDE 8: QUESTION -> ANSWER CONNECTION BOARD!
+    # SLIDE 8: UNIT 1 SPELLING & MISSING-LETTERS CHECK-UP (ALL 15 WORDS — COLLECT PAPER!)
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
-    add_header(s, "Question -> Answer Connection! What Answer Fits?", "9 min · Q & A!", INDIGO)
+    add_header(s, "Unit 1 Spelling Check-Up! Write Your NAME on Paper!", "8 min · Collect!", AMBER)
+    add_rect(s, 0.35, 1.14, 6.15, 5.36, INDIGO_LT, INDIGO, 2.6)
+    add_rect(s, 0.55, 1.28, 5.75, 0.48, INDIGO)
+    add_txt(s, 0.55, 1.28, 5.75, 0.48, "PART 1: Listen to Teacher & Write (7 Words)", 16, WHITE, True, PP_ALIGN.CENTER)
+    for i, (num, _w) in enumerate(SPELL_PART1):
+        y = 1.88 + i * 0.63
+        add_rect(s, 0.55, y, 5.75, 0.54, WHITE, INDIGO, 1.8)
+        add_txt(s, 0.72, y + 0.04, 5.40, 0.46, f"{num}   __________________________", 18, NAVY, True, PP_ALIGN.LEFT)
+    add_rect(s, 6.83, 1.14, 6.15, 5.36, AMBER_LT, AMBER, 2.6)
+    add_rect(s, 7.03, 1.28, 5.75, 0.48, AMBER)
+    add_txt(s, 7.03, 1.28, 5.75, 0.48, "PART 2: Copy & Fill Missing Letters (8 Words)", 16, WHITE, True, PP_ALIGN.CENTER)
+    for i, (num, clue, _w) in enumerate(SPELL_PART2):
+        y = 1.86 + i * 0.56
+        add_rect(s, 7.03, y, 5.75, 0.49, WHITE, AMBER, 1.8)
+        add_txt(s, 7.20, y + 0.02, 5.40, 0.44, f"{num}    {clue}", 18, NAVY, True, PP_ALIGN.LEFT)
+    add_rect(s, 0.35, 6.62, 12.63, 0.58, EMERALD_LT, EMERALD, 2.2)
+    add_txt(s, 0.55, 6.65, 12.23, 0.52, "Write your NAME at the top of your paper -> Hand it in to your teacher when finished!", 17, NAVY, True, PP_ALIGN.CENTER)
+    set_notes(s, 7)
+
+    # SLIDE 9: QUESTION -> ANSWER CONNECTION BOARD!
+    s = prs.slides.add_slide(blank)
+    add_bg(s, CREAM)
+    add_header(s, "Quick Question -> Answer Match! What Answer Fits?", "4 min · Q & A!", INDIGO)
     col_map = [EMERALD, SKY, PINK, AMBER]
     lt_map = [EMERALD_LT, SKY_LT, PINK_LT, AMBER_LT]
     for i, (_qid, q, a, hint, _hc, _hlt) in enumerate(QA_PAIRS):
@@ -166,12 +188,12 @@ def build_pptx():
         add_txt(s, 6.72, y + 0.66, 6.06, 0.38, hint, 13, DARK, True, PP_ALIGN.CENTER)
     add_rect(s, 0.35, 6.28, 12.63, 0.86, AMBER_LT, AMBER, 2.8)
     add_txt(s, 0.55, 6.32, 12.23, 0.78, 'DIDN\'T HEAR THE QUESTION?   Say:   "Can you say that again, please?"', 20, NAVY, True, PP_ALIGN.CENTER)
-    set_notes(s, 7)
+    set_notes(s, 8)
 
-    # SLIDE 9: PAIR Q&A DESK CHALLENGE (ALL 4 QUESTIONS ON BOARD!)
+    # SLIDE 10: PAIR Q&A DESK CHALLENGE (ALL 4 QUESTIONS ON BOARD!)
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
-    add_header(s, "Pair Q&A Challenge! Ask 1 -> 2 -> 3 -> 4 in Pairs!", "5 min · Take Turns!", SKY)
+    add_header(s, "Pair Q&A Challenge! Ask 1 -> 2 -> 3 -> 4 in Pairs!", "4 min · Take Turns!", SKY)
     add_rect(s, 0.35, 1.14, 12.63, 0.62, INDIGO_LT, INDIGO, 2.2)
     add_txt(s, 0.55, 1.18, 12.23, 0.54, "PARTNER A asks 1-4  ->  PARTNER B answers  ->  SWAP! (Then B asks 1-4!)", 18, NAVY, True, PP_ALIGN.CENTER)
     prompts = [
@@ -191,12 +213,12 @@ def build_pptx():
         add_txt(s, x + 0.32, y + 1.26, 5.54, 0.56, a, 20, col, True, PP_ALIGN.LEFT)
     add_rect(s, 0.35, 6.32, 12.63, 0.84, AMBER_LT, AMBER, 2.6)
     add_txt(s, 0.55, 6.36, 12.23, 0.76, 'Didn\'t hear? Say:   "Can you say that again, please?"', 20, NAVY, True, PP_ALIGN.CENTER)
-    set_notes(s, 8)
+    set_notes(s, 9)
 
-    # SLIDE 10: GOODBYE SONG & WRAP-UP
+    # SLIDE 11: GOODBYE SONG & WRAP-UP
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
-    add_header(s, "Amazing Work, Class IV C! Goodbye Song!", "3 min · Wrap-Up", RED)
+    add_header(s, "Amazing Work, Class IV C! Goodbye Song!", "2 min · Wrap-Up", RED)
     cards = [("Tidy Up!", "Clean your desk!", EMERALD), ("Great Job!", "Super Q&A & listening!", AMBER), ("Friday!", "Bring Fun Skills 2 book!", SKY)]
     for i, (t, sub, col) in enumerate(cards):
         x = 0.35 + i * 4.30
@@ -207,7 +229,7 @@ def build_pptx():
     add_rect(s, 0.35, 5.66, 12.63, 1.50, NAVY, RED, 2.8)
     add_txt(s, 0.65, 5.86, 8.80, 1.10, "GOODBYE CHANT SONG (Your Custom Audio — Press Play!)", 20, WHITE)
     s.shapes.add_movie(str(ASSETS / "goodbye_chant.mp3"), Inches(10.50), Inches(5.78), Inches(1.26), Inches(1.26), poster_frame_image=play_ico, mime_type="audio/mpeg")
-    set_notes(s, 9)
+    set_notes(s, 10)
 
     out = BASE_DIR / "Class_IV_C_Day3_Unit1_Gaps_Listening.pptx"
     prs.save(str(out))

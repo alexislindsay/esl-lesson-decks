@@ -1,6 +1,6 @@
-"""HTML Slides 6-10: Quick ABC Check, Track 2 School Bags (Notebooks Only!), Q->A Connection Matcher, Pair Q&A Spinner, Goodbye MP3."""
+"""HTML Slides 6-11: ABC Check, Track 2 Bags, Unit 1 Spelling Check-Up (15 Words), Q->A Matcher, Pair Q&A, Goodbye MP3."""
 
-from ivc_data import ABC_LIST, QA_PAIRS
+from ivc_data import ABC_LIST, QA_PAIRS, SPELL_PART1, SPELL_PART2
 
 
 def build_ivc_slides_p2(bags_uri: str) -> str:
@@ -33,7 +33,21 @@ def build_ivc_slides_p2(bags_uri: str) -> str:
         for lbl, ans, col, ex in bag_cards
     )
 
-    # Slide 8: Interactive Question -> Answer Matcher (shuffled right column!)
+    # Slide 8: Unit 1 Spelling & Missing-Letters Check-Up (7 Dictation + 8 Missing Letters = All 15 Words!)
+    sp1_rows = "".join(
+        f'<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid #818cf8;border-radius:9px;padding:4px 12px;">'
+        f'<span class="fd" style="font-size:17px;font-weight:900;color:#4f46e5;">{num}</span>'
+        f'<span class="sp-ans fd" data-ans="{w}" data-blank="________________" style="font-size:18px;font-weight:900;color:#64748b;letter-spacing:1px;">________________</span></div>'
+        for num, w in SPELL_PART1
+    )
+    sp2_rows = "".join(
+        f'<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid #f59e0b;border-radius:9px;padding:3.5px 12px;">'
+        f'<span class="fd" style="font-size:16px;font-weight:900;color:#d97706;">{num}</span>'
+        f'<span class="sp-ans fd" data-ans="{w}" data-blank="{clue}" style="font-size:18.5px;font-weight:900;color:#1e1b4b;letter-spacing:1.5px;">{clue}</span></div>'
+        for num, clue, w in SPELL_PART2
+    )
+
+    # Slide 9: Interactive Question -> Answer Matcher (shuffled right column!)
     q_btns = "".join(
         f'<button class="qa-btn fd" data-q="{qid}" onclick="pickQ(this)"><span>{q}</span><span style="font-size:13px;color:#64748b;">❓</span></button>'
         for qid, q, _a, _h, _c, _lt in QA_PAIRS
@@ -85,8 +99,36 @@ def build_ivc_slides_p2(bags_uri: str) -> str:
       </div>
     </section>
 
-    <!-- SLIDE 8: QUESTION -> ANSWER CONNECTION MATCHER! -->
-    <section class="slide" data-step="6A. Question -> Answer Connection!" data-target="9 min · Match Q to A!">
+    <!-- SLIDE 8: UNIT 1 SPELLING & MISSING-LETTERS CHECK-UP (ALL 15 WORDS — COLLECT PAPER!) -->
+    <section class="slide" data-step="5C. Unit 1 Spelling Check-Up (15 Words!)" data-target="8 min · Collect Paper!">
+      <div class="banner" style="background:#fef3c7;border-color:#f59e0b;padding:5px 12px;">
+        <div>
+          <h2 class="fd" style="font-size:19.5px;color:#78350f;">✏️ Unit 1 Spelling Check-Up! Write Your NAME on Notebook Paper!</h2>
+          <p style="font-size:12px;font-weight:800;color:#b45309;">Part 1: Listen &amp; write 7 words · Part 2: Fill in missing letters (8 words) → Hand in to teacher!</p>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="sp-rev-btn" onclick="toggleSpellAns()" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:12px;padding:5px 10px;border-radius:8px;">👁️ Answers (After Collecting!)</button>
+          <div class="pill-box">
+            <span>⏱️</span><span id="sp-disp" class="fd" style="font-weight:900;font-size:15px;width:44px;text-align:center;">04:00</span>
+            <button id="sp-btn" onclick="toggleSp()" class="fd" style="background:#d97706;color:#fff;font-weight:900;font-size:12px;padding:4px 8px;border-radius:8px;">Start 4m</button>
+            <button onclick="resetSp()" style="background:#e2e8f0;font-weight:900;font-size:12px;padding:4px 7px;border-radius:8px;">↺</button>
+          </div>
+        </div>
+      </div>
+      <div class="g2" style="gap:10px;">
+        <div class="card" style="background:#eef2ff;border-color:#6366f1;align-items:stretch;justify-content:space-between;padding:8px 12px;gap:5px;">
+          <div class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:14.5px;padding:4px 10px;border-radius:8px;text-align:center;">🎧 PART 1: Listen to Teacher &amp; Write (7 Words)</div>
+          {sp1_rows}
+        </div>
+        <div class="card" style="background:#fffbeb;border-color:#f59e0b;align-items:stretch;justify-content:space-between;padding:8px 12px;gap:4px;">
+          <div class="fd" style="background:#d97706;color:#fff;font-weight:900;font-size:14.5px;padding:4px 10px;border-radius:8px;text-align:center;">🔤 PART 2: Copy &amp; Fill Missing Letters (8 Words)</div>
+          {sp2_rows}
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: QUESTION -> ANSWER CONNECTION MATCHER! -->
+    <section class="slide" data-step="6A. Quick Question -> Answer Match!" data-target="4 min · Match Q to A!">
       <div class="banner" style="background:#eef2ff;border-color:#6366f1;padding:5px 14px;">
         <div>
           <h2 class="fd" style="font-size:20px;color:#1e1b4b;">❓➡️💬 Match the QUESTION to the Right ANSWER!</h2>

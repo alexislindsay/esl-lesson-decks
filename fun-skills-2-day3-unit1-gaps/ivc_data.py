@@ -78,7 +78,23 @@ ABC_LIST = [
     ("Y", "/waɪ/", False), ("Z", "/zed/", False),
 ]
 
-# Question -> Answer Connection Board (Slide 8!)
+# Unit 1 Spelling & Missing-Letters Check-Up (All 15 Core Words: 7 Dictation + 8 Missing Letters!)
+SPELL_PART1 = [
+    ("1.", "pen"), ("2.", "book"), ("3.", "desk"), ("4.", "wall"),
+    ("5.", "ruler"), ("6.", "mouse"), ("7.", "crayon"),
+]
+SPELL_PART2 = [
+    ("1.", "p o s t _ _", "poster"),
+    ("2.", "b o o k _ _ _ _", "bookcase"),
+    ("3.", "c _ p b _ a r d", "cupboard"),
+    ("4.", "c _ m p _ t e r", "computer"),
+    ("5.", "k e y _ _ _ _ _", "keyboard"),
+    ("6.", "n o t e _ _ _ _", "notebook"),
+    ("7.", "p _ n c _ l", "pencil"),
+    ("8.", "r _ b b _ r", "rubber"),
+]
+
+# Question -> Answer Connection Board (Slide 9!)
 QA_PAIRS = [
     ("q1", "☝️ What's this?", "It's a keyboard! / It's an eraser!", "1 thing -> It's a / an ...", "#059669", "#ecfdf5"),
     ("q2", "🖐️ What are these?", "They're crayons! / These are desks!", "2+ things -> They're / These are ...s", "#0284c7", "#e0f2fe"),
@@ -87,16 +103,17 @@ QA_PAIRS = [
 ]
 
 TEACHER_NOTES = [
-    "SLIDE 1 (Plan + Super Simple Songs Hello!, 5 min): Show today's 6 squares. Play the embedded Super Simple Songs 'Hello!' MP4 and get everyone moving!",
-    "SLIDE 2 (Weather Combos + PAIR Greeting Exchange, 6 min): Pick today's weather combo together as a class ('Today is sunny and cold!'). Then put students into PAIRS at their desks (instead of whole-class yelling!) for a 2-minute partner greeting exchange!",
+    "SLIDE 1 (Plan + Super Simple Songs Hello!, 4 min): Show today's 6 squares. Play the embedded Super Simple Songs 'Hello!' MP4 and get everyone moving!",
+    "SLIDE 2 (Weather Combos + PAIR Greeting Exchange, 5 min): Pick today's weather combo together as a class ('Today is sunny and cold!'). Then put students into PAIRS at their desks for a 2-minute partner greeting exchange!",
     "SLIDE 3 (Year 4 Rule — 3 Before Me, 1 min): Quick reminder before notebook work: 1. Read directions & Example #1 -> 2. Ask your desk partner -> 3. Stay seated & raise your hand ('Excuse me, I don't understand.'). No desk queue!",
-    "SLIDE 4 (Classroom Flashcards — 7 NEW + 5 Review, 8 min): Introduce the 7 missing Unit 1 words (computer, keyboard, mouse, bookcase, cupboard, poster, wall) + review 5 core items. Tap to 3D-flip each card! Finish with a 1-min TPR check of 'next to' ('Put your pen NEXT TO your book!').",
-    "SLIDE 5 (1-MINUTE Team Grammar Game — 5 Rounds, 10 min): Same Drag/Tap Sentence Combo Builder from Friday, now with 1:00 timer, 5 rounds, and NEW classroom items! Point to 'What's this?' vs 'What are these?' on every turn so they connect Question -> Answer!",
-    "SLIDE 6 (Quick ABC Alphabet Check, 4 min): Rapid A-Z chant before Track 2! Spotlight the spelling letters used in Track 2: E-V-A, S-U-E, B-E-N, T-O-M (watch E vs I, A vs E, and U!).",
-    "SLIDE 7 (Unit 1 Track 2 Listening — 4 School Bags, 9 min): NO BOOK NEEDED! Students open notebooks and write: Bag 1 = ___, Bag 2 = ___, Bag 3 = Eva (Ex.), Bag 4 = ___. Play Track 2 twice! Remind them to say 'Can you say that again, please?' if they need a replay! Answers: 1=Tom (pink & blue), 2=Sue (green), 3=Eva (orange), 4=Ben (yellow).",
-    "SLIDE 8 (Question -> Answer Connection Board, 9 min): Explicitly teach what each QUESTION expects as an ANSWER! Tap a Question on the left -> students shout the matching Answer on the right. Drill the repair phrase: 'Can you say that again, please?'",
-    "SLIDE 9 (Pair Q&A Desk Challenge — ZERO-CONFUSION LAUNCH, 5 min): DO NOT explain in long sentences! Follow this 4-step launch: (1) SEAT SPLIT: 'Window side = A! Hands up A! Door side = B! Hands up B!' (2) FISHBOWL DEMO: Point to 1 confident pair (or you + 1 kid) and do ONLY Card 1 aloud while everyone watches ('What's this?' -> 'It's a pen!'). (3) CHORAL START: 'All A's, point to 1 thing on your desk and ask Card 1... GO!' (4) After 1:30, tap 🔄 SWAP A/B so B asks 1-4! Walk around & praise; never re-explain to individuals — just point to Card 1 on the board!",
-    "SLIDE 10 (Goodbye Song & Wrap-Up, 3 min): Tidy up desks, remind them to bring Fun Skills 2 books on Friday, and play your custom Goodbye Chant Song!",
+    "SLIDE 4 (Classroom Flashcards — 7 NEW + 5 Review, 7 min): Introduce the 7 missing Unit 1 words (computer, keyboard, mouse, bookcase, cupboard, poster, wall) + review 5 core items. Tap to 3D-flip each card! Finish with a 1-min TPR check of 'next to' ('Put your pen NEXT TO your book!').",
+    "SLIDE 5 (1-MINUTE Team Grammar Game — 5 Rounds, 9 min): Same Drag/Tap Sentence Combo Builder from Friday, now with 1:00 timer, 5 rounds, and NEW classroom items! Point to 'What's this?' vs 'What are these?' on every turn so they connect Question -> Answer!",
+    "SLIDE 6 (Quick ABC Alphabet Check, 3 min): Rapid A-Z chant before Track 2 & Spelling Check! Spotlight tricky vowels A/E/I/U and G/J, V/W.",
+    "SLIDE 7 (Unit 1 Track 2 Listening — 4 School Bags, 8 min): NO BOOK NEEDED! Students open notebooks and write: Bag 1 = ___, Bag 2 = ___, Bag 3 = Eva (Ex.), Bag 4 = ___. Play Track 2 twice! Remind them to say 'Can you say that again, please?' if they need a replay! Answers: 1=Tom (pink & blue), 2=Sue (green), 3=Eva (orange), 4=Ben (yellow).",
+    "SLIDE 8 (Unit 1 Spelling & Missing-Letters Check-Up — COLLECT PAPER!, 8 min): Students tear out 1 sheet of notebook paper and write their NAME at the top. PART 1 (Listen & Write — 7 words, 3.5 min): Spell each word aloud slowly twice (do NOT show answers!): 1. P-E-N (pen) | 2. B-O-O-K (book) | 3. D-E-S-K (desk) | 4. W-A-L-L (wall) | 5. R-U-L-E-R (ruler) | 6. M-O-U-S-E (mouse) | 7. C-R-A-Y-O-N (crayon). PART 2 (Missing Letters — 8 words, 4.5 min): Students copy & complete 1-8 from the board (poster, bookcase, cupboard, computer, keyboard, notebook, pencil, rubber). COLLECT ALL PAPERS to correct! (Optional: tap 'Show Answers' ONLY after collecting!)",
+    "SLIDE 9 (Quick Question -> Answer Connection Board, 4 min): Rapid whole-class check! Tap a Question on the left -> students shout the matching Answer on the right. Drill: 'Can you say that again, please?'",
+    "SLIDE 10 (Pair Q&A Desk Challenge — ZERO-CONFUSION LAUNCH, 4 min): DO NOT explain in long sentences! (1) SEAT SPLIT: 'Window side = A! Hands up A! Door side = B! Hands up B!' (2) FISHBOWL DEMO: Point to 1 confident pair to do ONLY Card 1 aloud. (3) LOCKSTEP START: 'All A's, touch 1 thing and ask Card 1... GO!' (4) After 1:30, tap 🔄 SWAP A/B so B asks 1-4!",
+    "SLIDE 11 (Goodbye Song & Wrap-Up, 2 min): Tidy up desks, remind them to bring Fun Skills 2 books on Friday, and play your custom Goodbye Chant Song!",
 ]
 
 

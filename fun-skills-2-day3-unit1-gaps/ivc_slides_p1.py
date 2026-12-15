@@ -27,12 +27,12 @@ def _talk_svg(col: str, flip: bool = False) -> str:
 
 def build_ivc_slides_p1(hello_mp4_uri: str, fc_uris: dict) -> str:
     tiles = "".join([
-        _sq_tile(1, "👋", "1. Weather & Pair Hello", "6m", "#f59e0b"),
+        _sq_tile(1, "👋", "1. Weather & Pair Hello", "5m", "#f59e0b"),
         _sq_tile(2, "📖", "2. Class Rule (3 Before Me)", "1m", "#ec4899"),
-        _sq_tile(3, "🖥️", "3. 12 Classroom Cards", "8m", "#0284c7"),
-        _sq_tile(4, "⏱️", "4. 1-Min Team Game (5 Rds)", "10m", "#4f46e5"),
-        _sq_tile(5, "🎧", "5. ABC & Track 2 Bags", "13m", "#10b981"),
-        _sq_tile(7, "❓", "6. Q&A Match & Bye", "17m", "#e11d48"),
+        _sq_tile(3, "🖥️", "3. 12 Classroom Cards", "7m", "#0284c7"),
+        _sq_tile(4, "⏱️", "4. 1-Min Team Game (5 Rds)", "9m", "#4f46e5"),
+        _sq_tile(5, "✏️", "5. ABC, Bags & Spelling", "19m", "#10b981"),
+        _sq_tile(8, "❓", "6. Q&A Challenge & Bye", "10m", "#e11d48"),
     ])
 
     sky_btns = "".join(

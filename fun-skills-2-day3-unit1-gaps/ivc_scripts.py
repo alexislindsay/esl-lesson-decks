@@ -67,11 +67,14 @@ function makeTimer(dispId, btnId, secs, idleLabel) {{
 }}
 const tPH = makeTimer('phello-disp', 'phello-btn', 120, 'Start 2m');
 const t1m = makeTimer('g1m-disp', 'g1m-btn', 60, 'Start 1m');
+const tSp = makeTimer('sp-disp', 'sp-btn', 240, 'Start 4m');
 const tPQA = makeTimer('pqa-disp', 'pqa-btn', 180, 'Start 3m');
 function togglePHello() {{ tPH.toggle(); }}
 function resetPHello() {{ tPH.reset(); }}
 function toggleG1m() {{ t1m.toggle(); }}
 function resetG1m() {{ t1m.reset(); }}
+function toggleSp() {{ tSp.toggle(); }}
+function resetSp() {{ tSp.reset(); }}
 function togglePQA() {{ tPQA.toggle(); }}
 function resetPQA() {{ tPQA.reset(); }}
 
@@ -165,7 +168,18 @@ function resetBags() {{
   }});
 }}
 
-/* Slide 8: Question -> Answer Connection Matcher */
+/* Slide 8: Unit 1 Spelling Check-Up Answer Toggle (After Collecting!) */
+let spShown = false;
+function toggleSpellAns() {{
+  spShown = !spShown;
+  document.querySelectorAll('.sp-ans').forEach(el => {{
+    el.textContent = spShown ? el.dataset.ans : el.dataset.blank;
+    el.style.color = spShown ? '#059669' : '#1e1b4b';
+  }});
+  document.getElementById('sp-rev-btn').textContent = spShown ? '🙈 Hide Answers' : '👁️ Answers (After Collecting!)';
+}}
+
+/* Slide 9: Question -> Answer Connection Matcher */
 let selQ = null;
 function pickQ(b) {{
   if (b.classList.contains('ok')) return;
