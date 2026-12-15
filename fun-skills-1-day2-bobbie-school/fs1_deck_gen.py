@@ -19,6 +19,9 @@ def build_html():
     hello_uri = to_data_uri(ASSETS / "hello_song.mp4", "video/mp4")
     skit_uri = to_data_uri(ASSETS / "thats_my_bag.mp4", "video/mp4")
     gb_uri = to_data_uri(ASSETS / "goodbye_chant.mp3", "audio/mpeg")
+    t2_uri = to_data_uri(ASSETS / "track2_classroom.mp3", "audio/mpeg")
+    t2_blank_uri = to_data_uri(ASSETS / "track2_blank.jpg", "image/jpeg")
+    t2_ans_uri = to_data_uri(ASSETS / "track2_answers.jpg", "image/jpeg")
 
     ak_ex1_uri = to_data_uri(BOB_DIR / "bobbie_ak_ex1.png", "image/png")
     ex3_tiles_uri = to_data_uri(BOB_DIR / "bobbie_p2_ex3_tiles.png", "image/png")
@@ -27,8 +30,8 @@ def build_html():
     fc_uris = {slug: to_data_uri(FC_DIR / f"{slug}.jpg", "image/jpeg") for slug, _ in SCHOOL_CARDS}
 
     p1_html = build_fs1_slides_p1(hello_uri, ak_ex1_uri, ex3_tiles_uri, bob_wav_uri)
-    p2_html = build_fs1_slides_p2(fc_uris, skit_uri)
-    js_code = build_fs1_js(fc_uris, gb_uri)
+    p2_html = build_fs1_slides_p2(fc_uris, skit_uri, t2_blank_uri, t2_ans_uri)
+    js_code = build_fs1_js(fc_uris, gb_uri, t2_uri)
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -43,7 +46,7 @@ def build_html():
   <header class="topbar">
     <div class="top-l">
       <button onclick="goTo(0)" class="step-pill fd">🏠 Plan</button>
-      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 12</span>
+      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 14</span>
       <span id="top-title" class="top-title fd">Today's 2-Hour Plan</span>
     </div>
     <div class="top-r">

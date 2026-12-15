@@ -35,11 +35,12 @@ def build_fs1_slides_p1(hello_mp4_uri: str, ak_ex1_uri: str, ex3_tiles_uri: str,
         _sq_tile(6, "🔤", "6. ABC Phonics", "8m", "#4f46e5"),
     ])
     h2_tiles = "".join([
-        _sq_tile(7, "🎒", "7. School Cards", "10m", "#0284c7"),
-        _sq_tile(8, "🧩", "8. Missing Letters", "12m", "#ec4899"),
-        _sq_tile(9, "🎬", "9. Greeting Video", "10m", "#f59e0b"),
-        _sq_tile(10, "🎭", "10. 10 Pairs Show!", "18m", "#4f46e5"),
-        _sq_tile(11, "👋", "11. Goodbye Song", "5m", "#e11d48"),
+        _sq_tile(7, "🎒", "7. School Cards", "8m", "#0284c7"),
+        _sq_tile(8, "🧩", "8. 30-Word Game", "12m", "#ec4899"),
+        _sq_tile(9, "🎧", "9. Track 2 Listen", "13m", "#10b981"),
+        _sq_tile(11, "🎬", "10. Greeting Video", "8m", "#f59e0b"),
+        _sq_tile(12, "🎭", "11. 10 Pairs Show!", "14m", "#4f46e5"),
+        _sq_tile(13, "👋", "12. Goodbye Song", "5m", "#e11d48"),
     ])
 
     sky_btns = "".join(
@@ -197,7 +198,7 @@ def build_fs1_slides_p1(hello_mp4_uri: str, ak_ex1_uri: str, ex3_tiles_uri: str,
             <span style="font-size:14px;font-weight:800;color:#0f172a;">2. How many eyes has Bobbie got?</span>
             <span class="rev-txt fd" style="font-size:21px;font-weight:900;color:#db2777;">👆 Tap to reveal</span>
           </button>
-          <button class="card rev-btn" data-grp="ex2" data-ans="✅ waving (or smiling / looking)" onclick="revItem(this)" style="align-items:flex-start;text-align:left;border-color:#f59e0b;padding:9px 12px;">
+          <button class="card rev-btn" data-grp="ex2" data-ans="✅ waving / saying hi / saying hello" onclick="revItem(this)" style="align-items:flex-start;text-align:left;border-color:#f59e0b;padding:9px 12px;">
             <span style="font-size:14px;font-weight:800;color:#0f172a;">3. What's Bobbie doing?</span>
             <span class="rev-txt fd" style="font-size:21px;font-weight:900;color:#d97706;">👆 Tap to reveal</span>
           </button>

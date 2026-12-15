@@ -49,8 +49,8 @@ def build_pptx():
         add_txt(s, x + 0.42, y + 1.12, 1.00, 0.36, m, 12, WHITE, True, PP_ALIGN.CENTER)
     add_rect(s, 6.78, 1.15, 6.20, 4.35, EMERALD_LT, EMERALD, 2.2)
     add_txt(s, 6.98, 1.24, 5.80, 0.40, "HOUR 2 (55 min) · School Flashcards & Pair Skit!", 15, EMERALD)
-    h2 = [("6. School Cards", "10m", SKY), ("7. Missing Letters", "12m", PINK), ("8. Greeting Video", "10m", AMBER),
-          ("9. 10 Pairs Show!", "18m", INDIGO), ("10. Goodbye Song", "5m", RED)]
+    h2 = [("6. School Cards", "8m", SKY), ("7. 30-Word Game", "12m", PINK), ("8. Track 2 Listen", "13m", EMERALD),
+          ("9. Greeting Video", "8m", AMBER), ("10. 10 Pairs Show!", "14m", INDIGO), ("11. Goodbye Song", "5m", RED)]
     for i, (lbl, m, c) in enumerate(h2):
         col_i, row_i = i % 3, i // 3
         x, y = 6.98 + col_i * 1.97, 1.74 + row_i * 1.78
@@ -123,14 +123,14 @@ def build_pptx():
         ("Example: What colour are Bobbie's arms?", "brown", SLATE),
         ("1. What colours are on Bobbie's body?", "green  and  pink", EMERALD),
         ("2. How many eyes has Bobbie got?", "3  /  three", PINK),
-        ("3. What's Bobbie doing?", "waving  (or smiling)", AMBER),
+        ("3. What's Bobbie doing?", "waving / saying hi / saying hello", AMBER),
     ]
     for i, (q, a, col) in enumerate(ex2):
         y = 1.84 + i * 1.18
         add_rect(s, 7.64, y, 5.16, 1.05, WHITE, col, 2.0)
         add_txt(s, 7.78, y + 0.05, 4.90, 0.44, q, 13.5, DARK)
-        add_txt(s, 7.78, y + 0.48, 4.90, 0.48, "->  " + a, 19, col)
-    add_img_fit(s, BOB_DIR / "bobbie_waving.png", 11.45, 5.65, 1.38, 1.38)
+        add_txt(s, 7.78, y + 0.48, 4.90, 0.48, "->  " + a, 16.5 if len(a) > 20 else 19, col)
+    add_img_fit(s, BOB_DIR / "bobbie_waving.png", 5.85, 5.72, 1.25, 1.25)
     set_notes(s, 3)
 
     # SLIDE 5: MEET BOBBIE REVIEW — PAGE 2 (EX. 3 FILL BLANKS + EX. 4)
@@ -186,7 +186,7 @@ def build_pptx():
     build_pptx_p2(prs, blank, play_ico)
     out = BASE_DIR / "Class_III_C_Day2_Bobbie_Spelling_School.pptx"
     prs.save(str(out))
-    print(f"Created {out.name} ({out.stat().st_size:,} B, 12 slides)")
+    print(f"Created {out.name} ({out.stat().st_size:,} B, {len(prs.slides)} slides)")
 
 
 if __name__ == "__main__":
