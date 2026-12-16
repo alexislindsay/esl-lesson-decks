@@ -183,16 +183,16 @@ def build_day2_slides_p2(skit_vid_uri: str) -> str:
           <button id="wt1" class="tab-btn on" style="padding:6px 14px;font-size:14px;" onclick="setWsTab(1)">2️⃣ Part 2: Read &amp; Match</button>
           <button id="wt2" class="tab-btn" style="padding:6px 14px;font-size:14px;" onclick="setWsTab(2)">3️⃣ Part 3: Read &amp; Write</button>
         </div>
-        <span id="m-status" class="fd" style="font-weight:800;font-size:14.5px;color:#334155;">👆 Tap a reading card left → matching starter right!</span>
+        <span id="m-status" class="fd" style="font-weight:800;font-size:14.5px;color:#334155;">👆 Tap a starter on the left → then tap a matching word on the right!</span>
         <button onclick="resetMatch()" class="fd" style="background:#e2e8f0;font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:9px;">↺ Reset</button>
       </div>
-      <div id="wp1" style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;flex:1;min-height:0;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">{ws_p1_html}</div>
+      <div id="wp1" style="display:grid;grid-template-columns:1fr 1.35fr;gap:12px;flex:1;min-height:0;">
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <button onclick="pickRight('a')" class="card" style="flex:1;background:#d1fae5;border-color:#10b981;"><span style="font-size:11px;font-weight:900;color:#047857;">☝️ 1 CONSONANT</span><span class="fd" style="font-size:21px;font-weight:800;color:#064e3b;">This is a</span></button>
-          <button onclick="pickRight('an')" class="card" style="flex:1;background:#fce7f3;border-color:#ec4899;"><span style="font-size:11px;font-weight:900;color:#be185d;">☝️ 1 VOWEL (a,e,i,o,u)</span><span class="fd" style="font-size:21px;font-weight:800;color:#831843;">This is an</span></button>
-          <button onclick="pickRight('these')" class="card" style="flex:1;background:#e0f2fe;border-color:#0284c7;"><span style="font-size:11px;font-weight:900;color:#0369a1;">🖐️ 2+ PLURAL</span><span class="fd" style="font-size:21px;font-weight:800;color:#0c4a6e;">These are</span></button>
+          <button id="st-a" onclick="pickStarter('a',this)" class="card m-start" style="flex:1;background:#d1fae5;border-color:#10b981;"><span style="font-size:11px;font-weight:900;color:#047857;">☝️ 1 CONSONANT</span><span class="fd" style="font-size:22px;font-weight:800;color:#064e3b;">This is a</span></button>
+          <button id="st-an" onclick="pickStarter('an',this)" class="card m-start" style="flex:1;background:#fce7f3;border-color:#ec4899;"><span style="font-size:11px;font-weight:900;color:#be185d;">☝️ 1 VOWEL (a,e,i,o,u)</span><span class="fd" style="font-size:22px;font-weight:800;color:#831843;">This is an</span></button>
+          <button id="st-these" onclick="pickStarter('these',this)" class="card m-start" style="flex:1;background:#e0f2fe;border-color:#0284c7;"><span style="font-size:11px;font-weight:900;color:#0369a1;">🖐️ 2+ PLURAL</span><span class="fd" style="font-size:22px;font-weight:800;color:#0c4a6e;">These are</span></button>
         </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">{ws_p1_html}</div>
       </div>
       <div id="wp2" style="display:none;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-height:0;">{ws_p2_html}</div>
     </section>

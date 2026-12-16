@@ -218,13 +218,34 @@ function togglePrep() { const b = document.getElementById('prep-btn'); if (prepI
 function resetPrep() { clearInterval(prepIv); prepIv = null; prepS = 600; document.getElementById('prep-disp').textContent = '10:00'; document.getElementById('prep-btn').textContent = 'Start'; }
 function starGroup(b, n) { const on = b.dataset.on === '1'; b.dataset.on = on ? '0' : '1'; b.style.background = on ? '#fff' : '#fde68a'; b.style.borderColor = on ? '#cbd5e1' : '#d97706'; b.textContent = on ? `Group ${n}` : `⭐ Group ${n}`; if (!on) playDing(); }
 function setWsTab(n) { document.getElementById('wp1').style.display = n===1?'grid':'none'; document.getElementById('wp2').style.display = n===2?'grid':'none'; [1,2].forEach(i => document.getElementById(`wt${i}`).classList.toggle('on', i===n)); }
-function pickLeft(b) { if (b.classList.contains('ok')) return; document.querySelectorAll('.m-left').forEach(x => x.classList.remove('sel')); selL = b; b.classList.add('sel'); document.getElementById('m-status').textContent = '👉 Now tap the matching starter right!'; }
-function pickRight(k) {
-  const st = document.getElementById('m-status'); if (!selL) { st.textContent = '👈 Tap a reading card on the left first!'; return; }
-  if (selL.dataset.pair === k) { selL.classList.remove('sel'); selL.classList.add('ok'); selL.innerHTML += ' ✅'; st.textContent = '✅ Correct!'; selL = null; playDing(); }
-  else st.textContent = '❌ Check 1 vs 2+ or vowel (a,e,i,o,u)!';
+let selStarter = null;
+function pickStarter(k, btn) {
+  document.querySelectorAll('.m-start').forEach(x => x.style.outline = 'none');
+  selStarter = k; btn.style.outline = '4px solid #4f46e5';
+  const st = document.getElementById('m-status');
+  if (selL) { checkMatch(selStarter, selL); return; }
+  st.textContent = '👉 Now tap a matching word on the right!';
 }
-function resetMatch() { selL = null; document.querySelectorAll('.m-left').forEach(b => { b.classList.remove('ok','sel'); b.innerHTML = b.innerHTML.replace(' ✅',''); }); document.querySelectorAll('#wp2 button').forEach(b => { b.dataset.on = '0'; b.style.background = '#fff'; const s = b.querySelector('.w2a'); s.textContent = '👆 Tap Answer'; s.style.background = '#0284c7'; }); }
+function pickLeft(b) {
+  if (b.classList.contains('ok')) return;
+  if (selStarter) { checkMatch(selStarter, b); return; }
+  document.querySelectorAll('.m-left').forEach(x => x.classList.remove('sel'));
+  selL = b; b.classList.add('sel');
+  document.getElementById('m-status').textContent = '👈 Now tap its starter on the left!';
+}
+function checkMatch(k, nounBtn) {
+  const st = document.getElementById('m-status');
+  const pref = k === 'a' ? 'This is a' : (k === 'an' ? 'This is an' : 'These are');
+  if (nounBtn.dataset.pair === k) {
+    if (!nounBtn.dataset.orig) nounBtn.dataset.orig = nounBtn.innerHTML;
+    nounBtn.classList.remove('sel'); nounBtn.classList.add('ok');
+    nounBtn.innerHTML = `<span class="fd" style="font-size:15px;color:#065f46;">✅ ${pref} ${nounBtn.textContent.replace(/^\d+\.\s*/, '')}</span>`;
+    st.textContent = '✅ Correct!'; selL = null; playDing();
+  } else {
+    st.textContent = '❌ Check 1 vs 2+ or vowel (a,e,i,o,u)!';
+  }
+}
+function resetMatch() { selL = null; selStarter = null; document.querySelectorAll('.m-start').forEach(x => x.style.outline = 'none'); document.querySelectorAll('.m-left').forEach(b => { b.classList.remove('ok','sel'); if (b.dataset.orig) b.innerHTML = b.dataset.orig; }); document.querySelectorAll('#wp2 button').forEach(b => { b.dataset.on = '0'; b.style.background = '#fff'; const s = b.querySelector('.w2a'); if (s) { s.textContent = '👆 Tap Answer'; s.style.background = '#0284c7'; } }); }
 function revWs2(b) { const on = b.dataset.on === '1'; b.dataset.on = on ? '0' : '1'; const s = b.querySelector('.w2a'); s.textContent = on ? '👆 Tap Answer' : `✅ ${b.dataset.ans}`; s.style.background = on ? '#0284c7' : '#10b981'; b.style.background = on ? '#fff' : '#ecfdf5'; playDing(); }
 
 window.onload = () => { initSongs(); updateView(); updTimer(); loadBuilderQ(); };
