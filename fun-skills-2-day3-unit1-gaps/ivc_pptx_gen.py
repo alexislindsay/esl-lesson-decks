@@ -142,7 +142,7 @@ def build_pptx():
     add_header(s, "Listening (Track 2): Match the 4 School Bags! (Notebooks!)", "9 min · Track 2", EMERALD)
     add_rect(s, 0.35, 1.16, 8.65, 5.96, WHITE, EMERALD, 2.6)
     add_img_fit(s, ASSETS / "p6_bags_numbered.png", 0.48, 1.28, 8.39, 5.72)
-    add_img_fit(s, ASSETS / "notebook_write.gif", 7.18, 5.64, 1.70, 1.32)
+    add_img_fit(s, ASSETS / "notebook_write.gif", 9.05, 0.27, 1.05, 0.72)
     add_rect(s, 9.20, 1.16, 3.78, 5.96, NAVY, AMBER, 2.8)
     add_txt(s, 9.34, 1.28, 3.50, 1.75, "IN YOUR NOTEBOOK:\nWrite Bag Number + Name!\n\nBag 3 = Eva (Example)\nBag 1 = _____   Bag 2 = _____\nBag 4 = _____", 16, WHITE, True, PP_ALIGN.CENTER)
     s.shapes.add_movie(str(ASSETS / "track2_bags.mp3"), Inches(10.35), Inches(3.26), Inches(1.48), Inches(1.48), poster_frame_image=play_ico, mime_type="audio/mpeg")

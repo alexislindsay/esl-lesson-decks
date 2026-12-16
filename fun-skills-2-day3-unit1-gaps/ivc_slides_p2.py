@@ -73,17 +73,17 @@ def build_ivc_slides_p2(bags_uri: str, nb_gif_uri: str) -> str:
     <section class="slide" data-step="5B. Listening (Track 2): Match the 4 Bags!" data-target="9 min · Notebooks Only!">
       <div class="banner" style="background:#ecfdf5;border-color:#10b981;padding:5px 12px;">
         <div>
-          <h2 class="fd" style="font-size:20px;color:#065f46;">🎧 Listen &amp; Write in Your Notebook: Bag Number + Name!</h2>
+          <h2 class="fd" style="font-size:19.5px;color:#065f46;">🎧 Listen &amp; Write in Your Notebook: Bag Number + Name!</h2>
           <p style="font-size:12px;font-weight:800;color:#047857;">Example: <b>Bag 3 = Eva</b> · Listen for the colour &amp; spelling!</p>
         </div>
+        <img src="{nb_gif_uri}" alt="Open notebook and write" style="height:52px;border-radius:8px;border:2px solid #4f46e5;"/>
         <div style="display:flex;gap:6px;">
           <button onclick="revAllBags()" class="fd" style="background:#059669;color:#fff;font-weight:900;font-size:12.5px;padding:5px 11px;border-radius:9px;">👁️ Reveal All</button>
           <button onclick="resetBags()" class="fd" style="background:#fff;border:2px solid #10b981;color:#065f46;font-weight:900;font-size:12.5px;padding:5px 10px;border-radius:9px;">↺ Reset</button>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:10px;flex:1;min-height:0;">
-        <div class="card" style="border-color:#10b981;padding:6px;position:relative;">
-          <img src="{nb_gif_uri}" alt="Open notebook and write" style="position:absolute;right:8px;bottom:8px;width:128px;border-radius:10px;border:2.5px solid #4f46e5;box-shadow:0 3px 8px rgba(30,27,75,.2);"/>
+        <div class="card" style="border-color:#10b981;padding:6px;">
           <img src="{bags_uri}" alt="4 numbered school bags" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;"/>
         </div>
         <div class="card" style="background:#ecfdf5;border-color:#10b981;align-items:stretch;justify-content:space-between;gap:6px;padding:9px;">
