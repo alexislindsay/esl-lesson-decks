@@ -80,7 +80,7 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
   <header class="topbar">
     <div class="top-l">
       <button onclick="goTo(0)" class="step-pill fd">⛄ Plan</button>
-      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 7</span>
+      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 8</span>
       <span id="top-title" class="fd" style="font-weight:900;font-size:15px;color:#1e1b4b;">Sammy the Rainbow Snowman!</span>
     </div>
     <div class="top-r">
@@ -174,8 +174,28 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
         </div>
       </section>
 
-      <!-- SLIDE 7: SHOW & GOODBYE SONG -->
-      <section class="slide" data-step="7. Show Your Snowman &amp; Goodbye!" data-target="3 min · Wrap-Up">
+      <!-- SLIDE 7: CALM CRAFT PART 2 — DRAW YOURSELF IN WINTER CLOTHES! -->
+      <section class="slide" data-step="7. Craft Part 2: Draw YOURSELF!" data-target="15 min · Self-Portrait!">
+        <div class="banner" style="background:#fdf2f8;border-color:#db2777;">
+          <h2 class="fd" style="font-size:20px;color:#9d174d;">😊 Now Draw YOURSELF in Winter Clothes! (Pick ANY Colours!)</h2>
+          <span class="fd" style="background:#db2777;color:#fff;font-weight:900;font-size:13.5px;padding:4px 12px;border-radius:9px;">Flip Paper Over!</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:12px;flex:1;min-height:0;">
+          <div class="card" style="background:#fdf2f8;border-color:#db2777;justify-content:space-between;padding:14px;gap:8px;">
+            <div class="fd" style="font-size:22px;font-weight:900;color:#1e1b4b;text-align:left;line-height:1.6;">1️⃣ Draw <b>YOUR face, hair &amp; nose</b>! 😊<br/>2️⃣ Draw a <b>HAT &amp; SCARF</b>! 🧶🧣<br/>3️⃣ Draw <b>MITTENS &amp; BUTTONS</b>! 🧤🔘<br/>4️⃣ Colour with <b>YOUR favourite colours</b>! 🌈</div>
+            <img src="{gif_uri}" alt="Draw on paper" style="width:185px;border-radius:12px;border:3px solid #4f46e5;"/>
+          </div>
+          <div class="card" style="border-color:#4f46e5;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:10px;">
+            <div class="card" style="border-color:#dc2626;padding:6px;"><img src="{img_uris['IMG_HAT']}" style="max-height:105px;object-fit:contain;"/><b class="fd" style="color:#dc2626;">HAT</b></div>
+            <div class="card" style="border-color:#16a34a;padding:6px;"><img src="{img_uris['IMG_MITTENS']}" style="max-height:105px;object-fit:contain;"/><b class="fd" style="color:#16a34a;">MITTENS</b></div>
+            <div class="card" style="border-color:#7c3aed;padding:6px;"><img src="{img_uris['IMG_BUTTONS']}" style="max-height:105px;object-fit:contain;"/><b class="fd" style="color:#7c3aed;">BUTTONS</b></div>
+            <div class="card" style="border-color:#ea580c;padding:6px;"><img src="{img_uris['IMG_NOSE']}" style="max-height:105px;object-fit:contain;"/><b class="fd" style="color:#ea580c;">NOSE</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: SHOW & GOODBYE SONG -->
+      <section class="slide" data-step="8. Show Your Drawings &amp; Goodbye!" data-target="3 min · Wrap-Up">
         <div class="card" style="flex:1;background:#fdf2f8;border-color:#db2777;gap:12px;">
           <div style="font-size:56px;">⛄🌈🎉</div>
           <div class="fd" style="font-size:34px;font-weight:900;color:#9d174d;">Hold Up Your Rainbow Snowman!<br/>"I like colours!"</div>

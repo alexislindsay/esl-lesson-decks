@@ -66,8 +66,9 @@ TEACHER_NOTES = [
     "SLIDE 3 (12 Giant Spotlight Flashcards, 10 min): Tap any card -> pops up HUGE -> elicit the word -> tap again to reveal & hear! Drill the 6 colours + 6 snowman words.",
     "SLIDE 4 (Interactive Shout-Out Story: Sammy the Rainbow Snowman!, 12 min): Just like 'GOLD!' on Monday — EVERY time a giant colour appears on Pages 1-7, the whole class YELLS the colour! Tap Next Page to transform sad white Sammy into happy Rainbow Sammy!",
     "SLIDE 5 (Active Game: Touch a Colour!, 8 min): Zero rules to explain! Tap 'Next Colour!' -> shout 'TOUCH BLUE!' -> kids touch anything blue (clothes, pencil case, desk) and FREEZE! Repeat 6-8 times!",
-    "SLIDE 6 (25-Min CALM CRAFT: Draw & Colour YOUR Rainbow Snowman!, 25 min): PEACEFUL TIME FOR YOU! Hand out paper (or notebooks) + coloured pencils. Start the 20-min timer! Kids draw Sammy + hat + scarf + nose + mittens + buttons in ANY colours they like! Walk around and ask 'What colour is your hat?'",
-    "SLIDE 7 (Show Your Snowman + Goodbye Song, 3 min): Everyone holds up their Rainbow Snowman! Play your custom Goodbye Chant Song!",
+    "SLIDE 6 (Calm Craft Part 1: Draw & Colour YOUR Rainbow Snowman!, 15 min): Hand out paper & coloured pencils. Kids draw Sammy + hat + scarf + nose + mittens + buttons in ANY colours they like!",
+    "SLIDE 7 (Calm Craft Part 2: Draw YOURSELF in Winter Clothes!, 15 min): Finished Sammy early? Flip the paper over (or use the bottom half) and draw YOURSELF wearing a colourful winter hat, scarf, mittens & buttons! Zero new words — keeps everyone calmly colouring until the bell!",
+    "SLIDE 8 (Show Your Drawings + Goodbye Song, 3 min): Everyone holds up their drawings! Play your custom Goodbye Chant Song!",
 ]
 
 

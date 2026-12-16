@@ -120,16 +120,31 @@ def build_pptx():
     add_img_fit(s, ASSETS / "notebook_write.gif", 7.90, 4.98, 3.20, 1.95)
     set_notes(s, 5)
 
-    # SLIDE 13: SHOW YOUR SNOWMAN + GOODBYE SONG MP3
+    # SLIDE 13: CALM CRAFT PART 2 — DRAW YOURSELF IN WINTER CLOTHES!
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
-    add_header(s, "Amazing Rainbow Snowmen! Goodbye Song!", "3 min · Wrap-Up", RED)
+    add_header(s, "Bonus Craft: Draw YOURSELF in Winter Clothes!", "15 min · Self-Portrait!", PINK)
+    add_rect(s, 0.35, 1.18, 6.45, 5.95, PINK_LT, PINK, 2.8)
+    add_txt(s, 0.55, 1.32, 6.05, 0.60, "DRAW YOURSELF!", 26, PINK, True, PP_ALIGN.CENTER)
+    add_txt(s, 0.65, 2.08, 5.85, 3.60, "1. Draw YOUR face, hair & nose! 😊\n2. Draw a colourful HAT & SCARF! 🧶🧣\n3. Draw MITTENS & BUTTONS! 🧤🔘\n4. Colour with YOUR favourite colours! 🌈", 22, NAVY, True, PP_ALIGN.LEFT)
+    add_rect(s, 7.02, 1.18, 5.96, 5.95, WHITE, INDIGO, 2.8)
+    add_img_fit(s, ASSETS / "fc_hat.jpg", 7.25, 1.38, 2.55, 2.15)
+    add_img_fit(s, ASSETS / "fc_mittens.jpg", 10.10, 1.38, 2.55, 2.15)
+    add_img_fit(s, ASSETS / "fc_buttons.jpg", 7.25, 3.80, 2.55, 1.85)
+    add_img_fit(s, ASSETS / "notebook_write.gif", 10.05, 3.72, 2.65, 2.05)
+    add_txt(s, 7.20, 6.05, 5.60, 0.85, "Flip your paper over & draw YOU!", 21, INDIGO, True, PP_ALIGN.CENTER)
+    set_notes(s, 6)
+
+    # SLIDE 14: SHOW YOUR DRAWINGS + GOODBYE SONG MP3
+    s = prs.slides.add_slide(blank)
+    add_bg(s, CREAM)
+    add_header(s, "Amazing Drawings! Goodbye Song!", "3 min · Wrap-Up", RED)
     add_rect(s, 0.35, 1.24, 12.63, 3.85, PINK_LT, PINK, 3.0)
-    add_txt(s, 0.65, 1.48, 12.03, 3.35, 'HOLD UP YOUR RAINBOW SNOWMAN! ⛄🌈\n\n"I like colours!"\n"My snowman has a ________ hat!"', 32, NAVY, True, PP_ALIGN.CENTER)
+    add_txt(s, 0.65, 1.48, 12.03, 3.35, 'HOLD UP YOUR DRAWINGS! ⛄🌈😊\n\n"I like colours!"\n"My hat is ________!"', 32, NAVY, True, PP_ALIGN.CENTER)
     add_rect(s, 0.35, 5.38, 12.63, 1.76, NAVY, RED, 2.8)
     add_txt(s, 0.65, 5.58, 9.40, 1.36, 'GOODBYE CHANT SONG (Your Custom Audio — TAP PLAY ICON ->)\n"1, 2, 3, let\'s go! Goodbye, goodbye... Hope to see you next time!"', 19, WHITE)
     s.shapes.add_movie(str(ASSETS / "goodbye_chant.mp3"), Inches(10.65), Inches(5.56), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="audio/mpeg")
-    set_notes(s, 6)
+    set_notes(s, 7)
 
     out = BASE_DIR / "Year2_Sammy_Rainbow_Snowman.pptx"
     prs.save(str(out))
