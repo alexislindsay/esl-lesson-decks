@@ -204,10 +204,21 @@ function resetSecret() {{ secShown = false; document.querySelectorAll('.sec-tile
 buildSecretRow('sec-row-1', 'I LIKE ICE CREAM!');
 buildSecretRow('sec-row-2', "I DON'T LIKE PEAS!");
 
-/* Slide 7: Track 2 Hotspots & Audio */
+/* Slide 7: Track 2 Gap-Fill <-> Picture Toggle, Hotspots & Audio */
+let t2PicMode = false;
+function toggleT2Mode() {{
+  t2PicMode = !t2PicMode;
+  document.getElementById('t2-gap-box').style.display = t2PicMode ? 'none' : 'flex';
+  document.getElementById('t2-pic-box').style.display = t2PicMode ? 'flex' : 'none';
+  document.getElementById('t2-mode-btn').textContent = t2PicMode ? '📝 Switch to Gap-Fill' : '🖼️ Switch to Picture';
+}}
 function revSpot(b) {{ b.textContent = b.dataset.name; b.style.background = '#d1fae5'; b.style.borderColor = '#059669'; b.style.color = '#065f46'; }}
-function revAllSpots() {{ document.querySelectorAll('.t2-spot').forEach(revSpot); }}
-function resetSpots() {{ document.querySelectorAll('.t2-spot').forEach(b => {{ b.textContent = '❓ Tap'; b.style.background = '#e2e8f0'; b.style.borderColor = '#64748b'; b.style.color = '#475569'; }}); }}
+function revGap(b) {{ b.textContent = b.dataset.name; b.style.background = '#d1fae5'; b.style.border = '2px solid #059669'; b.style.color = '#065f46'; }}
+function revAllSpots() {{ document.querySelectorAll('.t2-spot').forEach(revSpot); document.querySelectorAll('.t2-gap').forEach(revGap); }}
+function resetSpots() {{
+  document.querySelectorAll('.t2-spot').forEach(b => {{ b.textContent = '❓ Tap'; b.style.background = '#e2e8f0'; b.style.borderColor = '#64748b'; b.style.color = '#475569'; }});
+  document.querySelectorAll('.t2-gap').forEach(b => {{ b.textContent = '❓ Tap'; b.style.background = '#fef3c7'; b.style.border = '2px dashed #d97706'; b.style.color = '#b45309'; }});
+}}
 function wireAudio(src, btnId, fillId, timeId, lbl) {{
   const a = new Audio(src);
   a.addEventListener('timeupdate', () => {{

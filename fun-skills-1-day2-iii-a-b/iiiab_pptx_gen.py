@@ -150,7 +150,31 @@ def build_pptx():
             add_txt(s, 0.75, 6.50, 11.83, 0.64, foot_txt, 18, NAVY, True, PP_ALIGN.CENTER)
             set_notes(s, 5)
 
-    # SLIDE 7: UNIT 1 P. 7 TRACK 2 LISTENING — CLASSROOM SCENE (EMBEDDED MP3!)
+    # SLIDE 7A: TRACK 2 GAP-FILL (QUIET NOTEBOOK FOCUS — WRITE 1-6 + NAME!)
+    s = prs.slides.add_slide(blank)
+    add_bg(s, CREAM)
+    add_header(s, "Listening (Track 2): Listen & Write 1-6 in Your Notebook!", "10 min · Gap-Fill!", EMERALD)
+    add_rect(s, 0.35, 1.14, 12.63, 0.64, AMBER_LT, AMBER, 2.4)
+    add_txt(s, 0.55, 1.18, 12.23, 0.56, "WORD BANK:    Hugo   ·   Alice   ·   Bill   ·   Sam   ·   Sue   ·   Lucy", 20, NAVY, True, PP_ALIGN.CENTER)
+    gap_lines = [
+        "1.   ____________  is drawing on the board.",
+        "2.   ____________  is playing on the computer.",
+        "3.   ____________  is putting a book in the bookcase.",
+        "4.   ____________  is learning English on a tablet.",
+        "5.   ____________  is sitting at her desk.",
+        "6.   ____________  is standing in front of the window.",
+    ]
+    for i, line in enumerate(gap_lines):
+        y = 1.92 + i * 0.86
+        add_rect(s, 0.35, y, 10.65, 0.74, WHITE, EMERALD, 2.0)
+        add_txt(s, 0.58, y + 0.04, 10.20, 0.66, line, 21, NAVY, True, PP_ALIGN.LEFT)
+    add_rect(s, 11.18, 1.92, 1.80, 5.04, NAVY, AMBER, 2.6)
+    add_txt(s, 11.24, 2.08, 1.68, 1.15, "PLAY\nTRACK 2!", 16, WHITE, True, PP_ALIGN.CENTER)
+    s.shapes.add_movie(str(ASSETS / "track2_classroom.mp3"), Inches(11.38), Inches(3.55), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="audio/mpeg")
+    add_txt(s, 11.24, 5.20, 1.68, 1.50, "Next:\nClassroom\nPicture!", 14, AMBER_LT, True, PP_ALIGN.CENTER)
+    set_notes(s, 6)
+
+    # SLIDE 7B: UNIT 1 P. 7 TRACK 2 LISTENING — CLASSROOM SCENE (EMBEDDED MP3!)
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
     add_header(s, "Listening (Track 2): Who Is Who in the Classroom?", "10 min · Track 2", EMERALD)

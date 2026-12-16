@@ -83,6 +83,20 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_
         f'<div class="fd" style="background:#fff;border:2.5px solid #0284c7;border-radius:10px;padding:6px 10px;font-size:15px;font-weight:900;text-align:left;"><span style="color:#0284c7;">{nm}</span> — {act}</div>'
         for nm, act in [("1. Hugo", "drawing on the board"), ("2. Alice", "playing on the computer"), ("3. Bill", "putting a book in bookcase"), ("4. Sam", "learning on a tablet"), ("5. Sue", "sitting at her desk"), ("6. Lucy", "in front of the window")]
     )
+    t2_gaps = "".join(
+        f'<div class="fd" style="display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #10b981;border-radius:11px;padding:5px 12px;font-size:18.5px;font-weight:900;color:#1e1b4b;">'
+        f'<span style="color:#059669;">{num}</span>'
+        f'<button class="t2-gap fd" data-name="{nm}" onclick="revGap(this)" style="min-width:96px;background:#fef3c7;border:2px dashed #d97706;color:#b45309;font-weight:900;font-size:17px;padding:2px 10px;border-radius:8px;">❓ Tap</button>'
+        f'<span>{rest}</span></div>'
+        for num, nm, rest in [
+            ("1.", "Hugo", "is drawing on the <u>board</u>."),
+            ("2.", "Alice", "is playing on the <u>computer</u>."),
+            ("3.", "Bill", "is putting a book in the <u>bookcase</u>."),
+            ("4.", "Sam", "is learning English on a <u>tablet</u>."),
+            ("5.", "Sue", "is sitting at her <u>desk</u>."),
+            ("6.", "Lucy", "is standing in front of the <u>window</u>."),
+        ]
+    )
 
     return f"""
     <!-- SLIDE 1: 55-MIN PLAN + HELLO MP4 -->
@@ -189,16 +203,21 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_
       </div>
     </section>
 
-    <!-- SLIDE 7: UNIT 1 P. 7 TRACK 2 LISTENING (6 HOTSPOTS + OFFLINE MP3!) -->
-    <section class="slide" data-step="4A. Track 2 Listening: Classroom!" data-target="10 min · Track 2">
+    <!-- SLIDE 7: UNIT 1 P. 7 TRACK 2 LISTENING (GAP-FILL <-> PICTURE TOGGLE + OFFLINE MP3!) -->
+    <section class="slide" data-step="4A. Track 2 Listening: Gap-Fill &amp; Picture!" data-target="10 min · Track 2">
       <div class="banner" style="background:#ecfdf5;border-color:#10b981;padding:5px 12px;">
-        <h2 class="fd" style="font-size:19.5px;color:#065f46;">🎧 Listen to Track 2 &amp; Point! (Hugo · Alice · Bill · Sam · Sue · Lucy)</h2>
+        <h2 class="fd" style="font-size:19px;color:#065f46;">🎧 Track 2: Listen &amp; Write 1–6 in Your Notebook!</h2>
         <div style="display:flex;gap:6px;">
+          <button id="t2-mode-btn" onclick="toggleT2Mode()" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:12.5px;padding:5px 12px;border-radius:9px;">🖼️ Switch to Picture</button>
           <button onclick="revAllSpots()" class="fd" style="background:#10b981;color:#fff;font-weight:900;font-size:12.5px;padding:5px 11px;border-radius:9px;">👁️ Reveal All</button>
           <button onclick="resetSpots()" class="fd" style="background:#fff;border:2px solid #10b981;color:#065f46;font-weight:900;font-size:12.5px;padding:5px 10px;border-radius:9px;">↺ Reset</button>
         </div>
       </div>
-      <div class="card" style="flex:1;border-color:#10b981;padding:6px;overflow:hidden;">
+      <div id="t2-gap-box" class="card" style="flex:1;background:#ecfdf5;border-color:#10b981;align-items:stretch;justify-content:space-between;padding:8px 12px;gap:5px;">
+        <div class="fd" style="background:#fef3c7;border:2.5px solid #f59e0b;border-radius:10px;padding:4px 12px;font-size:16.5px;font-weight:900;color:#78350f;text-align:center;">WORD BANK: &nbsp; Hugo &nbsp;·&nbsp; Alice &nbsp;·&nbsp; Bill &nbsp;·&nbsp; Sam &nbsp;·&nbsp; Sue &nbsp;·&nbsp; Lucy</div>
+        {t2_gaps}
+      </div>
+      <div id="t2-pic-box" class="card" style="display:none;flex:1;border-color:#10b981;padding:6px;overflow:hidden;">
         <div style="position:relative;height:100%;aspect-ratio:790/405;max-width:100%;margin:0 auto;">
           <img src="{t2_blank_uri}" alt="Track 2 Classroom Scene" style="width:100%;height:100%;object-fit:contain;border-radius:10px;display:block;"/>
           {spots_html}
