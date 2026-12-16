@@ -3,7 +3,7 @@
 from ivc_data import ABC_LIST, QA_PAIRS, SPELL_PART1, SPELL_PART2
 
 
-def build_ivc_slides_p2(bags_uri: str) -> str:
+def build_ivc_slides_p2(bags_uri: str, nb_gif_uri: str) -> str:
     # Slide 6: 26 ABC tiles + 2 legend tiles = 7x4 grid
     abc_tiles = []
     for ltr, ph, is_v in ABC_LIST:
@@ -82,7 +82,8 @@ def build_ivc_slides_p2(bags_uri: str) -> str:
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:10px;flex:1;min-height:0;">
-        <div class="card" style="border-color:#10b981;padding:6px;">
+        <div class="card" style="border-color:#10b981;padding:6px;position:relative;">
+          <img src="{nb_gif_uri}" alt="Open notebook and write" style="position:absolute;right:8px;bottom:8px;width:128px;border-radius:10px;border:2.5px solid #4f46e5;box-shadow:0 3px 8px rgba(30,27,75,.2);"/>
           <img src="{bags_uri}" alt="4 numbered school bags" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;"/>
         </div>
         <div class="card" style="background:#ecfdf5;border-color:#10b981;align-items:stretch;justify-content:space-between;gap:6px;padding:9px;">
@@ -102,9 +103,12 @@ def build_ivc_slides_p2(bags_uri: str) -> str:
     <!-- SLIDE 8: UNIT 1 SPELLING & MISSING-LETTERS CHECK-UP (ALL 15 WORDS — COLLECT PAPER!) -->
     <section class="slide" data-step="5C. Unit 1 Spelling Check-Up (15 Words!)" data-target="8 min · Collect Paper!">
       <div class="banner" style="background:#fef3c7;border-color:#f59e0b;padding:5px 12px;">
-        <div>
-          <h2 class="fd" style="font-size:19.5px;color:#78350f;">✏️ Unit 1 Spelling Check-Up! Write Your NAME on Notebook Paper!</h2>
-          <p style="font-size:12px;font-weight:800;color:#b45309;">Part 1: Listen &amp; write 7 words · Part 2: Fill in missing letters (8 words) → Hand in to teacher!</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="{nb_gif_uri}" alt="Open notebook and write" style="height:50px;border-radius:8px;border:2px solid #4f46e5;"/>
+          <div>
+            <h2 class="fd" style="font-size:19px;color:#78350f;">✏️ Unit 1 Spelling Check-Up! Write Your NAME on Paper!</h2>
+            <p style="font-size:12px;font-weight:800;color:#b45309;">Part 1: Listen &amp; write 7 words · Part 2: Missing letters (8 words) → Hand in!</p>
+          </div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;">
           <button id="sp-rev-btn" onclick="toggleSpellAns()" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:12px;padding:5px 10px;border-radius:8px;">👁️ Answers (After Collecting!)</button>

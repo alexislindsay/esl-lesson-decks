@@ -19,10 +19,11 @@ def build_html():
     t2_uri = to_data_uri(ASSETS / "track2_bags.mp3", "audio/mpeg")
     gb_uri = to_data_uri(ASSETS / "goodbye_chant.mp3", "audio/mpeg")
     bags_uri = to_data_uri(ASSETS / "p6_bags_numbered.png", "image/png")
+    nb_gif_uri = to_data_uri(ASSETS / "notebook_write.gif", "image/gif")
     fc_uris = {slug: to_data_uri(FC_DIR / f"{slug}.jpg", "image/jpeg") for slug, _, _ in VOCAB_CARDS}
 
     p1_html = build_ivc_slides_p1(hello_uri, fc_uris)
-    p2_html = build_ivc_slides_p2(bags_uri)
+    p2_html = build_ivc_slides_p2(bags_uri, nb_gif_uri)
     js_code = build_ivc_js(fc_uris, t2_uri, gb_uri)
 
     html = f"""<!DOCTYPE html>

@@ -142,6 +142,7 @@ def build_pptx():
     add_header(s, "Listening (Track 2): Match the 4 School Bags! (Notebooks!)", "9 min · Track 2", EMERALD)
     add_rect(s, 0.35, 1.16, 8.65, 5.96, WHITE, EMERALD, 2.6)
     add_img_fit(s, ASSETS / "p6_bags_numbered.png", 0.48, 1.28, 8.39, 5.72)
+    add_img_fit(s, ASSETS / "notebook_write.gif", 7.18, 5.64, 1.70, 1.32)
     add_rect(s, 9.20, 1.16, 3.78, 5.96, NAVY, AMBER, 2.8)
     add_txt(s, 9.34, 1.28, 3.50, 1.75, "IN YOUR NOTEBOOK:\nWrite Bag Number + Name!\n\nBag 3 = Eva (Example)\nBag 1 = _____   Bag 2 = _____\nBag 4 = _____", 16, WHITE, True, PP_ALIGN.CENTER)
     s.shapes.add_movie(str(ASSETS / "track2_bags.mp3"), Inches(10.35), Inches(3.26), Inches(1.48), Inches(1.48), poster_frame_image=play_ico, mime_type="audio/mpeg")
@@ -168,7 +169,8 @@ def build_pptx():
         add_rect(s, 7.03, y, 5.75, 0.49, WHITE, AMBER, 1.8)
         add_txt(s, 7.20, y + 0.02, 5.40, 0.44, f"{num}    {clue}", 18, NAVY, True, PP_ALIGN.LEFT)
     add_rect(s, 0.35, 6.62, 12.63, 0.58, EMERALD_LT, EMERALD, 2.2)
-    add_txt(s, 0.55, 6.65, 12.23, 0.52, "Write your NAME at the top of your paper -> Hand it in to your teacher when finished!", 17, NAVY, True, PP_ALIGN.CENTER)
+    add_txt(s, 0.55, 6.65, 10.60, 0.52, "Write your NAME at the top of your paper -> Hand it in to your teacher when finished!", 17, NAVY, True, PP_ALIGN.CENTER)
+    add_img_fit(s, ASSETS / "notebook_write.gif", 11.40, 6.42, 1.45, 0.92)
     set_notes(s, 7)
 
     # SLIDE 9: QUESTION -> ANSWER CONNECTION BOARD!
