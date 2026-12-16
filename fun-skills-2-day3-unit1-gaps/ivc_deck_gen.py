@@ -62,6 +62,15 @@ def build_html():
   </div>
 </div>
 
+<div id="fc-modal" class="modal-bg" onclick="if(event.target===this)closeFC()">
+  <div class="modal-card" onclick="tapFCModal()" style="max-width:780px;width:90%;min-height:76vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;position:relative;border-color:#0284c7;">
+    <button onclick="event.stopPropagation();closeFC()" class="fd" style="position:absolute;top:14px;right:14px;background:#e11d48;color:#fff;font-weight:900;font-size:15px;padding:6px 14px;border-radius:10px;">✕ Back</button>
+    <img id="fc-big-img" src="" alt="" style="max-width:92%;max-height:52vh;object-fit:contain;border-radius:16px;"/>
+    <div id="fc-big-lbl" class="fd" style="font-size:48px;font-weight:900;color:#059669;min-height:60px;text-align:center;"></div>
+    <div id="fc-big-hint" class="fd" style="font-size:16px;font-weight:900;color:#4f46e5;background:#eef2ff;padding:5px 16px;border-radius:999px;">👆 Tap card to reveal word!</div>
+  </div>
+</div>
+
 <div id="notes-modal" class="modal-bg" onclick="if(event.target===this)closeNotes()">
   <div class="modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">

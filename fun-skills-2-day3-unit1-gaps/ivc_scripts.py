@@ -32,7 +32,7 @@ function stepSlide(d) {{ goTo(cur + d); }}
 document.addEventListener('keydown', e => {{
   if (e.key === 'ArrowRight' || e.key === 'PageDown') stepSlide(1);
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') stepSlide(-1);
-  if (e.key === 'Escape') closeNotes();
+  if (e.key === 'Escape') {{ closeNotes(); closeFC(); }}
 }});
 function openNotes() {{ document.getElementById('notes-modal').classList.add('open'); }}
 function closeNotes() {{ document.getElementById('notes-modal').classList.remove('open'); }}
@@ -84,8 +84,29 @@ function resetSp() {{ tSp.reset(); }}
 function togglePQA() {{ tPQA.toggle(); }}
 function resetPQA() {{ tPQA.reset(); }}
 
-/* Slide 4: 12 3D-Flip Flashcards */
-function flipCard(b) {{ b.classList.toggle('flipped'); }}
+/* Slide 4: 12 Flashcards — Giant Full-Screen Spotlight -> Tap to Reveal Word -> Tap to Close! */
+let activeFC = null, fcRevealed = false;
+function openFC(b) {{
+  activeFC = b; fcRevealed = false;
+  document.getElementById('fc-big-img').src = b.dataset.img;
+  document.getElementById('fc-big-lbl').textContent = '';
+  document.getElementById('fc-big-hint').textContent = '👆 Tap card to reveal word!';
+  document.getElementById('fc-modal').classList.add('open');
+}}
+function tapFCModal() {{
+  if (!activeFC) return;
+  if (!fcRevealed) {{
+    fcRevealed = true;
+    const lbl = activeFC.dataset.lbl;
+    document.getElementById('fc-big-lbl').textContent = lbl;
+    document.getElementById('fc-big-hint').textContent = '✅ Tap again to go back!';
+    activeFC.classList.add('flipped');
+    speakTxt(lbl);
+  }} else {{
+    closeFC();
+  }}
+}}
+function closeFC() {{ document.getElementById('fc-modal').classList.remove('open'); activeFC = null; }}
 function flipAll(st) {{ document.querySelectorAll('.flip-card').forEach(c => c.classList.toggle('flipped', st)); }}
 
 /* Slide 5: 1-Minute 5-Round Team Grammar Builder (Drag OR Tap, Purely Visual Counts!) */

@@ -55,7 +55,7 @@ def build_ivc_slides_p1(hello_mp4_uri: str, fc_uris: dict) -> str:
         else:
             badge = ""
         fc_parts.append(
-            f'<button class="flip-card" onclick="flipCard(this)"><div class="flip-inner">'
+            f'<button class="flip-card" data-lbl="{lbl}" data-img="{uri}" onclick="openFC(this)"><div class="flip-inner">'
             f'<div class="flip-face" style="{bd}"><img class="fc-img" src="{uri}" alt="{lbl}"/>{badge}</div>'
             f'<div class="flip-face flip-back"><img class="fc-img-sm" src="{uri}" alt="{lbl}"/><span class="fc-lbl fd">{lbl}</span></div>'
             f'</div></button>'
