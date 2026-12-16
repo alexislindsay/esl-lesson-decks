@@ -25,7 +25,7 @@ def _talk_svg(col: str, flip: bool = False) -> str:
     )
 
 
-def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_uri: str, nb_gif_uri: str) -> str:
+def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_uri: str, nb_gif_uri: str, nb_still_uri: str) -> str:
     tiles = "".join([
         _sq_tile(1, "👋", "1. Weather & Class Hello", "6 min", "#f59e0b"),
         _sq_tile(3, "🔍", "2. Bobbie Spelling Bank", "12 min", "#db2777"),
@@ -277,8 +277,16 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_
       <div class="banner" style="background:#ecfdf5;border-color:#059669;padding:5px 14px;">
         <h2 class="fd" style="font-size:20px;color:#065f46;">✏️ Notebook Closer: Pick 2 Words from Today's Bank!</h2>
       </div>
-      <div class="card" style="flex:1;background:#ecfdf5;border-color:#059669;"><div class="fd" style="font-size:36px;font-weight:900;color:#065f46;">😊 I like ______________________ .</div></div>
-      <div class="card" style="flex:1;background:#fef2f2;border-color:#dc2626;"><div class="fd" style="font-size:36px;font-weight:900;color:#b91c1c;">🙅 I don't like __________________ .</div></div>
+      <div style="display:grid;grid-template-columns:1fr 205px;gap:10px;flex:1;min-height:0;">
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <div class="card" style="flex:1;background:#ecfdf5;border-color:#059669;"><div class="fd" style="font-size:32px;font-weight:900;color:#065f46;">😊 I like ___________________ .</div></div>
+          <div class="card" style="flex:1;background:#fef2f2;border-color:#dc2626;"><div class="fd" style="font-size:32px;font-weight:900;color:#b91c1c;">🙅 I don't like _______________ .</div></div>
+        </div>
+        <div class="card" style="background:#ecfdf5;border-color:#059669;gap:6px;padding:8px;">
+          <img src="{nb_still_uri}" alt="Write in your notebook" style="width:100%;border-radius:10px;border:2.5px solid #059669;"/>
+          <div class="fd" style="font-size:14.5px;font-weight:900;color:#065f46;">📓 Write 2 lines<br/>in your notebook!</div>
+        </div>
+      </div>
       <div class="audio-bar">
         <span class="fd" style="font-size:14.5px;font-weight:900;color:#fde68a;">🎧 Your Goodbye Song</span>
         <button id="btn-gb" class="song-btn fd" onclick="toggleGB()">▶ Play Goodbye Song</button>

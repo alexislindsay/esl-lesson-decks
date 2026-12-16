@@ -74,12 +74,32 @@ def draw_frame(step: int) -> Image.Image:
     return im
 
 
+def draw_still_notebook(out_path: Path):
+    """Static open-notebook visual cue (zero animation) for wrap-up slide."""
+    W, H = 220, 165
+    im = Image.new("RGB", (W, H), (236, 253, 245))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([10, 8, W - 10, 32], radius=8, fill=(5, 150, 105))
+    d.text((34, 14), "WRITE IN NOTEBOOK!", fill=(255, 255, 255))
+    d.rounded_rectangle([18, 40, W - 18, H - 10], radius=10, fill=(30, 64, 175), outline=(30, 27, 75), width=3)
+    d.rounded_rectangle([26, 46, 106, H - 16], radius=4, fill=(255, 255, 255), outline=(148, 163, 184), width=2)
+    d.rounded_rectangle([114, 46, W - 26, H - 16], radius=4, fill=(255, 255, 255), outline=(148, 163, 184), width=2)
+    for ry in range(54, H - 20, 16):
+        d.ellipse([104, ry, 116, ry + 7], fill=(71, 85, 105), outline=(30, 41, 59), width=1)
+    for ly in range(66, H - 22, 20):
+        d.line([(32, ly), (100, ly)], fill=(191, 219, 254), width=2)
+        d.line([(120, ly), (W - 32, ly)], fill=(191, 219, 254), width=2)
+    d.text((124, 62), "1. I like ...", fill=(5, 150, 105))
+    d.text((124, 92), "2. I don't...", fill=(220, 38, 38))
+    im.save(out_path)
+
+
 def main():
     frames = [draw_frame(i) for i in range(12)]
     frames[0].save(OUT_GIF, save_all=True, append_images=frames[1:], duration=170, loop=0, optimize=True)
-    # Save one preview frame for visual verification
-    frames[5].save(r"C:\Users\Utente\.gemini\antigravity\brain\af50cdef-6958-4303-87b9-42f578f75d6a\scratch\gif_preview.png")
-    print(f"Created {OUT_GIF.name} ({OUT_GIF.stat().st_size:,} B, 12 frames)")
+    still_path = OUT_GIF.parent / "notebook_still.png"
+    draw_still_notebook(still_path)
+    print(f"Created {OUT_GIF.name} ({OUT_GIF.stat().st_size:,} B) & {still_path.name}")
 
 
 if __name__ == "__main__":

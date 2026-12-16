@@ -21,8 +21,9 @@ def build_html():
     t2_blank_uri = to_data_uri(ASSETS / "track2_blank.jpg", "image/jpeg")
     t2_ans_uri = to_data_uri(ASSETS / "track2_answers.jpg", "image/jpeg")
     nb_gif_uri = to_data_uri(ASSETS / "notebook_write.gif", "image/gif")
+    nb_still_uri = to_data_uri(ASSETS / "notebook_still.png", "image/png")
 
-    slides_html = build_iiiab_slides(hello_uri, rasp_uri, t2_blank_uri, t2_ans_uri, nb_gif_uri)
+    slides_html = build_iiiab_slides(hello_uri, rasp_uri, t2_blank_uri, t2_ans_uri, nb_gif_uri, nb_still_uri)
     js_code = build_iiiab_js(rasp_uri, t2_uri, gb_uri)
 
     html = f"""<!DOCTYPE html>

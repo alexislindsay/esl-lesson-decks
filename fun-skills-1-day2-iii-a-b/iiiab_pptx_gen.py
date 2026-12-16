@@ -227,14 +227,17 @@ def build_pptx():
         add_txt(s, 0.55, 6.28, 12.23, 0.80, ft, 20, NAVY, True, PP_ALIGN.CENTER)
         set_notes(s, 8)
 
-    # FINAL SLIDE: SIMPLE CLOSER (I LIKE / I DON'T LIKE) + CUSTOM GOODBYE SONG MP3
+    # FINAL SLIDE: SIMPLE CLOSER (I LIKE / I DON'T LIKE) + STILL NOTEBOOK + CUSTOM GOODBYE SONG MP3
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
-    add_header(s, "Your Turn! Notebook Closer & Goodbye Song!", "5 min · Wrap-Up", EMERALD)
-    add_rect(s, 0.35, 1.22, 12.63, 1.85, EMERALD_LT, EMERALD, 3.0)
-    add_txt(s, 0.60, 1.34, 12.13, 1.60, "😊   I like ____________________________ .", 34, EMERALD, True, PP_ALIGN.CENTER)
-    add_rect(s, 0.35, 3.26, 12.63, 1.85, RED_LT, RED, 3.0)
-    add_txt(s, 0.60, 3.38, 12.13, 1.60, "🙅   I don't like ________________________ .", 34, RED, True, PP_ALIGN.CENTER)
+    add_header(s, "Your Turn! Write in Your Notebook & Goodbye Song!", "5 min · Wrap-Up", EMERALD)
+    add_rect(s, 0.35, 1.22, 9.55, 1.85, EMERALD_LT, EMERALD, 3.0)
+    add_txt(s, 0.55, 1.34, 9.15, 1.60, "😊   I like ______________________ .", 32, EMERALD, True, PP_ALIGN.CENTER)
+    add_rect(s, 0.35, 3.26, 9.55, 1.85, RED_LT, RED, 3.0)
+    add_txt(s, 0.55, 3.38, 9.15, 1.60, "🙅   I don't like __________________ .", 32, RED, True, PP_ALIGN.CENTER)
+    add_rect(s, 10.10, 1.22, 2.88, 3.89, WHITE, EMERALD, 2.8)
+    add_img_fit(s, ASSETS / "notebook_still.png", 10.24, 1.40, 2.60, 2.15)
+    add_txt(s, 10.22, 3.68, 2.64, 1.25, "Write 2 sentences\nin your notebook!", 17, NAVY, True, PP_ALIGN.CENTER)
     add_rect(s, 0.35, 5.42, 12.63, 1.74, NAVY, AMBER, 2.8)
     add_txt(s, 0.65, 5.62, 9.40, 1.34, 'GOODBYE CHANT SONG (Your Custom Audio — TAP PLAY ICON ->)\n"1, 2, 3, let\'s go! Goodbye, goodbye... Hope to see you next time!"', 19, WHITE)
     s.shapes.add_movie(str(ASSETS / "goodbye_chant.mp3"), Inches(10.65), Inches(5.60), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="audio/mpeg")
