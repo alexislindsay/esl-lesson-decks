@@ -108,7 +108,7 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
         </div>
         <div class="vid-bar">
           <div id="h-box" class="vid-box"><video id="h-vid" controls playsinline preload="auto" src="{hello_uri}"></video></div>
-          <div style="flex:1;"><div class="fd" style="font-size:17px;font-weight:900;color:#fde68a;">🎵 Super Simple Songs — Hello!</div><div style="font-size:12.5px;color:#e0e7ff;">"Hello! Hello! Can you clap your hands?"</div></div>
+          <div style="flex:1;"><div class="fd" style="font-size:17px;font-weight:900;color:#fde68a;">🎵 Super Simple Songs — Hello!</div><div style="font-size:12.5px;color:#e0e7ff;">"Hello! Hello! How are you?"</div></div>
           <button onclick="playH()" class="song-btn fd">▶ Play / Pause</button>
           <button id="exp-h" onclick="toggleExp('h-box','exp-h')" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:13px;padding:7px 12px;border-radius:10px;">⛶ Bigger</button>
         </div>

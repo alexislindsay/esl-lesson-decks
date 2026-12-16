@@ -36,7 +36,7 @@ def build_pptx():
         add_rect(s, x + 2.18, y + 1.22, 1.72, 0.48, col)
         add_txt(s, x + 2.18, y + 1.22, 1.72, 0.48, m, 15, WHITE, True, PP_ALIGN.CENTER)
     add_rect(s, 0.35, 5.62, 12.63, 1.54, NAVY, AMBER, 2.8)
-    add_txt(s, 0.62, 5.80, 9.40, 1.18, 'HELLO SONG!  (Super Simple Songs — TAP PLAY ICON ->)\n"Hello! Hello! Can you clap your hands?"', 19, WHITE)
+    add_txt(s, 0.62, 5.80, 9.40, 1.18, 'HELLO SONG!  (Super Simple Songs — TAP PLAY ICON ->)\n"Hello! Hello! How are you?"', 19, WHITE)
     s.shapes.add_movie(str(ASSETS / "hello_song.mp4"), Inches(10.65), Inches(5.70), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="video/mp4")
     set_notes(s, 0)
 
