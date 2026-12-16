@@ -39,17 +39,18 @@ def build_pptx():
     s.shapes.add_movie(str(ASSETS / "hello_song.mp4"), Inches(10.65), Inches(5.70), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="video/mp4")
     set_notes(s, 0)
 
-    # SLIDE 2: YEAR 2 RULE + HEAD, SHOULDERS, KNEES & TOES MP4
+    # SLIDE 2: YEAR 2 RULE + DOCTOR DOCTOR + HEAD, SHOULDERS, KNEES & TOES MP4s
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
-    add_header(s, "Rule: STOP! LOOK! THINK! + Body Song!", "7 min · Stand Up!", PINK)
+    add_header(s, "Rule: STOP! LOOK! THINK! + Body Songs!", "10 min · Stand Up!", PINK)
     add_rect(s, 0.35, 1.20, 12.63, 1.05, PINK_LT, PINK, 2.8)
     add_txt(s, 0.55, 1.24, 12.23, 0.96, "🛑  1. STOP!     👀  2. LOOK!     🤔  3. THINK!     🙋  RAISE YOUR HAND!", 23, NAVY, True, PP_ALIGN.CENTER)
-    add_rect(s, 0.35, 2.44, 12.63, 2.95, WHITE, INDIGO, 3.0)
-    add_txt(s, 0.65, 2.58, 12.03, 2.68, "🎵  HEAD, SHOULDERS, KNEES AND TOES!\nAnd EYES and EARS and MOUTH and NOSE!\nHEAD, SHOULDERS, KNEES AND TOES!", 28, NAVY, True, PP_ALIGN.CENTER)
-    add_rect(s, 0.35, 5.58, 12.63, 1.56, NAVY, INDIGO, 2.8)
-    add_txt(s, 0.62, 5.76, 9.40, 1.20, "HEAD, SHOULDERS, KNEES & TOES!  (Super Simple Songs — TAP PLAY ICON ->)\nStand up & follow along!", 19, WHITE)
-    s.shapes.add_movie(str(ASSETS / "head_shoulders.mp4"), Inches(10.65), Inches(5.66), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="video/mp4")
+    add_rect(s, 0.35, 2.52, 12.63, 2.10, NAVY, AMBER, 2.8)
+    add_txt(s, 0.62, 2.75, 9.40, 1.60, "SONG 1: DOCTOR, DOCTOR!  (Super Simple Songs — TAP PLAY ->)\nStand up & act it out!", 20, WHITE)
+    s.shapes.add_movie(str(ASSETS / "doctor_doctor.mp4"), Inches(10.65), Inches(2.86), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="video/mp4")
+    add_rect(s, 0.35, 4.92, 12.63, 2.10, NAVY, INDIGO, 2.8)
+    add_txt(s, 0.62, 5.15, 9.40, 1.60, "SONG 2: HEAD, SHOULDERS, KNEES & TOES!  (TAP PLAY ->)\nStand up & follow along!", 20, WHITE)
+    s.shapes.add_movie(str(ASSETS / "head_shoulders.mp4"), Inches(10.65), Inches(5.26), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="video/mp4")
     set_notes(s, 1)
 
     # SLIDE 3: 12 PICTURE FLASHCARDS (6 COLOURS + 6 SNOWMAN WORDS)
