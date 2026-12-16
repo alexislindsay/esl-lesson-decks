@@ -208,7 +208,7 @@ buildSecretRow('sec-row-2', "I DON'T LIKE PEAS!");
 let t2PicMode = false;
 function toggleT2Mode() {{
   t2PicMode = !t2PicMode;
-  document.getElementById('t2-gap-box').style.display = t2PicMode ? 'none' : 'flex';
+  document.getElementById('t2-gap-box').style.display = t2PicMode ? 'none' : 'grid';
   document.getElementById('t2-pic-box').style.display = t2PicMode ? 'flex' : 'none';
   document.getElementById('t2-mode-btn').textContent = t2PicMode ? '📝 Switch to Gap-Fill' : '🖼️ Switch to Picture';
 }}

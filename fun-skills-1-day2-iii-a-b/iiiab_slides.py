@@ -25,7 +25,7 @@ def _talk_svg(col: str, flip: bool = False) -> str:
     )
 
 
-def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_uri: str) -> str:
+def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_uri: str, nb_gif_uri: str) -> str:
     tiles = "".join([
         _sq_tile(1, "👋", "1. Weather & Class Hello", "6 min", "#f59e0b"),
         _sq_tile(3, "🔍", "2. Bobbie Spelling Bank", "12 min", "#db2777"),
@@ -189,7 +189,8 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_
           </div>
         </div>
       </div>
-      <div class="card" style="flex:1;border-color:#0284c7;gap:12px;padding:12px;">
+      <div class="card" style="flex:1;border-color:#0284c7;gap:10px;padding:10px 14px;position:relative;">
+        <img src="{nb_gif_uri}" alt="Open notebook and write" style="position:absolute;left:12px;top:10px;width:138px;border-radius:12px;border:3px solid #4f46e5;box-shadow:0 4px 10px rgba(30,27,75,.18);"/>
         <div id="mg-ico" style="min-height:66px;display:flex;align-items:center;justify-content:center;font-size:58px;line-height:1;">3️⃣</div>
         <div id="mg-slots" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;"></div>
         <div id="mg-fb" class="fd" style="font-size:17px;font-weight:900;min-height:24px;color:#0284c7;">👆 Tap the missing letter from the bank below!</div>
@@ -213,9 +214,15 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_
           <button onclick="resetSpots()" class="fd" style="background:#fff;border:2px solid #10b981;color:#065f46;font-weight:900;font-size:12.5px;padding:5px 10px;border-radius:9px;">↺ Reset</button>
         </div>
       </div>
-      <div id="t2-gap-box" class="card" style="flex:1;background:#ecfdf5;border-color:#10b981;align-items:stretch;justify-content:space-between;padding:8px 12px;gap:5px;">
-        <div class="fd" style="background:#fef3c7;border:2.5px solid #f59e0b;border-radius:10px;padding:4px 12px;font-size:16.5px;font-weight:900;color:#78350f;text-align:center;">WORD BANK: &nbsp; Hugo &nbsp;·&nbsp; Alice &nbsp;·&nbsp; Bill &nbsp;·&nbsp; Sam &nbsp;·&nbsp; Sue &nbsp;·&nbsp; Lucy</div>
-        {t2_gaps}
+      <div id="t2-gap-box" style="display:grid;grid-template-columns:1fr 220px;gap:10px;flex:1;min-height:0;">
+        <div class="card" style="background:#ecfdf5;border-color:#10b981;align-items:stretch;justify-content:space-between;padding:8px 12px;gap:5px;">
+          <div class="fd" style="background:#fef3c7;border:2.5px solid #f59e0b;border-radius:10px;padding:4px 10px;font-size:16px;font-weight:900;color:#78350f;text-align:center;">WORD BANK: &nbsp; Hugo &nbsp;·&nbsp; Alice &nbsp;·&nbsp; Bill &nbsp;·&nbsp; Sam &nbsp;·&nbsp; Sue &nbsp;·&nbsp; Lucy</div>
+          {t2_gaps}
+        </div>
+        <div class="card" style="background:#fef3c7;border-color:#f59e0b;gap:8px;padding:10px;">
+          <img src="{nb_gif_uri}" alt="Open notebook and write 1-6" style="width:100%;border-radius:12px;border:3px solid #4f46e5;"/>
+          <div class="fd" style="font-size:15px;font-weight:900;color:#78350f;">📓 Open Notebook!<br/>Write 1–6 + Name!</div>
+        </div>
       </div>
       <div id="t2-pic-box" class="card" style="display:none;flex:1;border-color:#10b981;padding:6px;overflow:hidden;">
         <div style="position:relative;height:100%;aspect-ratio:790/405;max-width:100%;margin:0 auto;">

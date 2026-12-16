@@ -19,6 +19,7 @@ def build_pptx():
     blank = prs.slide_layouts[6]
     play_ico = str(ASSETS / "play_audio_icon.png")
     rasp_img = ASSETS / "raspberry.png"
+    nb_gif = ASSETS / "notebook_write.gif"
 
     # SLIDE 1: 55-MIN PLAN (4 BIG SQUARES) + SUPER SIMPLE SONGS HELLO MP4
     s = prs.slides.add_slide(blank)
@@ -138,6 +139,8 @@ def build_pptx():
             add_header(s, "Solo Challenge: Missing Letters! (30-45s per word!)", badge, accent)
             card_bg = EMERALD_LT if is_ans else WHITE
             add_rect(s, 0.55, 1.28, 12.23, 5.00, card_bg, accent, 3.6)
+            if not is_ans:
+                add_img_fit(s, nb_gif, 0.80, 1.48, 2.35, 1.78)
             if ico == "RASPBERRY":
                 add_img_fit(s, rasp_img, 5.72, 1.55, 1.90, 1.90)
             else:
@@ -169,9 +172,10 @@ def build_pptx():
         add_rect(s, 0.35, y, 10.65, 0.74, WHITE, EMERALD, 2.0)
         add_txt(s, 0.58, y + 0.04, 10.20, 0.66, line, 21, NAVY, True, PP_ALIGN.LEFT)
     add_rect(s, 11.18, 1.92, 1.80, 5.04, NAVY, AMBER, 2.6)
-    add_txt(s, 11.24, 2.08, 1.68, 1.15, "PLAY\nTRACK 2!", 16, WHITE, True, PP_ALIGN.CENTER)
-    s.shapes.add_movie(str(ASSETS / "track2_classroom.mp3"), Inches(11.38), Inches(3.55), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="audio/mpeg")
-    add_txt(s, 11.24, 5.20, 1.68, 1.50, "Next:\nClassroom\nPicture!", 14, AMBER_LT, True, PP_ALIGN.CENTER)
+    add_img_fit(s, nb_gif, 11.24, 2.02, 1.68, 1.28)
+    add_txt(s, 11.24, 3.34, 1.68, 0.55, "PLAY TRACK 2!", 13.5, WHITE, True, PP_ALIGN.CENTER)
+    s.shapes.add_movie(str(ASSETS / "track2_classroom.mp3"), Inches(11.43), Inches(3.96), Inches(1.30), Inches(1.30), poster_frame_image=play_ico, mime_type="audio/mpeg")
+    add_txt(s, 11.24, 5.42, 1.68, 1.30, "Next:\nClassroom\nPicture!", 14, AMBER_LT, True, PP_ALIGN.CENTER)
     set_notes(s, 6)
 
     # SLIDE 7B: UNIT 1 P. 7 TRACK 2 LISTENING — CLASSROOM SCENE (EMBEDDED MP3!)
