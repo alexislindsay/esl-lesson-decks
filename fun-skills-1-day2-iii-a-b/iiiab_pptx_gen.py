@@ -123,7 +123,7 @@ def build_pptx():
         add_txt(s, x + 0.06, y + 0.06, 1.58, 0.62, f"{ltr}  {ltr.lower()}", 25, col, True, PP_ALIGN.CENTER)
         add_txt(s, x + 0.06, y + 0.68, 1.58, 0.36, ph, 13, DARK, True, PP_ALIGN.CENTER)
     add_rect(s, 0.35, 6.24, 12.63, 0.96, AMBER_LT, AMBER, 2.8)
-    add_txt(s, 0.55, 6.30, 12.23, 0.84, "TRICKY LETTERS:    A (/eɪ/)  ·  E (/iː/)  ·  I (/aɪ/)  ·  U (/juː/)    |    G vs J    |    V vs W", 18, NAVY, True, PP_ALIGN.CENTER)
+    add_txt(s, 0.55, 6.30, 12.23, 0.84, '🗣️  "What\'s your name?" -> "How do you spell that?"   |   Tricky: A · E · I · U · G/J · V/W', 17.5, NAVY, True, PP_ALIGN.CENTER)
     set_notes(s, 4)
 
     # SLIDES 6A-6R: PROGRESSIVE CLICK-TO-REVEAL MISSING LETTERS GAME (18 QUESTION -> ANSWER PAIRS!)

@@ -149,13 +149,16 @@ def build_iiiab_slides(hello_uri: str, rasp_uri: str, t2_blank_uri: str, t2_ans_
       <div class="g2" style="grid-template-rows:1fr 1fr;gap:9px;">{"".join(buckets_html)}</div>
     </section>
 
-    <!-- SLIDE 5: ABC ALPHABET PHONICS BOARD -->
-    <section class="slide" data-step="3A. ABC Alphabet Phonics!" data-target="8 min · Say A-Z!">
+    <!-- SLIDE 5: ABC ALPHABET PHONICS BOARD + "HOW DO YOU SPELL THAT?" -->
+    <section class="slide" data-step="3A. ABC Phonics &amp; How Do You Spell That?" data-target="8 min · Unit 1 Goal!">
       <div class="banner" style="background:#eef2ff;border-color:#4f46e5;padding:5px 14px;">
-        <h2 class="fd" style="font-size:21px;color:#1e1b4b;">🔤 ABC Alphabet Phonics! Tap Any Letter to Hear It!</h2>
+        <h2 class="fd" style="font-size:20px;color:#1e1b4b;">🔤 ABC Phonics! Tap Any Letter to Hear It!</h2>
         <div id="abc-spot" class="fd" style="background:#4f46e5;color:#fff;font-weight:900;font-size:16px;padding:4px 16px;border-radius:10px;">A a · /eɪ/</div>
       </div>
       <div class="abc-grid">{"".join(abc_tiles)}</div>
+      <div class="banner" style="background:#fef3c7;border-color:#f59e0b;justify-content:center;padding:5px 12px;">
+        <span class="fd" style="font-size:17.5px;font-weight:900;color:#78350f;">🗣️ <span style="color:#4f46e5;">"What's your name?"</span> → <span style="color:#db2777;">"How do you spell that?"</span> → <span style="color:#059669;">"M - A - R - C - O !"</span></span>
+      </div>
     </section>
 
     <!-- SLIDE 6: SOLO CHALLENGE — MISSING LETTERS (30s / 45s PER WORD + LETTER BANK!) -->
