@@ -31,23 +31,23 @@ CREAM = RGBColor(0xFF, 0xFB, 0xEB)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 DARK = RGBColor(0x0F, 0x17, 0x2A)
 
-# 12 Play-Based Flashcards: 6 Colours + 6 Snowman Words
+# 12 Play-Based Flashcards: 6 Colours + 6 Snowman Words (IMG_* uses crisp custom art!)
 SNOW_CARDS = [
     ("🔴", "red", "#dc2626"), ("🔵", "blue", "#2563eb"), ("🟡", "yellow", "#eab308"),
     ("🟢", "green", "#16a34a"), ("🟠", "orange", "#ea580c"), ("🟣", "purple", "#7c3aed"),
-    ("⛄", "snowman", "#0284c7"), ("🧶", "hat", "#dc2626"), ("🧣", "scarf", "#2563eb"),
-    ("🥕", "nose", "#ea580c"), ("🧤", "mittens", "#16a34a"), ("🔘", "buttons", "#7c3aed"),
+    ("⛄", "snowman", "#0284c7"), ("IMG_HAT", "hat", "#dc2626"), ("🧣", "scarf", "#2563eb"),
+    ("IMG_NOSE", "nose", "#ea580c"), ("IMG_MITTENS", "mittens", "#16a34a"), ("IMG_BUTTONS", "buttons", "#7c3aed"),
 ]
 
 # 7-Page Interactive Shout-Out Story: "Sammy the Rainbow Snowman!"
 # (page_title, shout_word, shout_hex, icon_or_img, story_line)
 STORY_PAGES = [
     ("Page 1 · Meet Sammy!", "WHITE!", "#64748b", "IMG_WHITE", 'This is Sammy. Sammy is a WHITE snowman. He is sad: "I want colours!"'),
-    ("Page 2 · Put on a Hat!", "RED!", "#dc2626", "🧶", 'Put on a RED hat! Everyone shout: "RED!"'),
+    ("Page 2 · Put on a Hat!", "RED!", "#dc2626", "IMG_HAT", 'Put on a RED hat! Everyone shout: "RED!"'),
     ("Page 3 · Put on a Scarf!", "BLUE!", "#2563eb", "🧣", 'Put on a BLUE scarf! Everyone shout: "BLUE!"'),
-    ("Page 4 · Put on a Nose!", "ORANGE!", "#ea580c", "🥕", 'Put on an ORANGE carrot nose! Everyone shout: "ORANGE!"'),
-    ("Page 5 · Put on Mittens!", "GREEN!", "#16a34a", "🧤", 'Put on GREEN mittens! Everyone shout: "GREEN!"'),
-    ("Page 6 · Put on Buttons!", "YELLOW & PURPLE!", "#7c3aed", "🔘", 'Put on YELLOW and PURPLE buttons! Shout: "YELLOW! PURPLE!"'),
+    ("Page 4 · Put on a Nose!", "ORANGE!", "#ea580c", "IMG_NOSE", 'Put on an ORANGE nose! Everyone shout: "ORANGE!"'),
+    ("Page 5 · Put on Mittens!", "GREEN!", "#16a34a", "IMG_MITTENS", 'Put on GREEN mittens! Everyone shout: "GREEN!"'),
+    ("Page 6 · Put on Buttons!", "YELLOW & PURPLE!", "#7c3aed", "IMG_BUTTONS", 'Put on YELLOW and PURPLE buttons! Shout: "YELLOW! PURPLE!"'),
     ("Page 7 · Happy Sammy!", "RAINBOW!", "#db2777", "IMG_RAINBOW", 'LOOK! Now Sammy is a happy RAINBOW snowman! "I like colours!"'),
 ]
 

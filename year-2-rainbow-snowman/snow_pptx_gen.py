@@ -39,17 +39,25 @@ def build_pptx():
     s.shapes.add_movie(str(ASSETS / "hello_song.mp4"), Inches(10.65), Inches(5.70), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="video/mp4")
     set_notes(s, 0)
 
-    # SLIDE 2: YEAR 2 RULE + HEAD, SHOULDERS, KNEES & TOES
+    # SLIDE 2: YEAR 2 RULE + HEAD, SHOULDERS, KNEES & TOES MP4
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
     add_header(s, "Rule: STOP! LOOK! THINK! + Body Song!", "7 min · Stand Up!", PINK)
-    add_rect(s, 0.35, 1.22, 12.63, 1.25, PINK_LT, PINK, 2.8)
-    add_txt(s, 0.55, 1.28, 12.23, 1.13, "🛑  1. STOP!     👀  2. LOOK!     🤔  3. THINK!     🙋  RAISE YOUR HAND!", 24, NAVY, True, PP_ALIGN.CENTER)
-    add_rect(s, 0.35, 2.72, 12.63, 4.38, WHITE, INDIGO, 3.0)
-    add_txt(s, 0.65, 2.95, 12.03, 3.90, "🎵  HEAD, SHOULDERS, KNEES AND TOES!\nHEAD, SHOULDERS, KNEES AND TOES!\nAnd EYES and EARS and MOUTH and NOSE!\nHEAD, SHOULDERS, KNEES AND TOES!", 30, NAVY, True, PP_ALIGN.CENTER)
+    add_rect(s, 0.35, 1.20, 12.63, 1.05, PINK_LT, PINK, 2.8)
+    add_txt(s, 0.55, 1.24, 12.23, 0.96, "🛑  1. STOP!     👀  2. LOOK!     🤔  3. THINK!     🙋  RAISE YOUR HAND!", 23, NAVY, True, PP_ALIGN.CENTER)
+    add_rect(s, 0.35, 2.44, 12.63, 2.95, WHITE, INDIGO, 3.0)
+    add_txt(s, 0.65, 2.58, 12.03, 2.68, "🎵  HEAD, SHOULDERS, KNEES AND TOES!\nAnd EYES and EARS and MOUTH and NOSE!\nHEAD, SHOULDERS, KNEES AND TOES!", 28, NAVY, True, PP_ALIGN.CENTER)
+    add_rect(s, 0.35, 5.58, 12.63, 1.56, NAVY, INDIGO, 2.8)
+    add_txt(s, 0.62, 5.76, 9.40, 1.20, "HEAD, SHOULDERS, KNEES & TOES!  (Super Simple Songs — TAP PLAY ICON ->)\nStand up & follow along!", 19, WHITE)
+    s.shapes.add_movie(str(ASSETS / "head_shoulders.mp4"), Inches(10.65), Inches(5.66), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="video/mp4")
     set_notes(s, 1)
 
     # SLIDE 3: 12 PICTURE FLASHCARDS (6 COLOURS + 6 SNOWMAN WORDS)
+    img_map = {
+        "IMG_HAT": ASSETS / "fc_hat.jpg", "IMG_NOSE": ASSETS / "fc_nose.jpg",
+        "IMG_MITTENS": ASSETS / "fc_mittens.jpg", "IMG_BUTTONS": ASSETS / "fc_buttons.jpg",
+        "IMG_WHITE": ASSETS / "sammy_white.jpg", "IMG_RAINBOW": ASSETS / "sammy_rainbow.jpg",
+    }
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
     add_header(s, "Picture Words: 6 Colours + 6 Snowman Words!", "10 min · Repeat!", SKY)
@@ -59,7 +67,10 @@ def build_pptx():
         x, y = 0.35 + ci * 3.22, 1.18 + ri * 1.98
         c = c_map[i]
         add_rect(s, x, y, 3.00, 1.82, WHITE, c, 2.6)
-        add_txt(s, x + 0.10, y + 0.08, 2.80, 1.05, ico, 48, c, True, PP_ALIGN.CENTER)
+        if ico in img_map:
+            add_img_fit(s, img_map[ico], x + 0.15, y + 0.08, 2.70, 1.08)
+        else:
+            add_txt(s, x + 0.10, y + 0.08, 2.80, 1.05, ico, 48, c, True, PP_ALIGN.CENTER)
         add_rect(s, x + 0.14, y + 1.24, 2.72, 0.46, c)
         add_txt(s, x + 0.14, y + 1.24, 2.72, 0.46, lbl.upper(), 18, WHITE, True, PP_ALIGN.CENTER)
     set_notes(s, 2)
@@ -72,10 +83,8 @@ def build_pptx():
         c = st_cols[idx]
         add_header(s, f"Story: {pt}", f"Page {idx+1} / 7", c)
         add_rect(s, 0.35, 1.20, 6.30, 4.45, WHITE, c, 3.2)
-        if ico == "IMG_WHITE":
-            add_img_fit(s, ASSETS / "sammy_white.jpg", 0.50, 1.32, 6.00, 4.20)
-        elif ico == "IMG_RAINBOW":
-            add_img_fit(s, ASSETS / "sammy_rainbow.jpg", 0.50, 1.32, 6.00, 4.20)
+        if ico in img_map:
+            add_img_fit(s, img_map[ico], 0.50, 1.32, 6.00, 4.20)
         else:
             add_txt(s, 0.55, 1.65, 5.90, 3.55, ico, 130, c, True, PP_ALIGN.CENTER)
         add_rect(s, 6.88, 1.20, 6.10, 4.45, c)

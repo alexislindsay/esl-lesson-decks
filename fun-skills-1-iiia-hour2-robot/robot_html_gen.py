@@ -13,6 +13,7 @@ def to_uri(path: Path, mime: str) -> str:
 
 def build_html():
     rob_uri = to_uri(ASSETS / "robot_parts.jpg", "image/jpeg")
+    hs_uri = to_uri(ASSETS / "head_shoulders.mp4", "video/mp4")
     gif_uri = to_uri(ASSETS / "notebook_write.gif", "image/gif")
     gb_uri = to_uri(ASSETS / "goodbye_chant.mp3", "audio/mpeg")
 
@@ -60,6 +61,10 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
 .banner{{background:#fef3c7;border:2.5px solid #f59e0b;border-radius:14px;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;}}
 .card{{background:#fff;border:3px solid #cbd5e1;border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0;}}
 .pill-box{{display:flex;align-items:center;gap:6px;background:#fff;border:2.5px solid #cbd5e1;border-radius:11px;padding:3px 9px;}}
+.vid-bar{{display:flex;align-items:center;gap:12px;background:#1e1b4b;color:#fff;border-radius:14px;padding:7px 14px;flex-shrink:0;}}
+.vid-box{{width:146px;height:82px;border-radius:10px;overflow:hidden;border:2.5px solid #fbbf24;background:#000;flex-shrink:0;}}
+.vid-box video{{width:100%;height:100%;object-fit:contain;display:block;}}
+.vid-box.expanded{{position:fixed;inset:58px 26px 26px 26px;width:auto;height:auto;z-index:80;border:5px solid #fbbf24;box-shadow:0 0 0 9999px rgba(15,23,42,.82);}}
 .audio-bar{{display:flex;align-items:center;gap:10px;background:#1e1b4b;color:#fff;padding:8px 14px;border-radius:14px;flex-shrink:0;}}
 .song-btn{{background:#10b981;color:#fff;font-weight:900;font-size:14.5px;padding:7px 14px;border-radius:10px;}}
 .scrub{{flex:1;height:11px;background:#475569;border-radius:999px;overflow:hidden;cursor:pointer;}}
@@ -101,7 +106,12 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
             🧠 <b>HEAD</b>, 🤷 <b>SHOULDERS</b>, 🦵 <b>KNEES</b> and 🦶 <b>TOES</b>!
           </div>
         </div>
-        <div class="banner" style="justify-content:center;"><span class="fd" style="font-size:19px;font-weight:900;color:#78350f;">🐢 Round 1: SLOW &nbsp;→&nbsp; 🚶 Round 2: NORMAL &nbsp;→&nbsp; 🚀 Round 3: SUPER FAST!</span></div>
+        <div class="vid-bar">
+          <div id="hs-box" class="vid-box"><video id="hs-vid" controls playsinline preload="auto" src="{hs_uri}"></video></div>
+          <div style="flex:1;"><div class="fd" style="font-size:17px;font-weight:900;color:#fde68a;">🎵 Super Simple Songs — Head, Shoulders, Knees &amp; Toes!</div><div style="font-size:12.5px;color:#e0e7ff;">🐢 SLOW → 🚶 NORMAL → 🚀 SUPER FAST!</div></div>
+          <button onclick="playHS()" class="song-btn fd">▶ Play / Pause</button>
+          <button id="exp-hs" onclick="toggleExp()" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:13px;padding:7px 12px;border-radius:10px;">⛶ Bigger</button>
+        </div>
       </section>
 
       <!-- SLIDE 2: SIMON SAYS -->
@@ -190,7 +200,10 @@ const drawCls = () => {{ const e = document.getElementById('cls-clock'); e.textC
 function startCls(){{ if(clsOn)return; clsOn=true; document.getElementById('cls-dot').style.background='#10b981'; clsIv=setInterval(()=>{{clsSec++;drawCls();}},1000); drawCls(); }}
 function toggleCls(){{ if(!clsOn){{startCls();return;}} if(clsIv){{clearInterval(clsIv);clsIv=null;document.getElementById('cls-dot').style.background='#f59e0b';}}else{{document.getElementById('cls-dot').style.background='#10b981';clsIv=setInterval(()=>{{clsSec++;drawCls();}},1000);}} }}
 function resetCls(){{ clearInterval(clsIv);clsIv=null;clsSec=0;clsOn=false;document.getElementById('cls-dot').style.background='#94a3b8';document.getElementById('cls-clock').textContent='00:00'; }}
-function render(){{ slides.forEach((s,i)=>s.classList.toggle('active',i===cur)); const s=slides[cur]; document.getElementById('top-step').textContent=(cur+1)+' / '+slides.length; document.getElementById('top-title').textContent=s.dataset.step||''; document.getElementById('top-target').textContent=s.dataset.target||''; document.getElementById('notes-body').textContent=NOTES[cur]||''; }}
+function render(){{ slides.forEach((s,i)=>s.classList.toggle('active',i===cur)); const s=slides[cur]; document.getElementById('top-step').textContent=(cur+1)+' / '+slides.length; document.getElementById('top-title').textContent=s.dataset.step||''; document.getElementById('top-target').textContent=s.dataset.target||''; document.getElementById('notes-body').textContent=NOTES[cur]||''; if(cur!==0){{const v=document.getElementById('hs-vid');if(v&&!v.paused)v.pause();}} }}
+function playHS(){{ const v=document.getElementById('hs-vid'); if(v.paused){{startCls();v.play();}}else v.pause(); }}
+function toggleExp(){{ const on=document.getElementById('hs-box').classList.toggle('expanded'); document.getElementById('exp-hs').textContent=on?'✕ Smaller':'⛶ Bigger'; }}
+document.getElementById('hs-vid')?.addEventListener('play',startCls);
 function goTo(i){{ const n=Math.max(0,Math.min(slides.length-1,i)); if(n!==cur)startCls(); cur=n; render(); }}
 function stepSlide(d){{ goTo(cur+d); }}
 document.addEventListener('keydown',e=>{{ if(e.key==='ArrowRight')stepSlide(1); if(e.key==='ArrowLeft')stepSlide(-1); if(e.key==='Escape'){{closeNotes();document.getElementById('sim-modal').classList.remove('open');}} }});

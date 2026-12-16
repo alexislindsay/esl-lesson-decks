@@ -19,20 +19,21 @@ def build_pptx():
     blank = prs.slide_layouts[6]
     play_ico = str(ASSETS / "play_audio_icon.png")
 
-    # SLIDE 1: HOUR 2 ENERGIZER — HEAD, SHOULDERS, KNEES AND TOES!
+    # SLIDE 1: HOUR 2 ENERGIZER — HEAD, SHOULDERS, KNEES AND TOES MP4!
     s = prs.slides.add_slide(blank)
     add_bg(s, CREAM)
     add_header(s, "Hour 2: Move Your Body! (Head, Shoulders, Knees & Toes!)", "8 min · TPR Song!", INDIGO)
-    add_rect(s, 0.35, 1.24, 12.63, 4.65, WHITE, INDIGO, 3.0)
+    add_rect(s, 0.35, 1.22, 12.63, 4.10, WHITE, INDIGO, 3.0)
     lyrics = (
         "HEAD, SHOULDERS, KNEES AND TOES — knees and toes!\n"
         "HEAD, SHOULDERS, KNEES AND TOES — knees and toes!\n"
         "And EYES and EARS and MOUTH and NOSE!\n"
         "HEAD, SHOULDERS, KNEES AND TOES — knees and toes!"
     )
-    add_txt(s, 0.65, 1.48, 12.03, 4.15, lyrics, 31, NAVY, True, PP_ALIGN.CENTER)
-    add_rect(s, 0.35, 6.14, 12.63, 0.96, AMBER_LT, AMBER, 2.8)
-    add_txt(s, 0.55, 6.20, 12.23, 0.84, "Round 1: SLOW  ->  Round 2: NORMAL  ->  Round 3: SUPER FAST!", 22, NAVY, True, PP_ALIGN.CENTER)
+    add_txt(s, 0.65, 1.38, 12.03, 3.78, lyrics, 29, NAVY, True, PP_ALIGN.CENTER)
+    add_rect(s, 0.35, 5.54, 12.63, 1.60, NAVY, AMBER, 2.8)
+    add_txt(s, 0.62, 5.72, 9.40, 1.24, "HEAD, SHOULDERS, KNEES & TOES!  (Super Simple Songs — TAP PLAY ICON ->)\nRound 1: SLOW -> Round 2: NORMAL -> Round 3: SUPER FAST!", 18.5, WHITE)
+    s.shapes.add_movie(str(ASSETS / "head_shoulders.mp4"), Inches(10.65), Inches(5.64), Inches(1.40), Inches(1.40), poster_frame_image=play_ico, mime_type="video/mp4")
     set_notes(s, 0)
 
     # SLIDE 2: SIMON SAYS! BODY PARTS GAME

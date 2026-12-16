@@ -13,17 +13,27 @@ def to_uri(path: Path, mime: str) -> str:
 
 def build_html():
     hello_uri = to_uri(ASSETS / "hello_song.mp4", "video/mp4")
+    hs_uri = to_uri(ASSETS / "head_shoulders.mp4", "video/mp4")
     gb_uri = to_uri(ASSETS / "goodbye_chant.mp3", "audio/mpeg")
-    w_uri = to_uri(ASSETS / "sammy_white.jpg", "image/jpeg")
-    r_uri = to_uri(ASSETS / "sammy_rainbow.jpg", "image/jpeg")
+    img_uris = {
+        "IMG_WHITE": to_uri(ASSETS / "sammy_white.jpg", "image/jpeg"),
+        "IMG_RAINBOW": to_uri(ASSETS / "sammy_rainbow.jpg", "image/jpeg"),
+        "IMG_HAT": to_uri(ASSETS / "fc_hat.jpg", "image/jpeg"),
+        "IMG_NOSE": to_uri(ASSETS / "fc_nose.jpg", "image/jpeg"),
+        "IMG_MITTENS": to_uri(ASSETS / "fc_mittens.jpg", "image/jpeg"),
+        "IMG_BUTTONS": to_uri(ASSETS / "fc_buttons.jpg", "image/jpeg"),
+    }
+    r_uri = img_uris["IMG_RAINBOW"]
     gif_uri = to_uri(ASSETS / "notebook_write.gif", "image/gif")
 
-    fc_html = "".join(
-        f'<button class="card" onclick="openFC(\'{ico}\',\'{w.upper()}\',\'{c}\')" style="border-color:{c};gap:4px;cursor:pointer;">'
-        f'<div style="font-size:44px;line-height:1;">{ico}</div>'
-        f'<span class="fd" style="background:{c};color:#fff;font-weight:900;font-size:15px;padding:2px 12px;border-radius:999px;">👆 Tap</span></button>'
-        for ico, w, c in SNOW_CARDS
-    )
+    fc_parts = []
+    for ico, w, c in SNOW_CARDS:
+        vis = f'<img src="{img_uris[ico]}" alt="{w}" style="height:64px;max-width:92%;object-fit:contain;"/>' if ico in img_uris else f'<div style="font-size:44px;line-height:1;">{ico}</div>'
+        fc_parts.append(
+            f'<button class="card" onclick="openFC(\'{ico}\',\'{w.upper()}\',\'{c}\')" style="border-color:{c};gap:4px;cursor:pointer;padding:6px;">'
+            f'{vis}<span class="fd" style="background:{c};color:#fff;font-weight:900;font-size:14px;padding:2px 11px;border-radius:999px;">👆 Tap</span></button>'
+        )
+    fc_html = "".join(fc_parts)
 
     story_js = [
         {"t": pt, "sh": sh, "c": hx, "ico": ico, "line": ln}
@@ -99,14 +109,20 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
           <div id="h-box" class="vid-box"><video id="h-vid" controls playsinline preload="auto" src="{hello_uri}"></video></div>
           <div style="flex:1;"><div class="fd" style="font-size:17px;font-weight:900;color:#fde68a;">🎵 Super Simple Songs — Hello!</div><div style="font-size:12.5px;color:#e0e7ff;">"Hello! Hello! Can you clap your hands?"</div></div>
           <button onclick="playH()" class="song-btn fd">▶ Play / Pause</button>
-          <button id="exp-h" onclick="toggleExp()" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:13px;padding:7px 12px;border-radius:10px;">⛶ Bigger</button>
+          <button id="exp-h" onclick="toggleExp('h-box','exp-h')" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:13px;padding:7px 12px;border-radius:10px;">⛶ Bigger</button>
         </div>
       </section>
 
-      <!-- SLIDE 2: RULE + HEAD SHOULDERS KNEES AND TOES -->
+      <!-- SLIDE 2: RULE + HEAD SHOULDERS KNEES AND TOES MP4 -->
       <section class="slide" data-step="2. Rule &amp; Body Song!" data-target="7 min · Stand Up!">
-        <div class="banner" style="background:#fdf2f8;border-color:#db2777;justify-content:center;"><span class="fd" style="font-size:22px;font-weight:900;color:#9d174d;">🛑 STOP! &nbsp;·&nbsp; 👀 LOOK! &nbsp;·&nbsp; 🤔 THINK! &nbsp;·&nbsp; 🙋 RAISE YOUR HAND!</span></div>
-        <div class="card" style="flex:1;border-color:#4f46e5;"><div class="fd" style="font-size:31px;font-weight:900;color:#1e1b4b;line-height:1.5;">🧠 <b>HEAD</b>, 🤷 <b>SHOULDERS</b>, 🦵 <b>KNEES</b> and 🦶 <b>TOES</b>!<br/>🧠 <b>HEAD</b>, 🤷 <b>SHOULDERS</b>, 🦵 <b>KNEES</b> and 🦶 <b>TOES</b>!<br/>👀 <b>EYES</b> and 👂 <b>EARS</b> and 👄 <b>MOUTH</b> and 👃 <b>NOSE</b>!<br/>🧠 <b>HEAD</b>, 🤷 <b>SHOULDERS</b>, 🦵 <b>KNEES</b> and 🦶 <b>TOES</b>!</div></div>
+        <div class="banner" style="background:#fdf2f8;border-color:#db2777;justify-content:center;"><span class="fd" style="font-size:21px;font-weight:900;color:#9d174d;">🛑 STOP! &nbsp;·&nbsp; 👀 LOOK! &nbsp;·&nbsp; 🤔 THINK! &nbsp;·&nbsp; 🙋 RAISE YOUR HAND!</span></div>
+        <div class="card" style="flex:1;border-color:#4f46e5;"><div class="fd" style="font-size:29px;font-weight:900;color:#1e1b4b;line-height:1.45;">🧠 <b>HEAD</b>, 🤷 <b>SHOULDERS</b>, 🦵 <b>KNEES</b> and 🦶 <b>TOES</b>!<br/>👀 <b>EYES</b> and 👂 <b>EARS</b> and 👄 <b>MOUTH</b> and 👃 <b>NOSE</b>!<br/>🧠 <b>HEAD</b>, 🤷 <b>SHOULDERS</b>, 🦵 <b>KNEES</b> and 🦶 <b>TOES</b>!</div></div>
+        <div class="vid-bar">
+          <div id="hs-box" class="vid-box"><video id="hs-vid" controls playsinline preload="auto" src="{hs_uri}"></video></div>
+          <div style="flex:1;"><div class="fd" style="font-size:17px;font-weight:900;color:#fde68a;">🎵 Super Simple Songs — Head, Shoulders, Knees &amp; Toes!</div><div style="font-size:12.5px;color:#e0e7ff;">Stand up &amp; follow along!</div></div>
+          <button onclick="playHS()" class="song-btn fd">▶ Play / Pause</button>
+          <button id="exp-hs" onclick="toggleExp('hs-box','exp-hs')" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:13px;padding:7px 12px;border-radius:10px;">⛶ Bigger</button>
+        </div>
       </section>
 
       <!-- SLIDE 3: 12 GIANT SPOTLIGHT FLASHCARDS -->
@@ -190,27 +206,28 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
 </div>
 <script>
 const NOTES={json.dumps(TEACHER_NOTES)}, STORY={json.dumps(story_js)}, TOUCH={json.dumps(TOUCH_COLOURS)};
-const W_URI={json.dumps(w_uri)}, R_URI={json.dumps(r_uri)}, GB_SRC={json.dumps(gb_uri)};
+const IMGS={json.dumps(img_uris)}, GB_SRC={json.dumps(gb_uri)};
 const slides=Array.from(document.querySelectorAll('.slide'));
 let cur=0, stIdx=0, tcIdx=1, clsSec=0, clsIv=null, clsOn=false, crRem=1200, crIv=null, fcWord='', fcRev=false;
 const drawCls=()=>{{ const e=document.getElementById('cls-clock'); e.textContent=String(Math.floor(clsSec/60)).padStart(2,'0')+':'+String(clsSec%60).padStart(2,'0'); e.style.color=clsSec>=3000?'#dc2626':'#059669'; }};
 function startCls(){{ if(clsOn)return; clsOn=true; document.getElementById('cls-dot').style.background='#10b981'; clsIv=setInterval(()=>{{clsSec++;drawCls();}},1000); drawCls(); }}
 function toggleCls(){{ if(!clsOn){{startCls();return;}} if(clsIv){{clearInterval(clsIv);clsIv=null;document.getElementById('cls-dot').style.background='#f59e0b';}}else{{document.getElementById('cls-dot').style.background='#10b981';clsIv=setInterval(()=>{{clsSec++;drawCls();}},1000);}} }}
 function resetCls(){{ clearInterval(clsIv);clsIv=null;clsSec=0;clsOn=false;document.getElementById('cls-dot').style.background='#94a3b8';document.getElementById('cls-clock').textContent='00:00'; }}
-function render(){{ slides.forEach((s,i)=>s.classList.toggle('active',i===cur)); const s=slides[cur]; document.getElementById('top-step').textContent=(cur+1)+' / '+slides.length; document.getElementById('top-title').textContent=s.dataset.step||''; document.getElementById('top-target').textContent=s.dataset.target||''; document.getElementById('notes-body').textContent=NOTES[cur]||''; if(cur!==0){{const v=document.getElementById('h-vid');if(v&&!v.paused)v.pause();}} }}
+function render(){{ slides.forEach((s,i)=>s.classList.toggle('active',i===cur)); const s=slides[cur]; document.getElementById('top-step').textContent=(cur+1)+' / '+slides.length; document.getElementById('top-title').textContent=s.dataset.step||''; document.getElementById('top-target').textContent=s.dataset.target||''; document.getElementById('notes-body').textContent=NOTES[cur]||''; if(cur!==0){{const v=document.getElementById('h-vid');if(v&&!v.paused)v.pause();}} if(cur!==1){{const v=document.getElementById('hs-vid');if(v&&!v.paused)v.pause();}} }}
 function goTo(i){{ const n=Math.max(0,Math.min(slides.length-1,i)); if(n!==cur)startCls(); cur=n; render(); }}
 function stepSlide(d){{ goTo(cur+d); }}
 document.addEventListener('keydown',e=>{{ if(e.key==='ArrowRight')stepSlide(1); if(e.key==='ArrowLeft')stepSlide(-1); if(e.key==='Escape'){{closeNotes();closeFC();}} }});
 function openNotes(){{ document.getElementById('notes-modal').classList.add('open'); }}
 function closeNotes(){{ document.getElementById('notes-modal').classList.remove('open'); }}
 function playH(){{ const v=document.getElementById('h-vid'); if(v.paused){{startCls();v.play();}}else v.pause(); }}
-function toggleExp(){{ const on=document.getElementById('h-box').classList.toggle('expanded'); document.getElementById('exp-h').textContent=on?'✕ Smaller':'⛶ Bigger'; }}
+function playHS(){{ const v=document.getElementById('hs-vid'); if(v.paused){{startCls();v.play();}}else v.pause(); }}
+function toggleExp(bId,btnId){{ const on=document.getElementById(bId).classList.toggle('expanded'); document.getElementById(btnId).textContent=on?'✕ Smaller':'⛶ Bigger'; }}
 document.getElementById('h-vid')?.addEventListener('play',startCls);
 function speak(t){{ try{{ if('speechSynthesis'in window){{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='en-GB'; u.rate=0.86; window.speechSynthesis.speak(u); }} }}catch(e){{}} }}
-function openFC(ico,w,c){{ fcWord=w; fcRev=false; document.getElementById('fc-ico').textContent=ico; document.getElementById('fc-lbl').textContent=''; document.getElementById('fc-lbl').style.color=c; document.getElementById('fc-hint').textContent='👆 Tap card to reveal word!'; document.getElementById('fc-modal').classList.add('open'); }}
+function openFC(ico,w,c){{ fcWord=w; fcRev=false; const box=document.getElementById('fc-ico'); if(IMGS[ico])box.innerHTML='<img src="'+IMGS[ico]+'" style="height:46vh;max-width:86%;object-fit:contain;border-radius:14px;"/>'; else box.textContent=ico; document.getElementById('fc-lbl').textContent=''; document.getElementById('fc-lbl').style.color=c; document.getElementById('fc-hint').textContent='👆 Tap card to reveal word!'; document.getElementById('fc-modal').classList.add('open'); }}
 function tapFC(){{ if(!fcRev){{ fcRev=true; document.getElementById('fc-lbl').textContent=fcWord; document.getElementById('fc-hint').textContent='✅ Tap again to go back!'; speak(fcWord.toLowerCase()); }}else closeFC(); }}
 function closeFC(){{ document.getElementById('fc-modal').classList.remove('open'); }}
-function renderStory(){{ const p=STORY[stIdx]; document.getElementById('st-title').textContent='📖 '+p.t+' ('+(stIdx+1)+' / '+STORY.length+')'; document.getElementById('st-shout').textContent=p.sh; document.getElementById('st-shout-box').style.background=p.c; document.getElementById('st-line').textContent=p.line; const v=document.getElementById('st-vis'); if(p.ico==='IMG_WHITE')v.innerHTML='<img src="'+W_URI+'" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;"/>'; else if(p.ico==='IMG_RAINBOW')v.innerHTML='<img src="'+R_URI+'" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;"/>'; else v.innerHTML='<div style="font-size:130px;line-height:1;">'+p.ico+'</div>'; }}
+function renderStory(){{ const p=STORY[stIdx]; document.getElementById('st-title').textContent='📖 '+p.t+' ('+(stIdx+1)+' / '+STORY.length+')'; document.getElementById('st-shout').textContent=p.sh; document.getElementById('st-shout-box').style.background=p.c; document.getElementById('st-line').textContent=p.line; const v=document.getElementById('st-vis'); if(IMGS[p.ico])v.innerHTML='<img src="'+IMGS[p.ico]+'" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;"/>'; else v.innerHTML='<div style="font-size:130px;line-height:1;">'+p.ico+'</div>'; }}
 function stepStory(d){{ stIdx=(stIdx+d+STORY.length)%STORY.length; renderStory(); }}
 function nextTouch(){{ tcIdx=(tcIdx+1)%TOUCH.length; const t=TOUCH[tcIdx]; document.getElementById('tc-box').style.background=t[1]; document.getElementById('tc-big').textContent=t[0]; document.getElementById('tc-sub').textContent=t[2]; speak('Touch something '+t[0].replace('!','')); }}
 const drawCr=()=>{{ document.getElementById('cr-disp').textContent=String(Math.floor(crRem/60)).padStart(2,'0')+':'+String(crRem%60).padStart(2,'0'); }};
