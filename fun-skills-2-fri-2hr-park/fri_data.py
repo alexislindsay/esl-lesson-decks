@@ -96,7 +96,7 @@ DRAMA_SCRIPT = [
 ]
 
 TEACHER_NOTES = [
-    "SLIDE 1 (Hello! + 2-Hour Plan, 5 min): Play Super Simple Songs Hello! MP4. Preview today's 2-hour mission: finish Unit 1 Listening & Spelling -> Unit 2 Park + Character Scenes -> Kite Day Drama!",
+    "SLIDE 1 (Friday! Pop Opener + Days of the Week + Weather & How Are You?, 6 min): Play Rebecca Black's 'Friday' MP4 — mission: 'Hands up every time you hear a DAY of the week!' Then tap Mon-Sun to lay the groundwork for January's calendar review, pick today's weather combo, and ask 'How are you?'",
     "SLIDE 2 (FIXED Track 2 Listening — Bags A, B, C, D!, 10 min): Bags are now labelled A, B, C, D so there is ZERO clash with numbered kids! Students write in notebooks: Bag A = ___, Bag B = ___, Bag C = Eva (Ex.), Bag D = ___. Play Track 2 twice! Answers: A=Tom, B=Sue, C=Eva, D=Ben.",
     "SLIDE 3 (Unit 1 Spelling Check-Up — COLLECT PAPER!, 12 min): From Wednesday! Tear out 1 sheet of notebook paper + write NAME. Part 1 (Dictate 7 words slowly twice): pen, book, desk, wall, ruler, mouse, crayon. Part 2 (Copy & complete 8 words): poster, bookcase, cupboard, computer, keyboard, notebook, pencil, rubber. Collect all papers!",
     "SLIDE 4 (Unit 2 Park Flashcards — 12 Giant Spotlight Cards, 10 min): Official Cambridge Pre A1 Starters cards! Tap any card to zoom HUGE (picture only) -> elicit -> tap again for British English word + audio.",

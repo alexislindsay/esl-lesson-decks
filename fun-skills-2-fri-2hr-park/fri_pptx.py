@@ -16,27 +16,27 @@ def build_pptx():
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     blank = prs.slide_layouts[6]
 
-    # S1: Welcome + Hello! Song + 2-Hour Plan
+    # S1: Friday! Pop Opener + Days of the Week + Weather & How Are You?
     s1 = prs.slides.add_slide(blank); add_bg(s1, CREAM)
-    add_header(s1, "Class IV C · Friday 2-Hour English Adventure!", "110 min · All-in-One", INDIGO)
+    add_header(s1, "Class IV C · Happy Friday! (Days of the Week + Weather)", "110 min · All-in-One", INDIGO)
     add_rect(s1, 0.45, 1.25, 7.6, 5.7, WHITE, INDIGO, 2.5)
-    add_txt(s1, 0.7, 1.4, 7.1, 0.55, "Today's 2-Hour Mission (Unit 1 Finish + Unit 2 Park!):", size=20, color=NAVY)
-    plan = [
-        ("1. Hello! Song + Bags A–D Listening", EMERALD),
-        ("2. Unit 1 Spelling Check-Up (Collect Paper!)", INDIGO),
-        ("3. Unit 2 Park Flashcards & Character Action Scenes", SKY),
-        ("4. Calm Silent YES / NO Game", PINK),
-        ("5. Kite Day Drama Video + Whiteboard Script Copy!", AMBER),
-        ("6. Act It Out in Groups of 3 + Bonus Park Craft!", EMERALD),
-    ]
-    for i, (t, col) in enumerate(plan):
-        y = 2.08 + i * 0.77
-        add_rect(s1, 0.72, y, 7.05, 0.64, INDIGO_LT, col, 1.8)
-        add_txt(s1, 0.92, y + 0.05, 6.7, 0.54, t, size=17, color=NAVY)
-    add_rect(s1, 8.3, 1.25, 4.6, 5.7, SKY_LT, SKY, 2.5)
+    add_txt(s1, 0.7, 1.38, 7.1, 0.5, "📅 Days of the Week  (Friday, 18 December)", size=20, color=NAVY)
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "FRIDAY!", "Saturday", "Sunday"]
+    for i, d in enumerate(days):
+        r, c = divmod(i, 4)
+        x, y = 0.68 + c * 1.80, 1.98 + r * 0.72
+        is_fri = (i == 4)
+        add_rect(s1, x, y, 1.68, 0.58, AMBER if is_fri else INDIGO_LT, AMBER if is_fri else INDIGO, 2.0)
+        add_txt(s1, x + 0.04, y + 0.04, 1.60, 0.50, d, size=14.5, color=WHITE if is_fri else NAVY, align=PP_ALIGN.CENTER)
+    add_rect(s1, 0.68, 3.55, 7.1, 0.85, EMERALD_LT, EMERALD, 2.0)
+    add_txt(s1, 0.82, 3.60, 6.8, 0.75, "Yesterday was Thursday · Today is FRIDAY!\nTomorrow is Saturday!", size=15.5, color=NAVY, align=PP_ALIGN.CENTER)
+    add_rect(s1, 0.68, 4.55, 7.1, 1.05, SKY_LT, SKY, 2.0)
+    add_txt(s1, 0.82, 4.60, 6.8, 0.95, "🌤️ Today is sunny / cloudy / rainy and cold / warm.\n👋 Hello! How are you today?  —  I'm fine / great / happy!", size=15.5, color=NAVY, align=PP_ALIGN.CENTER)
+    add_txt(s1, 0.68, 5.75, 7.1, 1.05, "2-Hour Plan: 1. Bags A–D  ·  2. Unit 1 Spelling  ·  3. Park & Character Scenes\n4. Silent YES/NO  ·  5. Kite Day Drama & Whiteboard  ·  6. Act It Out!", size=13.5, color=DARK, bold=False, align=PP_ALIGN.CENTER)
+    add_rect(s1, 8.3, 1.25, 4.6, 5.7, AMBER_LT, AMBER, 2.5)
     add_img_fit(s1, ASSETS / "kite_day_poster.jpg", 8.5, 1.5, 4.2, 2.6)
-    add_txt(s1, 8.5, 4.25, 4.2, 0.6, "🎵 Hello! Warm-Up Song", size=20, color=NAVY, align=PP_ALIGN.CENTER)
-    add_txt(s1, 8.5, 4.95, 4.2, 1.4, "Tap video in HTML deck or play Hello! MP4.\nThen: How are you? What's the weather today?", size=15, color=DARK, bold=False, align=PP_ALIGN.CENTER)
+    add_txt(s1, 8.5, 4.25, 4.2, 0.6, "🎵 Opener: 'Friday!' Song", size=20, color=NAVY, align=PP_ALIGN.CENTER)
+    add_txt(s1, 8.5, 4.95, 4.2, 1.5, "Play the embedded 'Friday' video in the HTML deck!\n🙌 Mission: Hands up every time you hear a DAY of the week!", size=15, color=DARK, bold=False, align=PP_ALIGN.CENTER)
     set_notes(s1, 0)
 
     # S2 & S3: FIXED Track 2 Listening (Bags A, B, C, D — Prompt + Reveal!)

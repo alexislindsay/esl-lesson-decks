@@ -43,26 +43,45 @@ def build_all_slides(uris: dict) -> str:
         for w in ("kite", "tree", "flower", "bike", "football", "duck", "dog", "apple", "grass", "boat")
     )
 
+    days_btns = "".join(
+        f'<button onclick="speakGB(\'{d}\')" class="fd" style="background:{"#f59e0b" if d=="Friday" else "#eef2ff"};'
+        f'color:{"#fff" if d=="Friday" else "#1e1b4b"};border:2px solid {"#b45309" if d=="Friday" else "#818cf8"};'
+        f'border-radius:9px;padding:6px 4px;font-weight:900;font-size:13.5px;">{d[:3] if d!="Friday" else "★ FRI"}</button>'
+        for d in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+    )
+    wx_btns = "".join(
+        f'<button onclick="this.classList.toggle(\'wx-on\')" class="wx-chip fd">{w}</button>'
+        for w in ("☀️ sunny", "☁️ cloudy", "🌧️ rainy", "🥶 cold", "🌤️ warm")
+    )
+
     return f"""
-    <!-- S1: WELCOME + HELLO SONG -->
-    <section class="slide active" data-step="1. Welcome + Hello! Song" data-target="5 min · Warm-Up">
+    <!-- S1: FRIDAY! POP OPENER + DAYS OF THE WEEK + WEATHER & HOW ARE YOU? -->
+    <section class="slide active" data-step="1. Happy Friday! Days, Weather & Song" data-target="6 min · Pop Warm-Up">
       <div class="banner" style="background:#eef2ff;border-color:#4f46e5;">
-        <h2 class="fd" style="font-size:21px;color:#1e1b4b;">🎉 Class IV C · Friday 2-Hour Adventure! (Unit 1 Finish + Unit 2 Park + Drama)</h2>
-        <span class="fd" style="background:#4f46e5;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;font-size:13px;">110 min · All-in-One</span>
+        <h2 class="fd" style="font-size:20px;color:#1e1b4b;">🎉 Happy Friday, Class IV C! — Friday, 18 December</h2>
+        <span class="fd" style="background:#f59e0b;color:#1e1b4b;padding:4px 12px;border-radius:9px;font-weight:900;font-size:13px;">110 min · All-in-One</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:12px;flex:1;min-height:0;">
-        <div class="card" style="border-color:#4f46e5;align-items:stretch;justify-content:space-around;padding:12px;gap:6px;">
-          <div class="fd" style="font-size:16px;font-weight:900;color:#4f46e5;">🗺️ Today's 2-Hour Plan:</div>
-          <div class="plan-pill">1. 🎵 Hello! Song + Bags A–D Listening</div>
-          <div class="plan-pill">2. ✏️ Unit 1 Spelling Check-Up (Collect Paper)</div>
-          <div class="plan-pill">3. 🌳 Unit 2 Park Flashcards &amp; Character Scenes</div>
-          <div class="plan-pill">4. 🤫 Calm Silent YES / NO Game</div>
-          <div class="plan-pill">5. 🎬 Kite Day Drama + Live Whiteboard Copy!</div>
-          <div class="plan-pill">6. 🎭 Act It Out in 3s (+ Bonus Park Craft!)</div>
+        <div class="card" style="border-color:#4f46e5;align-items:stretch;justify-content:space-between;padding:11px;gap:7px;">
+          <div class="fd" style="font-size:15px;font-weight:900;color:#4f46e5;">📅 Days of the Week (Tap to Hear!):</div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">{days_btns}</div>
+          <div class="fd" style="background:#ecfdf5;border:2px solid #10b981;border-radius:10px;padding:7px 10px;font-size:14.5px;font-weight:900;color:#065f46;text-align:center;">
+            Yesterday was <b>Thursday</b> · Today is <b>FRIDAY!</b><br/>Tomorrow is <b>Saturday</b>!
+          </div>
+          <div style="background:#e0f2fe;border:2px solid #0284c7;border-radius:10px;padding:7px 10px;display:flex;flex-direction:column;gap:5px;">
+            <div class="fd" style="font-size:14px;font-weight:900;color:#0c4a6e;">🌤️ What's the weather today? (Tap!)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">{wx_btns}</div>
+          </div>
+          <div class="fd" style="background:#fdf2f8;border:2px solid #db2777;border-radius:10px;padding:7px 10px;font-size:14.5px;font-weight:900;color:#9d174d;text-align:center;">
+            👋 Hello! How are you today?<br/><span style="color:#1e1b4b;">😊 I'm fine! · 🤩 I'm great! · 😴 I'm tired!</span>
+          </div>
         </div>
-        <div class="card" style="border-color:#0284c7;background:#0f172a;padding:8px;">
-          <video id="hello-vid" controls playsinline style="width:100%;height:100%;border-radius:10px;object-fit:contain;" onplay="startClock()">
-            <source src="{uris['hello']}" type="video/mp4"/>
+        <div class="card" style="border-color:#f59e0b;background:#0f172a;padding:8px;gap:6px;">
+          <div class="fd" style="background:#fef3c7;color:#78350f;font-weight:900;font-size:13.5px;padding:4px 12px;border-radius:8px;width:100%;text-align:center;">
+            🎵 Warm-Up Song: "Friday!" — 🙌 Hands up every time you hear a DAY of the week!
+          </div>
+          <video id="hello-vid" controls playsinline style="width:100%;flex:1;min-height:0;border-radius:10px;object-fit:contain;" onplay="startClock()">
+            <source src="{uris['friday']}" type="video/mp4"/>
           </video>
         </div>
       </div>

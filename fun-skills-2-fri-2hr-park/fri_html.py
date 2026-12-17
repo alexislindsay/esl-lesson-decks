@@ -13,7 +13,7 @@ def b64(path: Path, mime: str) -> str:
 
 def build_html():
     uris = {
-        "hello": b64(ASSETS / "hello_song.mp4", "video/mp4"),
+        "friday": b64(ASSETS / "friday_song.mp4", "video/mp4"),
         "t2": b64(ASSETS / "track2_bags.mp3", "audio/mpeg"),
         "gb": b64(ASSETS / "goodbye_chant.mp3", "audio/mpeg"),
         "bags": b64(ASSETS / "p6_bags_abcd.png", "image/png"),
@@ -43,7 +43,8 @@ body{{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:#fffbeb;color
 .banner{{border:2.5px solid #4f46e5;border-radius:14px;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}}
 .card{{background:#fff;border:2.5px solid #cbd5e1;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(15,23,42,.06);min-height:0}}
 button{{cursor:pointer;border:none;transition:transform .1s}} button:active{{transform:scale(.97)}}
-.plan-pill{{background:#eef2ff;border:2px solid #818cf8;border-radius:10px;padding:7px 12px;font-weight:900;font-size:15px;color:#1e1b4b}}
+.wx-chip{{background:#fff;border:2px solid #0284c7;border-radius:8px;padding:4px 9px;font-weight:900;font-size:13px;color:#0c4a6e}}
+.wx-chip.wx-on{{background:#0284c7;color:#fff}}
 .sp-row{{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid;border-radius:9px;padding:3.5px 12px;font-weight:900;font-size:17px}}
 .audio-bar{{background:#1e1b4b;color:#fff;border-radius:12px;padding:7px 12px;display:flex;align-items:center;gap:10px;flex-shrink:0}}
 .song-btn{{background:#f59e0b;color:#1e1b4b;font-weight:900;font-size:14px;padding:6px 14px;border-radius:9px}}
@@ -60,8 +61,8 @@ button{{cursor:pointer;border:none;transition:transform .1s}} button:active{{tra
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:10px;">
     <span class="fd" style="background:#f59e0b;color:#1e1b4b;font-weight:900;padding:3px 10px;border-radius:8px;font-size:13px;">CLASS IV C · 2 HR</span>
-    <span id="step-lbl" class="fd" style="font-weight:900;font-size:15px;">1. Welcome + Hello! Song</span>
-    <span id="tgt-lbl" style="font-size:12px;color:#c7d2fe;font-weight:700;">5 min · Warm-Up</span>
+    <span id="step-lbl" class="fd" style="font-weight:900;font-size:15px;">1. Happy Friday! Days, Weather &amp; Song</span>
+    <span id="tgt-lbl" style="font-size:12px;color:#c7d2fe;font-weight:700;">6 min · Pop Warm-Up</span>
   </div>
   <div style="display:flex;align-items:center;gap:8px;">
     <span id="clk" class="fd" style="background:#312e81;color:#fde68a;font-weight:900;padding:4px 10px;border-radius:8px;font-size:14px;">⏱ 00:00</span>
