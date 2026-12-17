@@ -4,7 +4,7 @@ import base64
 import json
 from pathlib import Path
 
-from robot_data import ASSETS, BASE_DIR, COLOURS, ROBOT_PARTS, SIMON_CARDS, TEACHER_NOTES
+from robot_data import ASSETS, BASE_DIR, BODY_FC, COLOURS, ROBOT_PARTS, SIMON_CARDS, TEACHER_NOTES
 
 
 def to_uri(path: Path, mime: str) -> str:
@@ -13,9 +13,20 @@ def to_uri(path: Path, mime: str) -> str:
 
 def build_html():
     rob_uri = to_uri(ASSETS / "robot_parts.jpg", "image/jpeg")
+    hello_uri = to_uri(ASSETS / "hello_song.mp4", "video/mp4")
+    doc_uri = to_uri(ASSETS / "doctor_doctor.mp4", "video/mp4")
     hs_uri = to_uri(ASSETS / "head_shoulders.mp4", "video/mp4")
     gif_uri = to_uri(ASSETS / "notebook_write.gif", "image/gif")
     gb_uri = to_uri(ASSETS / "goodbye_chant.mp3", "audio/mpeg")
+    body_imgs = {k: to_uri(ASSETS / "body_fc" / f"{k}.jpg", "image/jpeg") for k in ("eye", "ear", "nose", "arm", "foot")}
+    bfc_parts = []
+    for ico, lbl, c in BODY_FC:
+        vis = f'<img src="{body_imgs[ico[4:]]}" alt="{lbl}" style="height:86px;max-width:92%;object-fit:contain;"/>' if ico.startswith("IMG_") else f'<div style="font-size:56px;line-height:1;">{ico}</div>'
+        bfc_parts.append(
+            f'<button class="card" onclick="openBFC(\'{ico}\',\'{lbl.upper()}\',\'{c}\')" style="border-color:{c};gap:6px;padding:6px;">'
+            f'{vis}<span class="fd" style="background:{c};color:#fff;font-weight:900;font-size:14.5px;padding:2px 12px;border-radius:999px;">👆 Tap</span></button>'
+        )
+    bfc_html = "".join(bfc_parts)
 
     simon_html = "".join(
         f'<button class="card" onclick="spotSimon(\'{ico}\',\'{w}\',\'{cmd}\',\'{c}\')" style="border-color:{c};gap:5px;cursor:pointer;">'
@@ -79,7 +90,7 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
   <header class="topbar">
     <div class="top-l">
       <button onclick="goTo(0)" class="step-pill fd">🤖 Hour 2</button>
-      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 6</span>
+      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 8</span>
       <span id="top-title" class="fd" style="font-weight:900;font-size:15px;color:#1e1b4b;">Move Your Body!</span>
     </div>
     <div class="top-r">
@@ -95,23 +106,44 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
   <div class="stage-wrap">
     <button class="nav-arrow" onclick="stepSlide(-1)">◀</button>
     <main class="stage">
-      <!-- SLIDE 1: HEAD SHOULDERS KNEES AND TOES -->
-      <section class="slide active" data-step="1. Head, Shoulders, Knees &amp; Toes!" data-target="8 min · TPR Song!">
-        <div class="banner" style="background:#eef2ff;border-color:#4f46e5;"><h1 class="fd" style="font-size:22px;color:#1e1b4b;">🎵 Hour 2 Energizer: Head, Shoulders, Knees &amp; Toes!</h1><span class="fd" style="background:#4f46e5;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">Stand Up!</span></div>
-        <div class="card" style="flex:1;border-color:#4f46e5;gap:14px;">
-          <div class="fd" style="font-size:31px;font-weight:900;color:#1e1b4b;line-height:1.5;">
-            🧠 <b>HEAD</b>, 🤷 <b>SHOULDERS</b>, 🦵 <b>KNEES</b> and 🦶 <b>TOES</b>!<br/>
-            🧠 <b>HEAD</b>, 🤷 <b>SHOULDERS</b>, 🦵 <b>KNEES</b> and 🦶 <b>TOES</b>!<br/>
-            👀 <b>EYES</b> and 👂 <b>EARS</b> and 👄 <b>MOUTH</b> and 👃 <b>NOSE</b>!<br/>
-            🧠 <b>HEAD</b>, 🤷 <b>SHOULDERS</b>, 🦵 <b>KNEES</b> and 🦶 <b>TOES</b>!
-          </div>
+      <!-- SLIDE 1: HELLO SONG + PLAN -->
+      <section class="slide active" data-step="1. Welcome &amp; Hello Song!" data-target="5 min · Fun Skills 1">
+        <div class="banner"><h1 class="fd" style="font-size:21px;color:#1e1b4b;">🤖 Move Your Body! Songs, Body Flashcards &amp; Colourful Robot!</h1><span class="fd" style="background:#4f46e5;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">55 Min</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;flex:1;min-height:0;">
+          <button class="card" onclick="goTo(1)" style="border-color:#f59e0b;gap:4px;"><span style="font-size:32px;">🎵</span><b class="fd" style="font-size:20px;">1. Doctor &amp; Body Songs</b><span class="fd" style="background:#f59e0b;color:#fff;padding:2px 11px;border-radius:999px;font-size:13px;font-weight:900;">10 min</span></button>
+          <button class="card" onclick="goTo(2)" style="border-color:#0284c7;gap:4px;"><span style="font-size:32px;">👀</span><b class="fd" style="font-size:20px;">2. 8 Body Parts Cards</b><span class="fd" style="background:#0284c7;color:#fff;padding:2px 11px;border-radius:999px;font-size:13px;font-weight:900;">8 min</span></button>
+          <button class="card" onclick="goTo(3)" style="border-color:#10b981;gap:4px;"><span style="font-size:32px;">🕺</span><b class="fd" style="font-size:20px;">3. Simon Says &amp; Robot</b><span class="fd" style="background:#10b981;color:#fff;padding:2px 11px;border-radius:999px;font-size:13px;font-weight:900;">12 min</span></button>
+          <button class="card" onclick="goTo(6)" style="border-color:#db2777;gap:4px;"><span style="font-size:32px;">✏️</span><b class="fd" style="font-size:20px;">4. Draw &amp; Label Robot!</b><span class="fd" style="background:#db2777;color:#fff;padding:2px 11px;border-radius:999px;font-size:13px;font-weight:900;">25 min</span></button>
         </div>
         <div class="vid-bar">
-          <div id="hs-box" class="vid-box"><video id="hs-vid" controls playsinline preload="auto" src="{hs_uri}"></video></div>
-          <div style="flex:1;"><div class="fd" style="font-size:17px;font-weight:900;color:#fde68a;">🎵 Super Simple Songs — Head, Shoulders, Knees &amp; Toes!</div><div style="font-size:12.5px;color:#e0e7ff;">🐢 SLOW → 🚶 NORMAL → 🚀 SUPER FAST!</div></div>
-          <button onclick="playHS()" class="song-btn fd">▶ Play / Pause</button>
-          <button id="exp-hs" onclick="toggleExp()" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:13px;padding:7px 12px;border-radius:10px;">⛶ Bigger</button>
+          <div id="h-box" class="vid-box"><video id="h-vid" controls playsinline preload="metadata" src="{hello_uri}"></video></div>
+          <div style="flex:1;"><div class="fd" style="font-size:17px;font-weight:900;color:#fde68a;">🎵 Super Simple Songs — Hello!</div><div style="font-size:12.5px;color:#e0e7ff;">"Hello! Hello! How are you?"</div></div>
+          <button onclick="playV('h-vid')" class="song-btn fd">▶ Play / Pause</button>
+          <button id="exp-h" onclick="toggleExp('h-box','exp-h')" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:13px;padding:7px 12px;border-radius:10px;">⛶ Bigger</button>
         </div>
+      </section>
+
+      <!-- SLIDE 2: SONG-HEAVY ENERGIZER (DOCTOR DOCTOR + HEAD SHOULDERS!) -->
+      <section class="slide" data-step="2. Body Songs: Doctor &amp; Head Shoulders!" data-target="10 min · Stand Up!">
+        <div class="banner" style="background:#eef2ff;border-color:#4f46e5;"><h2 class="fd" style="font-size:21px;color:#1e1b4b;">🎵 Song Time! Doctor, Doctor &amp; Head, Shoulders, Knees &amp; Toes!</h2><span class="fd" style="background:#4f46e5;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">Stand Up!</span></div>
+        <div class="vid-bar" style="flex:1;justify-content:space-between;">
+          <div id="doc-box" class="vid-box" style="width:210px;height:118px;"><video id="doc-vid" controls playsinline preload="metadata" src="{doc_uri}"></video></div>
+          <div style="flex:1;"><div class="fd" style="font-size:19px;font-weight:900;color:#fde68a;">🩺 Song 1: Doctor, Doctor! (Super Simple Songs)</div><div style="font-size:13px;color:#e0e7ff;">Stand up &amp; act it out!</div></div>
+          <button onclick="playV('doc-vid')" class="song-btn fd">▶ Play / Pause</button>
+          <button id="exp-doc" onclick="toggleExp('doc-box','exp-doc')" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:13px;padding:7px 12px;border-radius:10px;">⛶ Bigger</button>
+        </div>
+        <div class="vid-bar" style="flex:1;justify-content:space-between;">
+          <div id="hs-box" class="vid-box" style="width:210px;height:118px;"><video id="hs-vid" controls playsinline preload="metadata" src="{hs_uri}"></video></div>
+          <div style="flex:1;"><div class="fd" style="font-size:19px;font-weight:900;color:#fde68a;">🎵 Song 2: Head, Shoulders, Knees &amp; Toes!</div><div style="font-size:13px;color:#e0e7ff;">🐢 SLOW → 🚶 NORMAL → 🚀 SUPER FAST!</div></div>
+          <button onclick="playV('hs-vid')" class="song-btn fd">▶ Play / Pause</button>
+          <button id="exp-hs" onclick="toggleExp('hs-box','exp-hs')" class="fd" style="background:#f59e0b;color:#0f172a;font-weight:900;font-size:13px;padding:7px 12px;border-radius:10px;">⛶ Bigger</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 8 GIANT SPOTLIGHT BODY-PARTS FLASHCARDS -->
+      <section class="slide" data-step="3. 8 Body Parts Flashcards!" data-target="8 min · Tap to Zoom!">
+        <div class="banner" style="background:#e0f2fe;border-color:#0284c7;"><h2 class="fd" style="font-size:20px;color:#0c4a6e;">👀 Tap Any Body Part Card to Zoom BIG &amp; Elicit!</h2></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:10px;flex:1;min-height:0;">{bfc_html}</div>
       </section>
 
       <!-- SLIDE 2: SIMON SAYS -->
@@ -180,6 +212,14 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
   </div>
 </div>
 
+<div id="bfc-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card" onclick="tapBFC()" style="text-align:center;min-height:66vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;position:relative;">
+    <button onclick="event.stopPropagation();document.getElementById('bfc-modal').classList.remove('open')" class="fd" style="position:absolute;top:14px;right:14px;background:#e11d48;color:#fff;font-weight:900;padding:6px 14px;border-radius:10px;">✕ Back</button>
+    <div id="bfc-vis" style="font-size:120px;line-height:1;"></div>
+    <div id="bfc-lbl" class="fd" style="font-size:50px;font-weight:900;min-height:60px;"></div>
+    <div id="bfc-hint" class="fd" style="font-size:16px;font-weight:900;color:#4f46e5;background:#eef2ff;padding:5px 16px;border-radius:999px;">👆 Tap card to reveal word!</div>
+  </div>
+</div>
 <div id="sim-modal" class="modal-bg" onclick="this.classList.remove('open')">
   <div class="modal-card" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
     <div id="sim-ico" style="font-size:96px;line-height:1;"></div>
@@ -193,17 +233,20 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
 <script>
 const NOTES = {json.dumps(TEACHER_NOTES)};
 const COLS = {json.dumps(COLOURS)};
+const BIMGS = {json.dumps(body_imgs)};
 const GB_SRC = {json.dumps(gb_uri)};
 const slides = Array.from(document.querySelectorAll('.slide'));
-let cur = 0, clsSec = 0, clsIv = null, clsOn = false, crRem = 1500, crIv = null, ci = 0;
+let cur = 0, clsSec = 0, clsIv = null, clsOn = false, crRem = 1500, crIv = null, ci = 0, bfcW = '', bfcR = false;
 const drawCls = () => {{ const e = document.getElementById('cls-clock'); e.textContent = String(Math.floor(clsSec/60)).padStart(2,'0')+':'+String(clsSec%60).padStart(2,'0'); e.style.color = clsSec>=3000?'#dc2626':'#059669'; }};
 function startCls(){{ if(clsOn)return; clsOn=true; document.getElementById('cls-dot').style.background='#10b981'; clsIv=setInterval(()=>{{clsSec++;drawCls();}},1000); drawCls(); }}
 function toggleCls(){{ if(!clsOn){{startCls();return;}} if(clsIv){{clearInterval(clsIv);clsIv=null;document.getElementById('cls-dot').style.background='#f59e0b';}}else{{document.getElementById('cls-dot').style.background='#10b981';clsIv=setInterval(()=>{{clsSec++;drawCls();}},1000);}} }}
 function resetCls(){{ clearInterval(clsIv);clsIv=null;clsSec=0;clsOn=false;document.getElementById('cls-dot').style.background='#94a3b8';document.getElementById('cls-clock').textContent='00:00'; }}
-function render(){{ slides.forEach((s,i)=>s.classList.toggle('active',i===cur)); const s=slides[cur]; document.getElementById('top-step').textContent=(cur+1)+' / '+slides.length; document.getElementById('top-title').textContent=s.dataset.step||''; document.getElementById('top-target').textContent=s.dataset.target||''; document.getElementById('notes-body').textContent=NOTES[cur]||''; if(cur!==0){{const v=document.getElementById('hs-vid');if(v&&!v.paused)v.pause();}} }}
-function playHS(){{ const v=document.getElementById('hs-vid'); if(v.paused){{startCls();v.play();}}else v.pause(); }}
-function toggleExp(){{ const on=document.getElementById('hs-box').classList.toggle('expanded'); document.getElementById('exp-hs').textContent=on?'✕ Smaller':'⛶ Bigger'; }}
-document.getElementById('hs-vid')?.addEventListener('play',startCls);
+function render(){{ slides.forEach((s,i)=>s.classList.toggle('active',i===cur)); const s=slides[cur]; document.getElementById('top-step').textContent=(cur+1)+' / '+slides.length; document.getElementById('top-title').textContent=s.dataset.step||''; document.getElementById('top-target').textContent=s.dataset.target||''; document.getElementById('notes-body').textContent=NOTES[cur]||''; ['h-vid','doc-vid','hs-vid'].forEach(id=>{{const v=document.getElementById(id);if(v&&!v.paused)v.pause();}}); }}
+function playV(id){{ const v=document.getElementById(id); if(v.paused){{startCls();v.play();}}else v.pause(); }}
+function toggleExp(b,btn){{ const on=document.getElementById(b).classList.toggle('expanded'); document.getElementById(btn).textContent=on?'✕ Smaller':'⛶ Bigger'; }}
+document.getElementById('h-vid')?.addEventListener('play',startCls);
+function openBFC(ico,w,c){{ bfcW=w; bfcR=false; const v=document.getElementById('bfc-vis'); if(ico.startsWith('IMG_'))v.innerHTML='<img src="'+BIMGS[ico.slice(4)]+'" style="height:48vh;max-width:88%;object-fit:contain;border-radius:14px;"/>'; else v.textContent=ico; document.getElementById('bfc-lbl').textContent=''; document.getElementById('bfc-lbl').style.color=c; document.getElementById('bfc-hint').textContent='👆 Tap card to reveal word!'; document.getElementById('bfc-modal').classList.add('open'); }}
+function tapBFC(){{ if(!bfcR){{ bfcR=true; document.getElementById('bfc-lbl').textContent=bfcW; document.getElementById('bfc-hint').textContent='✅ Tap again to go back!'; speak(bfcW.toLowerCase().split('/')[0]); }}else document.getElementById('bfc-modal').classList.remove('open'); }}
 function goTo(i){{ const n=Math.max(0,Math.min(slides.length-1,i)); if(n!==cur)startCls(); cur=n; render(); }}
 function stepSlide(d){{ goTo(cur+d); }}
 document.addEventListener('keydown',e=>{{ if(e.key==='ArrowRight')stepSlide(1); if(e.key==='ArrowLeft')stepSlide(-1); if(e.key==='Escape'){{closeNotes();document.getElementById('sim-modal').classList.remove('open');}} }});

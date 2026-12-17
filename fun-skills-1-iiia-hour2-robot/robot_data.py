@@ -56,13 +56,27 @@ COLOURS = [
     ("pink", "#db2777"), ("black", "#1e293b"),
 ]
 
+# 8 Body Parts Flashcards (5 Official Cambridge Starters cards + 3 big icons!)
+BODY_FC = [
+    ("IMG_eye", "eye / eyes", "#0284c7"),
+    ("IMG_ear", "ear / ears", "#7c3aed"),
+    ("IMG_nose", "nose", "#ea580c"),
+    ("IMG_arm", "arm / arms", "#dc2626"),
+    ("IMG_foot", "foot / feet", "#059669"),
+    ("😊", "head", "#4f46e5"),
+    ("✋", "hand / hands", "#db2777"),
+    ("🦵", "leg / legs", "#d97706"),
+]
+
 TEACHER_NOTES = [
-    "SLIDE 1 (Hour 2 Energizer: Head, Shoulders, Knees and Toes!, 8 min): Stand up! Sing & do the actions slow -> normal -> SUPER FAST! Directly launches Fun Skills 1 Unit 3 ('Move your body!').",
-    "SLIDE 2 (Simon Says! Body Parts Game, 7 min): Tap any card to spotlight it! Say 'Simon says, touch your head!' -> everyone touches. Say 'Touch your nose!' (NO Simon says!) -> catch them out! Zero prep, huge laughs!",
-    "SLIDE 3 (Meet the Colourful Robot — Tap to Label!, 8 min): Point to each part of the robot on the left & elicit the word ('What's this?' -> 'head!'). Tap the 6 pills on the right to reveal & hear: head, body, arms, hands, legs, feet!",
-    "SLIDE 4 (Unit 3 Model: 'It's got a ___ ___!', 5 min): Tap 'Change Colours!' a few times so students see EVERY robot can have DIFFERENT colours (never copy just one colour!). Drill 'It's got a [colour] head!' and 'It's got [colour] arms!'",
-    "SLIDE 5 (30-Min CALM CRAFT: Draw, Colour & Label YOUR Robot!, 30 min): PEACEFUL TIME FOR YOU! Hand out paper (or use notebooks). Start the 25-min timer. Students draw their own robot, colour EVERY body part their favourite colours, and LABEL all 6 parts (head, body, arms, legs, hands, feet) using the Word Bank on the board! Walk around, praise, and sip your coffee!",
-    "SLIDE 6 (Show & Tell + Goodbye Song, 5 min): Invite 3-4 volunteers to hold up their robot and say 1 sentence ('It's got a green head!'). Tidy up & play your custom Goodbye Chant Song!",
+    "SLIDE 1 (Hello Song + Plan, 5 min): Play Super Simple Songs 'Hello!' MP4! Auto-start count-up class timer begins automatically!",
+    "SLIDE 2 (Song-Heavy Body Energizer, 10 min): Stand up! Play BOTH 'Doctor, Doctor!' MP4 AND 'Head, Shoulders, Knees & Toes!' MP4 — zero prep, huge engagement!",
+    "SLIDE 3 (8 Giant Spotlight Body-Parts Flashcards, 8 min): Tap any card -> pops up HUGE (picture only!) -> elicit the word -> tap again to reveal & hear in British English!",
+    "SLIDE 4 (Simon Says! Body Parts Game, 6 min): Tap any card to spotlight it! Say 'Simon says, touch your head!' -> everyone touches. Freeze if NO 'Simon says!'",
+    "SLIDE 5 (Meet the Colourful Robot — Tap to Label!, 6 min): Elicit & tap all 6 Fun Skills 1 Unit 3 robot body parts: head, body, arms, hands, legs, feet!",
+    "SLIDE 6 (Unit 3 Model: 'It's got a ___ ___!', 4 min): Tap 'Change Colours!' so students see every robot can have DIFFERENT colours!",
+    "SLIDE 7 (25-Min CALM CRAFT: Draw, Colour & Label YOUR Robot!, 25 min): PEACEFUL TIME FOR YOU! Start the 25-min timer. Kids draw, colour & label all 6 body parts from the Word Bank!",
+    "SLIDE 8 (Show & Tell + Goodbye Song, 4 min): Volunteers hold up their robot ('It's got a green head!') -> play your custom Goodbye Chant Song!",
 ]
 
 
