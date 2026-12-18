@@ -19,7 +19,7 @@ def build_html():
     hs_uri = to_uri(ASSETS / "head_shoulders.mp4", "video/mp4")
     gif_uri = to_uri(ASSETS / "notebook_write.gif", "image/gif")
     gb_uri = to_uri(ASSETS / "goodbye_chant.mp3", "audio/mpeg")
-    body_imgs = {k: to_uri(ASSETS / "body_fc" / f"{k}.jpg", "image/jpeg") for k in ("eye", "ear", "nose", "arm", "foot")}
+    body_imgs = {k: to_uri(ASSETS / "body_fc" / f"{k}.jpg", "image/jpeg") for k in ("eye", "ear", "nose", "arm", "foot", "head")}
     bfc_parts = []
     for ico, lbl, c in BODY_FC:
         vis = f'<img src="{body_imgs[ico[4:]]}" alt="{lbl}" style="height:86px;max-width:92%;object-fit:contain;"/>' if ico.startswith("IMG_") else f'<div style="font-size:56px;line-height:1;">{ico}</div>'

@@ -63,7 +63,7 @@ BODY_FC = [
     ("IMG_nose", "nose", "#ea580c"),
     ("IMG_arm", "arm / arms", "#dc2626"),
     ("IMG_foot", "foot / feet", "#059669"),
-    ("😊", "head", "#4f46e5"),
+    ("IMG_head", "head", "#4f46e5"),
     ("✋", "hand / hands", "#db2777"),
     ("🦵", "leg / legs", "#d97706"),
 ]
