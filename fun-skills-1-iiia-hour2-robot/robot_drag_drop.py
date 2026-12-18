@@ -1,40 +1,38 @@
-"""Interactive Drag-and-Drop (and Tap-to-Place) Label the Robot Slide 5 builder for HTML5 deck."""
+"""Interactive Drag-and-Drop (and Tap-to-Place) Label the Robot Slide 5 with classic diagonal-to-horizontal callout lines."""
 
 
 def build_robot_drag_slide(rob_uri: str) -> str:
-    # 3 left slots (head, arms, legs) + 3 right slots (body, hands, feet) aligned to robot_parts.jpg
-    left_slots = [
-        ("head", "22%", "#0284c7"),
-        ("arms", "49%", "#dc2626"),
-        ("legs", "75%", "#059669"),
+    # (part, dot_x, dot_y, elbow_x, elbow_y, box_x, side, col) in 1000x500 diagram space (robot spans x=320..680, y=10..490)
+    callouts = [
+        ("head",  446, 140, 345,  90, 240, "left",  "#0284c7"),
+        ("arms",  417, 250, 325, 235, 240, "left",  "#dc2626"),
+        ("legs",  464, 370, 345, 395, 240, "left",  "#059669"),
+        ("body",  548, 242, 655, 110, 755, "right", "#ca8a04"),
+        ("hands", 618, 298, 690, 270, 755, "right", "#ea580c"),
+        ("feet",  560, 423, 665, 420, 755, "right", "#7c3aed"),
     ]
-    right_slots = [
-        ("body", "38%", "#ca8a04"),
-        ("hands", "60%", "#ea580c"),
-        ("feet", "84%", "#7c3aed"),
-    ]
-    # Shuffled word bank pills at the bottom
     bank = [
         ("feet", "#7c3aed"), ("head", "#0284c7"), ("hands", "#ea580c"),
         ("body", "#ca8a04"), ("legs", "#059669"), ("arms", "#dc2626"),
     ]
 
-    def slot_html(part: str, top: str, col: str, side: str) -> str:
-        line = '<div style="flex:1;height:3px;border-top:3px dashed #64748b;min-width:26px;"></div>'
-        dot = f'<div style="width:12px;height:12px;border-radius:50%;background:{col};flex-shrink:0;"></div>'
-        box = (
+    svg_lines = []
+    slot_boxes = []
+    for part, dx, dy, ex, ey, bx, side, col in callouts:
+        svg_lines.append(
+            f'<polyline points="{dx},{dy} {ex},{ey} {bx},{ey}" fill="none" stroke="{col}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="{dx}" cy="{dy}" r="8" fill="{col}" stroke="#ffffff" stroke-width="3"/>'
+        )
+        top_pct = f"{ey / 5:.1f}%"
+        pos = "left:2%;width:22%;" if side == "left" else "left:75.5%;width:22%;"
+        slot_boxes.append(
             f'<div class="drop-slot fd" data-part="{part}" data-col="{col}" '
+            f'style="position:absolute;top:{top_pct};transform:translateY(-50%);{pos}border-color:{col};" '
             f'ondragover="event.preventDefault();this.classList.add(\'over\')" '
             f'ondragleave="this.classList.remove(\'over\')" '
-            f'ondrop="dropLbl(event,this)" onclick="tapSlot(this)">__________</div>'
+            f'ondrop="dropLbl(event,this)" onclick="tapSlot(this)">________</div>'
         )
-        inner = f"{box}{line}{dot}" if side == "left" else f"{dot}{line}{box}"
-        pos = f"left:14px;right:61%;" if side == "left" else f"left:61%;right:14px;"
-        return f'<div style="position:absolute;top:{top};transform:translateY(-50%);{pos}display:flex;align-items:center;gap:6px;">{inner}</div>'
 
-    slots_html = "".join(slot_html(p, t, c, "left") for p, t, c in left_slots) + "".join(
-        slot_html(p, t, c, "right") for p, t, c in right_slots
-    )
     pills_html = "".join(
         f'<div class="drag-pill fd" draggable="true" data-part="{p}" data-col="{c}" '
         f'ondragstart="dragLbl(event,this)" onclick="pickLbl(this)" '
@@ -53,9 +51,12 @@ def build_robot_drag_slide(rob_uri: str) -> str:
             <button onclick="resetSlots()" class="fd" style="background:#fff;border:2px solid #10b981;color:#065f46;font-weight:900;font-size:12.5px;padding:4px 10px;border-radius:9px;">↺ Reset</button>
           </div>
         </div>
-        <div class="card" style="flex:1;position:relative;border-color:#10b981;padding:6px;background:#fff;overflow:hidden;">
-          <img src="{rob_uri}" alt="Colourful Robot" style="height:96%;max-width:44%;object-fit:contain;pointer-events:none;"/>
-          {slots_html}
+        <div class="card" style="flex:1;border-color:#10b981;padding:6px;background:#fff;overflow:hidden;">
+          <div style="position:relative;aspect-ratio:2/1;height:100%;max-width:100%;margin:0 auto;">
+            <img src="{rob_uri}" alt="Colourful Robot" style="position:absolute;left:32%;top:2%;width:36%;height:96%;object-fit:contain;pointer-events:none;"/>
+            <svg viewBox="0 0 1000 500" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">{"".join(svg_lines)}</svg>
+            {"".join(slot_boxes)}
+          </div>
         </div>
         <div class="banner" style="background:#eef2ff;border-color:#4f46e5;justify-content:center;flex-wrap:wrap;gap:10px;padding:8px 12px;">
           <span class="fd" style="font-size:14.5px;font-weight:900;color:#3730a3;">🏷️ Labels:</span>
@@ -65,10 +66,10 @@ def build_robot_drag_slide(rob_uri: str) -> str:
 
 
 DRAG_CSS = """
-.drop-slot{min-width:146px;padding:7px 14px;background:#fffbeb;border:3px dashed #94a3b8;border-radius:12px;font-size:21px;font-weight:900;color:#94a3b8;text-align:center;cursor:pointer;transition:all .15s;}
-.drop-slot.over{border-color:#4f46e5;background:#eef2ff;transform:scale(1.05);}
-.drop-slot.done{border-style:solid;border-color:#059669;background:#d1fae5;color:#065f46;}
-.drop-slot.wrong{border-color:#dc2626;background:#fee2e2;color:#991b1b;}
+.drop-slot{padding:7px 10px;background:#fffbeb;border:3px dashed #94a3b8;border-radius:12px;font-size:20px;font-weight:900;color:#94a3b8;text-align:center;cursor:pointer;transition:all .15s;}
+.drop-slot.over{border-color:#4f46e5;background:#eef2ff;transform:translateY(-50%) scale(1.06)!important;}
+.drop-slot.done{border-style:solid;border-color:#059669!important;background:#d1fae5;color:#065f46;}
+.drop-slot.wrong{border-color:#dc2626!important;background:#fee2e2;color:#991b1b;}
 .drag-pill{padding:7px 20px;border-radius:999px;font-size:20px;font-weight:900;cursor:grab;box-shadow:0 3px 8px rgba(15,23,42,.18);transition:transform .12s,opacity .15s;}
 .drag-pill.picked{outline:4px solid #f59e0b;transform:scale(1.1);}
 .drag-pill.used{opacity:.28;pointer-events:none;text-decoration:line-through;}
@@ -104,7 +105,7 @@ function revAllSlots(){
   document.getElementById('rob-score').textContent = '6 / 6'; pickedPart = null;
 }
 function resetSlots(){
-  document.querySelectorAll('.drop-slot').forEach(s=>{ s.textContent='__________'; s.classList.remove('done','over','wrong'); });
+  document.querySelectorAll('.drop-slot').forEach(s=>{ s.textContent='________'; s.classList.remove('done','over','wrong'); });
   document.querySelectorAll('.drag-pill').forEach(p=>p.classList.remove('used','picked'));
   document.getElementById('rob-score').textContent = '0 / 6'; pickedPart = null;
 }
