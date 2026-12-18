@@ -22,16 +22,15 @@ def build_all_slides(uris: dict) -> str:
         for n, c, w in SPELL_PART2
     )
     fc_html = "".join(
-        f'<button class="card fc-card" onclick="openSpot(\'fc\',{i})" style="border-color:{col};padding:6px;gap:3px;">'
-        f'<img src="{uris["fc"][slug]}" alt="{lbl}" style="height:98px;max-width:100%;object-fit:contain;"/>'
-        f'<span class="fd" style="font-size:16px;font-weight:900;color:{col};">{lbl}</span></button>'
+        f'<button class="card fc-card" id="fc-{i}" onclick="openSpot(\'fc\',{i})" style="border-color:{col};padding:6px;gap:4px;">'
+        f'<img src="{uris["fc"][slug]}" alt="Park item {i+1}" style="height:98px;max-width:100%;object-fit:contain;"/>'
+        f'<span class="spot-chip fd" style="background:{col};color:#fff;font-size:13.5px;font-weight:900;padding:2px 12px;border-radius:999px;">👆 Tap</span></button>'
         for i, (slug, lbl, col) in enumerate(PARK_FC)
     )
     act_html = "".join(
-        f'<button class="card act-card" onclick="openSpot(\'act\',{i})" style="border-color:{col};padding:6px;gap:4px;">'
-        f'<img src="{uris["act"][slug]}" alt="{verb}" style="height:142px;width:100%;object-fit:cover;border-radius:10px;"/>'
-        f'<span class="fd" style="font-size:17px;font-weight:900;color:{col};">{verb}</span>'
-        f'<span style="font-size:12px;font-weight:800;color:#475569;">{sent}</span></button>'
+        f'<button class="card act-card" id="act-{i}" onclick="openSpot(\'act\',{i})" style="border-color:{col};padding:6px;gap:5px;">'
+        f'<img src="{uris["act"][slug]}" alt="Park action {i+1}" style="height:158px;width:100%;object-fit:cover;border-radius:10px;"/>'
+        f'<span class="spot-chip fd" style="background:{col};color:#fff;font-size:14px;font-weight:900;padding:3px 14px;border-radius:999px;">👆 Tap to Reveal</span></button>'
         for i, (slug, verb, sent, col) in enumerate(ACTION_SCENES)
     )
     script_rows = "".join(

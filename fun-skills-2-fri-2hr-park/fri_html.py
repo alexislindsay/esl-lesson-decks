@@ -92,7 +92,7 @@ const FC = {fc_js};
 const ACT = {act_js};
 const YN = {yn_js};
 const slides = [...document.querySelectorAll('.slide')];
-let cur = 0, clkSec = 0, clkOn = false, spotList = FC, spotIdx = 0, spotRev = false, ynIdx = 0;
+let cur = 0, clkSec = 0, clkOn = false, spotList = FC, spotKind = 'fc', spotIdx = 0, spotRev = false, ynIdx = 0;
 
 function startClock() {{
   if (clkOn) return; clkOn = true;
@@ -137,7 +137,7 @@ function toggleSpell() {{
 
 // Giant Spotlight Modal
 function openSpot(kind, idx) {{
-  spotList = kind === 'fc' ? FC : ACT; spotIdx = idx; spotRev = false;
+  spotKind = kind; spotList = kind === 'fc' ? FC : ACT; spotIdx = idx; spotRev = false;
   const item = spotList[idx];
   document.getElementById('spot-img').src = item.img;
   document.getElementById('spot-word').style.display = 'none';
@@ -153,6 +153,8 @@ function spotTap() {{
     w.textContent = item.lbl; w.style.display = 'block';
     if (item.sub) {{ sub.textContent = item.sub; sub.style.display = 'block'; }}
     document.getElementById('spot-hint').style.display = 'none';
+    const card = document.getElementById(spotKind + '-' + spotIdx);
+    if (card) {{ const ch = card.querySelector('.spot-chip'); if (ch) ch.textContent = item.lbl; }}
     speakGB(item.sub || item.lbl);
   }} else {{ speakGB(item.sub || item.lbl); }}
 }}
