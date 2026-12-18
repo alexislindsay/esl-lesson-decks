@@ -19,6 +19,7 @@ def build_html():
         "bags": b64(ASSETS / "p6_bags_abcd.png", "image/png"),
         "nb_gif": b64(ASSETS / "notebook_write.gif", "image/gif"),
         "poster": b64(ASSETS / "kite_day_poster.jpg", "image/jpeg"),
+        "drama": b64(ASSETS / "kite_day_drama.mp4", "video/mp4"),
         "fc": {s: b64(FC_DIR / f"{s}.jpg", "image/jpeg") for s, _, _ in PARK_FC},
         "act": {s: b64(ACT_DIR / f"{s}.jpg", "image/jpeg") for s, _, _, _ in ACTION_SCENES},
     }

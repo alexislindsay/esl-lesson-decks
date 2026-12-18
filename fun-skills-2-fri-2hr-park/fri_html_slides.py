@@ -180,24 +180,16 @@ def build_all_slides(uris: dict) -> str:
       </div>
     </section>
 
-    <!-- S7: DRAMA VIDEO PLACEHOLDER (1-CLICK VIDEO LOADER!) -->
+    <!-- S7: DRAMA VIDEO — KITE DAY AT THE PARK! (EMBEDDED MP4) -->
     <section class="slide" data-step="7. Drama Video: Kite Day at the Park!" data-target="8 min · Watch Twice">
       <div class="banner" style="background:#fef3c7;border-color:#d97706;padding:5px 14px;">
         <h2 class="fd" style="font-size:20px;color:#78350f;">🎬 Drama Video: Kite Day at the Park!</h2>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <label class="fd" style="background:#d97706;color:#fff;font-weight:900;font-size:13px;padding:6px 13px;border-radius:9px;cursor:pointer;">
-            📂 Load Finished Video (.mp4)
-            <input type="file" accept="video/*" style="display:none;" onchange="loadDramaVideo(event)"/>
-          </label>
-          <button onclick="tryLocalDrama()" class="fd" style="background:#fff;border:2px solid #d97706;color:#78350f;font-weight:900;font-size:12.5px;padding:5px 10px;border-radius:9px;">▶ Try kite_day_drama.mp4</button>
-        </div>
+        <span class="fd" style="background:#d97706;color:#fff;font-weight:900;font-size:13px;padding:5px 13px;border-radius:9px;">🍿 Watch Twice &amp; Listen for Spelling!</span>
       </div>
-      <div class="card" style="flex:1;border-color:#d97706;background:#0f172a;padding:10px;position:relative;min-height:0;">
-        <div id="drama-placeholder" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;width:100%;">
-          <img src="{uris['poster']}" alt="Kite Day Park Info Booth" style="max-height:78%;max-width:95%;object-fit:contain;border-radius:12px;border:3px solid #f59e0b;"/>
-          <div class="fd" style="background:#fef3c7;color:#78350f;font-weight:900;font-size:15px;padding:6px 18px;border-radius:10px;">🎥 Video Placeholder — Click "📂 Load Finished Video (.mp4)" above once edited!</div>
-        </div>
-        <video id="drama-vid" controls playsinline style="display:none;width:100%;height:100%;border-radius:10px;object-fit:contain;"></video>
+      <div class="card" style="flex:1;border-color:#d97706;background:#0f172a;padding:10px;min-height:0;">
+        <video id="drama-vid" controls playsinline poster="{uris['poster']}" style="width:100%;height:100%;border-radius:10px;object-fit:contain;">
+          <source src="{uris['drama']}" type="video/mp4"/>
+        </video>
       </div>
     </section>
 

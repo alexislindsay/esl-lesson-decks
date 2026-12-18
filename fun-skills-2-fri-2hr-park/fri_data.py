@@ -93,6 +93,7 @@ DRAMA_SCRIPT = [
     ("R (Roxie):", "R-O-X-I-E  R-A-C-C-O-O-N.", "#db2777"),
     ("P (Paulie):", "P-A-U-L-I-E  P-I-G-E-O-N.", "#0284c7"),
     ("H (Ranger):", "Thanks! Go over there, on the grass, next to the apple tree.", "#059669"),
+    ("R & P (Together):", "Thanks! Goodbye!", "#7c3aed"),
 ]
 
 TEACHER_NOTES = [
@@ -102,7 +103,7 @@ TEACHER_NOTES = [
     "SLIDE 4 (Unit 2 Park Flashcards — 12 Giant Spotlight Cards, 10 min): Official Cambridge Pre A1 Starters cards! Tap any card to zoom HUGE (picture only) -> elicit -> tap again for British English word + audio.",
     "SLIDE 5 (6 Pixar Park Action Scenes — Roxie, Paulie, Larry & Rainy!, 12 min): Tap any scene to zoom HUGE! Elicit what each character is doing ('Larry Lizard is riding a bike!'). Drill '-ing' sentences!",
     "SLIDE 6 (Calm Silent YES / NO Game, 10 min): Students write YES on one side of paper and NO on the other. Show each Pixar scene + statement -> students SILENTLY hold up YES or NO -> tap Reveal!",
-    "SLIDE 7 (Kite Day at the Park — Drama Video Placeholder, 8 min): Click 'Load Finished Video (.mp4)' to load your finished Kite Day video directly (or drop kite_day_drama.mp4 in the same folder!). Watch twice!",
+    "SLIDE 7 (Kite Day at the Park — Drama Video!, 8 min): Press Play to watch the finished Kite Day at the Park cartoon with Roxie Raccoon, Paulie Pigeon, and the Alligator Park Ranger! Watch twice — remind them to listen for the spelling and the unison 'Thanks! Goodbye!' at the end!",
     "SLIDE 8 (Live Whiteboard / Lavagna — Copy the Script!, 15 min): QUIET WRITING TIME! Write the Kite Day script directly on the clean whiteboard (using Smartboard annotation OR the built-in marker pen!). Students copy it into their notebooks. Tap 'Script Peek' in the corner only if you want a quick reference.",
     "SLIDE 9 (Drama Time! Act It Out in Groups of 3, 20 min): Cast groups of 3: Ranger + Roxie Raccoon + Paulie Pigeon. Practise reading from notebooks (keep character names!) -> volunteers perform in front of the class!",
     "SLIDE 10 (BONUS — If Time: Draw & Label Your Park!, 0-15 min): Optional calm closer if drama wraps early! If drama & speaking take the whole block, skip straight to Goodbye!",

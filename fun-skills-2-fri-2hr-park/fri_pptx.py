@@ -113,13 +113,16 @@ def build_pptx():
                 add_txt(s, 7.85, 4.0, 4.7, 1.1, "Silently hold up YES or NO!", size=20, color=PINK, align=PP_ALIGN.CENTER)
             set_notes(s, 5)
 
-    # S16: DRAMA VIDEO PLACEHOLDER — Kite Day at the Park!
+    # S16: DRAMA VIDEO — Kite Day at the Park! (Embedded MP4!)
     sd = prs.slides.add_slide(blank); add_bg(sd, AMBER_LT)
-    add_header(sd, "🎬 Drama Video: Kite Day at the Park!", "8 min · Watch & Listen", AMBER)
+    add_header(sd, "🎬 Drama Video: Kite Day at the Park!", "8 min · Watch Twice", AMBER)
     add_rect(sd, 0.65, 1.25, 12.03, 5.75, WHITE, AMBER, 3.0)
-    add_img_fit(sd, ASSETS / "kite_day_poster.jpg", 1.2, 1.45, 10.9, 4.35)
-    add_rect(sd, 2.3, 5.95, 8.7, 0.82, AMBER)
-    add_txt(sd, 2.4, 5.98, 8.5, 0.76, "🎥 VIDEO PLACEHOLDER — Insert Kite_Day.mp4 here (or load in HTML deck!)", size=17, color=WHITE, align=PP_ALIGN.CENTER)
+    sd.shapes.add_movie(
+        str(ASSETS / "kite_day_drama.mp4"),
+        Inches(1.85), Inches(1.42), Inches(9.63), Inches(5.42),
+        poster_frame_image=str(ASSETS / "kite_day_poster.jpg"),
+        mime_type="video/mp4",
+    )
     set_notes(sd, 6)
 
     # S17: LIVE WHITEBOARD (LAVAGNA) — Clean Giant White Space for Teacher Annotation!
