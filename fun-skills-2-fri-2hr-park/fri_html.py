@@ -62,12 +62,12 @@ button{{cursor:pointer;border:none;transition:transform .1s}} button:active{{tra
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:10px;">
     <span class="fd" style="background:#f59e0b;color:#1e1b4b;font-weight:900;padding:3px 10px;border-radius:8px;font-size:13px;">CLASS IV C · 2 HR</span>
-    <span id="step-lbl" class="fd" style="font-weight:900;font-size:15px;">1. Happy Friday! Days, Weather &amp; Song</span>
-    <span id="tgt-lbl" style="font-size:12px;color:#c7d2fe;font-weight:700;">6 min · Pop Warm-Up</span>
+    <span id="step-lbl" class="fd" style="font-weight:900;font-size:15px;">1. Today's Agenda (2 Hours)</span>
+    <span id="tgt-lbl" style="font-size:12px;color:#c7d2fe;font-weight:700;">2 min · What We'll Learn!</span>
   </div>
   <div style="display:flex;align-items:center;gap:8px;">
     <span id="clk" class="fd" style="background:#312e81;color:#fde68a;font-weight:900;padding:4px 10px;border-radius:8px;font-size:14px;">⏱ 00:00</span>
-    <span id="pg" class="fd" style="font-weight:900;font-size:13px;color:#e0e7ff;">1 / 11</span>
+    <span id="pg" class="fd" style="font-weight:900;font-size:13px;color:#e0e7ff;">1 / 12</span>
     <button class="nav-btn fd" onclick="go(-1)">◀ Prev</button>
     <button class="nav-btn fd" onclick="go(1)">Next ▶</button>
   </div>
@@ -105,7 +105,7 @@ function showSlide(n) {{
   document.getElementById('step-lbl').textContent = el.dataset.step;
   document.getElementById('tgt-lbl').textContent = el.dataset.target;
   document.getElementById('pg').textContent = (cur + 1) + ' / ' + slides.length;
-  if (cur === 7) resizeWB();
+  if (cur === 8) resizeWB();
 }}
 function go(d) {{ startClock(); showSlide(cur + d); }}
 document.addEventListener('keydown', e => {{ if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'Escape') closeSpot(); }});

@@ -54,8 +54,24 @@ def build_all_slides(uris: dict) -> str:
     )
 
     return f"""
-    <!-- S1: FRIDAY! POP OPENER + DAYS OF THE WEEK + WEATHER & HOW ARE YOU? -->
-    <section class="slide active" data-step="1. Happy Friday! Days, Weather & Song" data-target="6 min · Pop Warm-Up">
+    <!-- S1: TODAY'S AGENDA (WHAT WE'RE LEARNING TODAY!) -->
+    <section class="slide active" data-step="1. Today's Agenda (2 Hours)" data-target="2 min · What We'll Learn!">
+      <div class="banner" style="background:#eef2ff;border-color:#4f46e5;">
+        <h2 class="fd" style="font-size:21px;color:#1e1b4b;">🗺️ Today's Agenda — What We're Learning Today! (Class IV C)</h2>
+        <span class="fd" style="background:#4f46e5;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;font-size:13px;">Friday · 110 min</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:12px;flex:1;min-height:0;">
+        <button class="card" onclick="showSlide(1);startClock()" style="border-color:#f59e0b;gap:6px;padding:12px;"><span class="fd" style="font-size:21px;font-weight:900;color:#1e1b4b;">1. 🎵 Friday Song, Days &amp; Weather</span><span class="fd" style="background:#f59e0b;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">6 min · Warm-Up</span></button>
+        <button class="card" onclick="showSlide(2);startClock()" style="border-color:#10b981;gap:6px;padding:12px;"><span class="fd" style="font-size:21px;font-weight:900;color:#1e1b4b;">2. 🎧 Track 2 Listening: Bags A–D</span><span class="fd" style="background:#10b981;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">10 min · Unit 1</span></button>
+        <button class="card" onclick="showSlide(3);startClock()" style="border-color:#4f46e5;gap:6px;padding:12px;"><span class="fd" style="font-size:21px;font-weight:900;color:#1e1b4b;">3. ✏️ Unit 1 Spelling Check-Up</span><span class="fd" style="background:#4f46e5;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">12 min · Collect Paper</span></button>
+        <button class="card" onclick="showSlide(4);startClock()" style="border-color:#0284c7;gap:6px;padding:12px;"><span class="fd" style="font-size:21px;font-weight:900;color:#1e1b4b;">4. 🌳 Park Words &amp; Character Actions</span><span class="fd" style="background:#0284c7;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">22 min · Unit 2</span></button>
+        <button class="card" onclick="showSlide(6);startClock()" style="border-color:#db2777;gap:6px;padding:12px;"><span class="fd" style="font-size:21px;font-weight:900;color:#1e1b4b;">5. 🤫 Calm Silent YES / NO Game</span><span class="fd" style="background:#db2777;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">10 min · Hold Up Cards</span></button>
+        <button class="card" onclick="showSlide(7);startClock()" style="border-color:#059669;gap:6px;padding:12px;"><span class="fd" style="font-size:21px;font-weight:900;color:#1e1b4b;">6. 🎭 Kite Day Drama, Copy &amp; Act!</span><span class="fd" style="background:#059669;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">45 min · Speaking</span></button>
+      </div>
+    </section>
+
+    <!-- S2: FRIDAY! POP OPENER + DAYS OF THE WEEK + WEATHER & HOW ARE YOU? -->
+    <section class="slide" data-step="2. Happy Friday! Days, Weather &amp; Song" data-target="6 min · Pop Warm-Up">
       <div class="banner" style="background:#eef2ff;border-color:#4f46e5;">
         <h2 class="fd" style="font-size:20px;color:#1e1b4b;">🎉 Happy Friday, Class IV C! — Friday, 18 December</h2>
         <span class="fd" style="background:#f59e0b;color:#1e1b4b;padding:4px 12px;border-radius:9px;font-weight:900;font-size:13px;">110 min · All-in-One</span>

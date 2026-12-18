@@ -16,7 +16,27 @@ def build_pptx():
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     blank = prs.slide_layouts[6]
 
-    # S1: Friday! Pop Opener + Days of the Week + Weather & How Are You?
+    # S1: TODAY'S AGENDA (2 Hours — What We're Learning Today!)
+    s0 = prs.slides.add_slide(blank); add_bg(s0, CREAM)
+    add_header(s0, "🗺️ Today's Agenda — Class IV C (Friday, 18 December)", "110 min · 6 Steps", INDIGO)
+    agenda = [
+        ("1. 🎵 Friday Song, Days & Weather", "6 min", AMBER),
+        ("2. 🎧 Track 2 Listening: Bags A–D", "10 min", EMERALD),
+        ("3. ✏️ Unit 1 Spelling Check-Up", "12 min", INDIGO),
+        ("4. 🌳 Park Words & Character Actions", "22 min", SKY),
+        ("5. 🤫 Calm Silent YES / NO Game", "10 min", PINK),
+        ("6. 🎭 Kite Day Drama & Acting!", "45 min", EMERALD),
+    ]
+    for i, (t, m, col) in enumerate(agenda):
+        r, c = divmod(i, 2)
+        x, y = 0.55 + c * 6.25, 1.35 + r * 1.92
+        add_rect(s0, x, y, 5.95, 1.65, WHITE, col, 2.8)
+        add_txt(s0, x + 0.25, y + 0.20, 5.45, 0.72, t, size=22, color=NAVY)
+        add_rect(s0, x + 0.25, y + 1.00, 1.65, 0.44, col)
+        add_txt(s0, x + 0.25, y + 1.00, 1.65, 0.44, m, size=14, color=WHITE, align=PP_ALIGN.CENTER)
+    set_notes(s0, 0)
+
+    # S2: Friday! Pop Opener + Days of the Week + Weather & How Are You?
     s1 = prs.slides.add_slide(blank); add_bg(s1, CREAM)
     add_header(s1, "Class IV C · Happy Friday! (Days of the Week + Weather)", "110 min · All-in-One", INDIGO)
     add_rect(s1, 0.45, 1.25, 7.6, 5.7, WHITE, INDIGO, 2.5)
