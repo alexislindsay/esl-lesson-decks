@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from robot_data import ASSETS, BASE_DIR, BODY_FC, COLOURS, ROBOT_PARTS, SIMON_CARDS, TEACHER_NOTES
+from robot_drag_drop import DRAG_CSS, DRAG_JS, build_robot_drag_slide
 
 
 def to_uri(path: Path, mime: str) -> str:
@@ -34,13 +35,7 @@ def build_html():
         f'<div style="font-size:12.5px;font-weight:800;color:#475569;">{cmd}</div></button>'
         for ico, w, cmd, c in SIMON_CARDS
     )
-    part_btns = "".join(
-        f'<button class="card r-part" data-txt="{p.upper()} ({d})" onclick="revPart(this,\'{p}\')" '
-        f'style="flex-direction:row;justify-content:space-between;padding:8px 14px;border-color:{c};cursor:pointer;">'
-        f'<span class="fd" style="font-size:20px;font-weight:900;color:{c};">🤖 Part {i+1}</span>'
-        f'<span class="rp-lbl fd" style="background:{c};color:#fff;padding:4px 14px;border-radius:9px;font-size:16px;font-weight:900;">👆 Tap to Reveal</span></button>'
-        for i, (p, d, c) in enumerate(ROBOT_PARTS)
-    )
+    robot_slide5 = build_robot_drag_slide(rob_uri)
     col_pills = "".join(
         f'<span class="fd" style="background:{hx};color:#fff;font-weight:900;font-size:18px;padding:5px 15px;border-radius:999px;">{nm}</span>'
         for nm, hx in COLOURS
@@ -83,6 +78,7 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
 .modal-bg{{position:fixed;inset:0;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;z-index:90;}}
 .modal-bg.open{{display:flex;}}
 .modal-card{{background:#fff;border:4px solid #4f46e5;border-radius:20px;max-width:680px;width:92%;padding:18px 22px;}}
+{DRAG_CSS}
 </style>
 </head>
 <body>
@@ -153,16 +149,7 @@ button{{cursor:pointer;font-family:inherit;border:none;}}
         <div class="banner" style="background:#fdf2f8;border-color:#db2777;justify-content:center;"><span class="fd" style="font-size:18px;font-weight:900;color:#9d174d;">✅ Move ONLY when Teacher says "SIMON SAYS..." · ❄️ Freeze if NOT!</span></div>
       </section>
 
-      <!-- SLIDE 3: COLOURFUL ROBOT LABELLER -->
-      <section class="slide" data-step="3. Meet the Colourful Robot!" data-target="8 min · 6 Body Parts">
-        <div class="banner" style="background:#ecfdf5;border-color:#10b981;"><h2 class="fd" style="font-size:20px;color:#065f46;">🤖 Meet the Colourful Robot! Tap Each Part to Reveal!</h2>
-          <div style="display:flex;gap:6px;"><button onclick="revAllParts()" class="fd" style="background:#059669;color:#fff;font-weight:900;font-size:12.5px;padding:5px 11px;border-radius:9px;">👁️ Reveal All</button><button onclick="resetParts()" class="fd" style="background:#fff;border:2px solid #10b981;color:#065f46;font-weight:900;font-size:12.5px;padding:5px 10px;border-radius:9px;">↺ Reset</button></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:12px;flex:1;min-height:0;">
-          <div class="card" style="border-color:#10b981;padding:6px;"><img src="{rob_uri}" alt="Colourful Robot" style="max-width:100%;max-height:100%;object-fit:contain;"/></div>
-          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:7px;">{part_btns}</div>
-        </div>
-      </section>
+      {robot_slide5}
 
       <!-- SLIDE 4: DYNAMIC MODEL SENTENCES -->
       <section class="slide" data-step="4. Model: It's got..." data-target="5 min · Pick ANY Colour!">
@@ -254,9 +241,7 @@ function openNotes(){{ document.getElementById('notes-modal').classList.add('ope
 function closeNotes(){{ document.getElementById('notes-modal').classList.remove('open'); }}
 function speak(t){{ try{{ if('speechSynthesis'in window){{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='en-GB'; u.rate=0.88; window.speechSynthesis.speak(u); }} }}catch(e){{}} }}
 function spotSimon(ico,w,cmd,c){{ document.getElementById('sim-ico').textContent=ico; document.getElementById('sim-w').textContent=w; document.getElementById('sim-w').style.color=c; document.getElementById('sim-cmd').textContent='Simon says, '+cmd; document.getElementById('sim-modal').classList.add('open'); speak('Simon says, '+cmd); }}
-function revPart(b,w){{ b.querySelector('.rp-lbl').textContent=b.dataset.txt; b.style.background='#d1fae5'; speak(w); }}
-function revAllParts(){{ document.querySelectorAll('.r-part').forEach(b=>{{ b.querySelector('.rp-lbl').textContent=b.dataset.txt; b.style.background='#d1fae5'; }}); }}
-function resetParts(){{ document.querySelectorAll('.r-part').forEach(b=>{{ b.querySelector('.rp-lbl').textContent='👆 Tap to Reveal'; b.style.background='#fff'; }}); }}
+{DRAG_JS}
 function shuffleCols(){{ ci=(ci+1)%COLS.length; const c1=COLS[ci], c2=COLS[(ci+3)%COLS.length]; document.getElementById('m-one').innerHTML='1 THING: "It\\'s got a <u style="color:'+c1[1]+';">'+c1[0]+'</u> head!"'; document.getElementById('m-two').innerHTML='2 THINGS: "It\\'s got <u style="color:'+c2[1]+';">'+c2[0]+'</u> arms!"'; }}
 const drawCr=()=>{{ document.getElementById('cr-disp').textContent=String(Math.floor(crRem/60)).padStart(2,'0')+':'+String(crRem%60).padStart(2,'0'); }};
 function toggleCr(){{ const b=document.getElementById('cr-btn'); if(crIv){{clearInterval(crIv);crIv=null;b.textContent='Start 25m';return;}} b.textContent='Pause'; crIv=setInterval(()=>{{ if(crRem>0){{crRem--;drawCr();}}else{{clearInterval(crIv);crIv=null;b.textContent='Time!';}} }},1000); }}

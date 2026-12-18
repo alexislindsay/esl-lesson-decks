@@ -73,7 +73,7 @@ TEACHER_NOTES = [
     "SLIDE 2 (Song-Heavy Body Energizer, 10 min): Stand up! Play BOTH 'Doctor, Doctor!' MP4 AND 'Head, Shoulders, Knees & Toes!' MP4 — zero prep, huge engagement!",
     "SLIDE 3 (8 Giant Spotlight Body-Parts Flashcards, 8 min): Tap any card -> pops up HUGE (picture only!) -> elicit the word -> tap again to reveal & hear in British English!",
     "SLIDE 4 (Simon Says! Body Parts Game, 6 min): Tap any card to spotlight it! Say 'Simon says, touch your head!' -> everyone touches. Freeze if NO 'Simon says!'",
-    "SLIDE 5 (Meet the Colourful Robot — Tap to Label!, 6 min): Elicit & tap all 6 Fun Skills 1 Unit 3 robot body parts: head, body, arms, hands, legs, feet!",
+    "SLIDE 5 (Drag, Drop & Label the Colourful Robot!, 8 min): Invite volunteers to drag (or tap-to-place!) the 6 labels (head, body, arms, hands, legs, feet) onto the blank lines pointing to the robot!",
     "SLIDE 6 (Unit 3 Model: 'It's got a ___ ___!', 4 min): Tap 'Change Colours!' so students see every robot can have DIFFERENT colours!",
     "SLIDE 7 (25-Min CALM CRAFT: Draw, Colour & Label YOUR Robot!, 25 min): PEACEFUL TIME FOR YOU! Start the 25-min timer. Kids draw, colour & label all 6 body parts from the Word Bank!",
     "SLIDE 8 (Show & Tell + Goodbye Song, 4 min): Volunteers hold up their robot ('It's got a green head!') -> play your custom Goodbye Chant Song!",

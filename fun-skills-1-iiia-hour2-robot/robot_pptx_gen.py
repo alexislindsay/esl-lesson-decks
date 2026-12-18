@@ -76,20 +76,25 @@ def build_pptx():
     add_txt(s, 0.55, 6.24, 12.23, 0.80, 'ONLY move if Teacher says "SIMON SAYS..."!  Freeze if NOT!', 21, NAVY, True, PP_ALIGN.CENTER)
     set_notes(s, 3)
 
-    # SLIDE 5: MEET THE COLOURFUL ROBOT — 6 BODY PARTS!
-    s = prs.slides.add_slide(blank)
-    add_bg(s, CREAM)
-    add_header(s, "Meet the Colourful Robot! (6 Unit 3 Body Parts)", "8 min · Vocab!", EMERALD)
-    add_rect(s, 0.35, 1.18, 6.45, 5.95, WHITE, EMERALD, 3.0)
-    add_img_fit(s, ASSETS / "robot_parts.jpg", 0.55, 1.32, 6.05, 5.65)
-    part_cols = [SKY, AMBER, RED, AMBER, EMERALD, PURPLE]
-    for i, (part, desc, _h) in enumerate(ROBOT_PARTS):
-        y = 1.18 + i * 1.00
-        c = part_cols[i]
-        add_rect(s, 7.05, y, 5.93, 0.86, WHITE, c, 2.6)
-        add_txt(s, 7.25, y + 0.06, 2.20, 0.74, part.upper(), 24, c, True, PP_ALIGN.LEFT)
-        add_txt(s, 9.50, y + 0.06, 3.30, 0.74, f"({desc})", 20, NAVY, True, PP_ALIGN.RIGHT)
-    set_notes(s, 4)
+    # SLIDE 5A & 5B: LABEL THE COLOURFUL ROBOT (Blank Lines -> Answers!)
+    slots_l = [("head", 1.85, SKY), ("arms", 3.45, RED), ("legs", 5.05, EMERALD)]
+    slots_r = [("body", 2.75, AMBER), ("hands", 4.10, AMBER), ("feet", 5.55, PURPLE)]
+    for revealed in (False, True):
+        s = prs.slides.add_slide(blank); add_bg(s, CREAM)
+        add_header(s, "Label the Colourful Robot!" + (" — ANSWERS" if revealed else " (Drag / Match Labels!)"), "8 min · 6 Parts", EMERALD)
+        add_rect(s, 0.35, 1.15, 12.63, 5.10, WHITE, EMERALD, 3.0)
+        add_img_fit(s, ASSETS / "robot_parts.jpg", 4.05, 1.25, 5.20, 4.90)
+        for lbl, y, col in slots_l:
+            add_rect(s, 0.65, y, 2.75, 0.68, EMERALD_LT if revealed else CREAM, EMERALD if revealed else col, 2.4)
+            add_txt(s, 0.70, y + 0.04, 2.65, 0.60, lbl.upper() if revealed else "____________", 20, EMERALD if revealed else DARK, True, PP_ALIGN.CENTER)
+            add_rect(s, 3.45, y + 0.32, 0.95, 0.05, col, rounded=False)
+        for lbl, y, col in slots_r:
+            add_rect(s, 8.95, y + 0.32, 0.95, 0.05, col, rounded=False)
+            add_rect(s, 9.95, y, 2.75, 0.68, EMERALD_LT if revealed else CREAM, EMERALD if revealed else col, 2.4)
+            add_txt(s, 10.00, y + 0.04, 2.65, 0.60, lbl.upper() if revealed else "____________", 20, EMERALD if revealed else DARK, True, PP_ALIGN.CENTER)
+        add_rect(s, 0.35, 6.38, 12.63, 0.78, INDIGO_LT, INDIGO, 2.4)
+        add_txt(s, 0.55, 6.44, 12.23, 0.66, "LABELS:   feet   ·   head   ·   hands   ·   body   ·   legs   ·   arms", 21, NAVY, True, PP_ALIGN.CENTER)
+        set_notes(s, 4)
 
     # SLIDE 6: MODEL SENTENCES — "IT'S GOT A ___ ___!"
     s = prs.slides.add_slide(blank)
