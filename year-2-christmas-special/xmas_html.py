@@ -3,7 +3,8 @@
 import base64
 import json
 from pathlib import Path
-from xmas_data import ASSETS, BASE_DIR, FROSTY_RECAP, STILLS_DIR, TEACHER_NOTES
+from xmas_data import ASSETS, BASE_DIR, POINT_TO_CARDS, STILLS_DIR, STORY_ORDER, TEACHER_NOTES
+from xmas_story_game import STORY_CSS, STORY_JS, build_point_and_order_slides
 
 
 def b64(path: Path, mime: str) -> str:
@@ -12,17 +13,10 @@ def b64(path: Path, mime: str) -> str:
 
 def build_html():
     gb_uri = b64(ASSETS / "goodbye_chant.mp3", "audio/mpeg")
-    stills = {fn: b64(STILLS_DIR / fn, "image/jpeg") for fn, *_ in FROSTY_RECAP}
-    recap_js = json.dumps([
-        {"img": stills[fn], "title": t, "q": q, "ans": a, "col": c}
-        for fn, t, q, a, c in FROSTY_RECAP
-    ])
-    recap_cards = "".join(
-        f'<button class="card" id="rc-{i}" onclick="openRecap({i})" style="border-color:{c};padding:6px;gap:5px;">'
-        f'<img src="{stills[fn]}" alt="Frosty scene {i+1}" style="height:140px;width:100%;object-fit:cover;border-radius:10px;"/>'
-        f'<span class="rc-lbl fd" style="background:{c};color:#fff;font-size:14px;font-weight:900;padding:3px 13px;border-radius:999px;">👆 Scene {i+1}</span></button>'
-        for i, (fn, _t, _q, _a, c) in enumerate(FROSTY_RECAP)
-    )
+    all_fns = {fn for fn, *_ in POINT_TO_CARDS} | {fn for _, fn, _ in STORY_ORDER}
+    stills = {fn: b64(STILLS_DIR / fn, "image/jpeg") for fn in all_fns}
+    pt_js = json.dumps([{"img": stills[fn], "prompt": p, "col": c} for fn, p, c in POINT_TO_CARDS])
+    slides_6_7 = build_point_and_order_slides(stills)
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -57,6 +51,7 @@ button{{cursor:pointer;font-family:inherit;border:none;transition:transform .1s}
 .modal-bg{{position:fixed;inset:0;background:rgba(15,23,42,.78);display:none;align-items:center;justify-content:center;z-index:90;padding:20px}}
 .modal-bg.open{{display:flex}}
 .modal-card{{background:#fff;border:4px solid #4f46e5;border-radius:22px;max-width:860px;width:92%;padding:18px 22px}}
+{STORY_CSS}
 </style>
 </head>
 <body>
@@ -64,7 +59,7 @@ button{{cursor:pointer;font-family:inherit;border:none;transition:transform .1s}
   <header class="topbar">
     <div class="top-l">
       <button onclick="goTo(0)" class="step-pill fd">⛄ Plan</button>
-      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 7</span>
+      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 8</span>
       <span id="top-title" class="fd" style="font-weight:900;font-size:15px;color:#1e1b4b;">1. Lesson Plan (55 Min)</span>
     </div>
     <div class="top-r">
@@ -147,17 +142,10 @@ button{{cursor:pointer;font-family:inherit;border:none;transition:transform .1s}
         <div class="vid-area"><video id="v-frosty" controls playsinline preload="metadata" src="frosty_the_snowman.mp4" onplay="startCls()"></video></div>
       </section>
 
-      <!-- S6: FROSTY PICTURE RECAP (5 STILLS — GIANT SPOTLIGHT!) -->
-      <section class="slide" data-step="6. Frosty Recap: Happy or Sad?" data-target="5 min · Tap to Zoom!">
-        <div class="banner" style="background:#eef2ff;border-color:#4f46e5;">
-          <h2 class="fd" style="font-size:20px;color:#1e1b4b;">⛄ Frosty Story Recap! Tap a Picture — Happy 😊 or Sad 😢?</h2>
-          <span class="fd" style="background:#4f46e5;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;font-size:12.5px;">5 Movie Moments</span>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:10px;flex:1;min-height:0;">{recap_cards}</div>
-      </section>
+      {slides_6_7}
 
-      <!-- S7: WRAP-UP & GOODBYE SONG -->
-      <section class="slide" data-step="7. Did You Like Frosty? + Goodbye!" data-target="5 min · Merry Christmas!">
+      <!-- S8: WRAP-UP & GOODBYE SONG -->
+      <section class="slide" data-step="8. Did You Like Frosty? + Goodbye!" data-target="5 min · Merry Christmas!">
         <div class="banner"><h2 class="fd" style="font-size:21px;color:#1e1b4b;">⭐ Did you like Frosty? · Merry Christmas! 🎄</h2><button onclick="resetVotes()" class="fd" style="background:#e2e8f0;color:#1e1b4b;font-weight:900;font-size:12px;padding:4px 10px;border-radius:8px;">↺ Reset Votes</button></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0;">
           <button class="choice-btn" onclick="vote('yes')" style="border-color:#16a34a;background:#f0fdf4;"><span style="font-size:62px;">👍</span><span>YES! Happy!</span><span id="v-yes" class="fd" style="background:#16a34a;color:#fff;padding:3px 16px;border-radius:999px;font-size:20px;">0</span></button>
@@ -178,7 +166,7 @@ button{{cursor:pointer;font-family:inherit;border:none;transition:transform .1s}
 
 <!-- FROSTY RECAP SPOTLIGHT MODAL -->
 <div id="rc-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
-  <div class="modal-card" onclick="tapRecap()" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;position:relative;">
+  <div class="modal-card" onclick="speak(document.getElementById('rc-q').textContent.replace(/[^a-zA-Z !]/g,''))" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;position:relative;">
     <button onclick="event.stopPropagation();document.getElementById('rc-modal').classList.remove('open')" class="fd" style="position:absolute;top:12px;right:12px;background:#e11d48;color:#fff;font-weight:900;padding:5px 12px;border-radius:9px;">✕ Back</button>
     <img id="rc-img" src="" alt="" style="max-width:95%;height:52vh;object-fit:contain;border-radius:14px;border:3px solid #f59e0b;"/>
     <div id="rc-q" class="fd" style="font-size:24px;font-weight:900;color:#1e1b4b;"></div>
@@ -197,10 +185,10 @@ button{{cursor:pointer;font-family:inherit;border:none;transition:transform .1s}
 
 <script>
 const NOTES = {json.dumps(TEACHER_NOTES)};
-const RECAP = {recap_js};
+const PT_CARDS = {pt_js};
 const GB_SRC = {json.dumps(gb_uri)};
 const slides = Array.from(document.querySelectorAll('.slide'));
-let cur = 0, sec = 0, tmr = null, clsOn = false, rcIdx = 0, rcRev = false, vYes = 0, vNo = 0;
+let cur = 0, sec = 0, tmr = null, clsOn = false, vYes = 0, vNo = 0;
 
 function startCls(){{ if(clsOn)return; clsOn=true; document.getElementById('cls-dot').style.background='#10b981'; tmr=setInterval(()=>{{sec++;drawClk();}},1000); }}
 function drawClk(){{ document.getElementById('cls-clock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'); }}
@@ -210,6 +198,7 @@ function goTo(i){{
   const n = Math.max(0, Math.min(slides.length - 1, i)); if(n !== cur) startCls(); cur = n;
   slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
   ['v-xmas','v-dance','v-frosty'].forEach(id=>{{const v=document.getElementById(id);if(v&&!v.paused)v.pause();}});
+  if(cur !== 6) stopSnow();
   document.getElementById('top-step').textContent = (cur + 1) + ' / ' + slides.length;
   document.getElementById('top-title').textContent = slides[cur].dataset.step || '';
   document.getElementById('top-target').textContent = slides[cur].dataset.target || '';
@@ -222,20 +211,7 @@ document.addEventListener('keydown', e => {{ if(e.key==='ArrowRight')stepSlide(1
 function speak(t){{ try{{ if('speechSynthesis' in window){{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='en-GB'; u.rate=0.88; speechSynthesis.speak(u); }} }}catch(e){{}} }}
 function loadVid(ev, id){{ const f=ev.target.files[0]; if(!f)return; const v=document.getElementById(id); v.src=URL.createObjectURL(f); v.play(); }}
 
-function openRecap(i){{
-  rcIdx=i; rcRev=false; const r=RECAP[i];
-  document.getElementById('rc-img').src=r.img; document.getElementById('rc-q').textContent=r.q;
-  const a=document.getElementById('rc-ans'); a.style.display='none'; a.style.color=r.col;
-  document.getElementById('rc-hint').style.display='block';
-  document.getElementById('rc-modal').classList.add('open'); speak(r.q);
-}}
-function tapRecap(){{
-  const r=RECAP[rcIdx];
-  if(!rcRev){{ rcRev=true; const a=document.getElementById('rc-ans'); a.textContent=r.ans; a.style.display='block'; document.getElementById('rc-hint').style.display='none';
-    const card=document.getElementById('rc-'+rcIdx); if(card) card.querySelector('.rc-lbl').textContent=r.ans;
-    speak(r.ans.replace(/[^a-zA-Z !]/g,''));
-  }} else document.getElementById('rc-modal').classList.remove('open');
-}}
+{STORY_JS}
 function vote(w){{ if(w==='yes'){{vYes++;document.getElementById('v-yes').textContent=vYes;speak('Yes! Happy!');}}else{{vNo++;document.getElementById('v-no').textContent=vNo;speak('No! Sad!');}} }}
 function resetVotes(){{ vYes=0;vNo=0;document.getElementById('v-yes').textContent='0';document.getElementById('v-no').textContent='0'; }}
 

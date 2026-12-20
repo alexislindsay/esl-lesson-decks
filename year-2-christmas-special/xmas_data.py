@@ -28,23 +28,30 @@ CREAM = RGBColor(0xFF, 0xFB, 0xEB)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 DARK = RGBColor(0x0F, 0x17, 0x2A)
 
-# 5 Chronological Frosty Story Stills for Interactive Post-Movie Recap ("Happy or Sad?" / Spotlight!)
-FROSTY_RECAP = [
-    ("01_snowy_town.jpg", "1. Snowy Town!", "It's snowy! Look at the Christmas tree!", "❄️ SNOWY!", "#0284c7"),
-    ("02_children_dancing.jpg", "2. Frosty & Friends!", "Frosty is dancing! Is Frosty happy or sad?", "😊 HAPPY!", "#059669"),
-    ("03_hinkle_greenhouse.jpg", "3. Oh No! The Magician!", "Frosty is locked inside! Happy or sad?", "😟 OH NO!", "#d97706"),
-    ("04_melted_hat.jpg", "4. Frosty Melted!", "Look at the magic hat! Is Karen happy or sad?", "😢 SAD!", "#dc2626"),
-    ("05_santa_dance.jpg", "5. Santa Saves Frosty!", "Santa is here! Hooray! Happy or sad?", "🎅 HAPPY!", "#db2777"),
+# 3 "Point to...!" Vocab Cards (reinforcing Scarf, Snowman, Santa!)
+POINT_TO_CARDS = [
+    ("01_snowy_town.jpg", "🧣 Point to the red and orange scarf!", "#ea580c"),
+    ("frosty_closeup.jpg", "⛄ Point to the snowman!", "#0284c7"),
+    ("05_santa_dance.jpg", "🎅 Point to Santa!", "#db2777"),
+]
+
+# 4 Chronological Frosty Story Order Cards (Drag & Drop 1 -> 4 + Falling Snow!)
+STORY_ORDER = [
+    (1, "02_children_dancing.jpg", "First!"),
+    (2, "03_hinkle_greenhouse.jpg", "Next!"),
+    (3, "04_melted_hat.jpg", "Then!"),
+    (4, "05_santa_dance.jpg", "Last!"),
 ]
 
 TEACHER_NOTES = [
-    "SLIDE 1 (Lesson Plan — 55 Min): Preview today's Christmas Special! Keep all 3 MP4s in the same USB folder as the HTML: we_wish_you.mp4, miss_linky_christmas.mp4, frosty_the_snowman.mp4.",
+    "SLIDE 1 (Lesson Plan — 55 Min): Preview today's Christmas Special! All 3 MP4s are in your USB folder: we_wish_you.mp4, miss_linky_christmas.mp4, frosty_the_snowman.mp4.",
     "SLIDE 2 (Hello & Weather, 5 min): Greet the class ('Hello! How are you?'). Tap the feelings & weather cards to hear British English and choose today's weather!",
-    "SLIDE 3 (We Wish You a Merry Christmas, 5 min): Stand up & sing along with Super Simple Songs! Plays directly from we_wish_you.mp4 in your folder.",
-    "SLIDE 4 (Miss Linky Christmas Freeze Dance, 10 min): Burn off energy BEFORE the movie! 4 moves: Santa Boogie, Reindeer Gallop, Elf Dance, Snowman Shuffle. Drop miss_linky_christmas.mp4 in the folder or tap 'Load Video'.",
+    "SLIDE 3 (We Wish You a Merry Christmas, 5 min): Stand up & sing along with Super Simple Songs! Plays directly from we_wish_you.mp4.",
+    "SLIDE 4 (Miss Linky Christmas Freeze Dance, 10 min): Burn off energy BEFORE the movie! 4 moves: Santa Boogie, Reindeer Gallop, Elf Dance, Snowman Shuffle. Plays miss_linky_christmas.mp4!",
     "SLIDE 5 (Frosty the Snowman 1969, 25 min): Teach the 3 movie TPR actions for 30s before pressing Play: HAT -> touch head, SNOW -> wiggle fingers, FROSTY -> hug yourself! Plays frosty_the_snowman.mp4.",
-    "SLIDE 6 (Frosty Picture Recap — Happy or Sad?, 5 min): Zero writing! Tap any of the 5 Frosty movie stills to zoom HUGE -> kids shout HAPPY / SAD / SNOWY / SANTA! -> tap again to reveal!",
-    "SLIDE 7 (Did You Like Frosty? + Goodbye Song, 5 min): Quick thumbs-up / thumbs-down vote + play your embedded Goodbye Chant MP3! Merry Christmas!",
+    "SLIDE 6 (Point to the...! Vocab Check, 4 min): Tap each picture to zoom HUGE! Ask kids to come point: 'Point to the red and orange scarf!', 'Point to the snowman!', 'Point to Santa!'",
+    "SLIDE 7 (Put Frosty's Story in Order 1-4 + FALLING SNOW!, 6 min): Do it together as a class! Drag (or tap) the 4 shuffled scenes into slots 1, 2, 3, 4. When all 4 are right, snow falls right over the pictures!",
+    "SLIDE 8 (Did You Like Frosty? + Goodbye Song, 5 min): Quick thumbs-up / thumbs-down vote + play your embedded Goodbye Chant MP3! Merry Christmas!",
 ]
 
 

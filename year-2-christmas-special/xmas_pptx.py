@@ -4,9 +4,9 @@ from pptx import Presentation
 from pptx.enum.text import PP_ALIGN
 from pptx.util import Inches
 from xmas_data import (
-    AMBER, AMBER_LT, ASSETS, BASE_DIR, CREAM, DARK, EMERALD, EMERALD_LT, FROSTY_RECAP,
-    INDIGO, INDIGO_LT, NAVY, PINK, PINK_LT, RED, RED_LT, SKY, SKY_LT, STILLS_DIR, WHITE,
-    add_bg, add_header, add_img_fit, add_rect, add_txt, set_notes,
+    AMBER, AMBER_LT, ASSETS, BASE_DIR, CREAM, DARK, EMERALD, EMERALD_LT,
+    INDIGO, INDIGO_LT, NAVY, PINK, PINK_LT, POINT_TO_CARDS, RED, RED_LT, SKY, SKY_LT,
+    STILLS_DIR, STORY_ORDER, WHITE, add_bg, add_header, add_img_fit, add_rect, add_txt, set_notes,
 )
 
 
@@ -77,20 +77,30 @@ def build_pptx():
     add_txt(s5, 0.9, 6.18, 11.5, 0.65, "▶ Play frosty_the_snowman.mp4 (ready in your USB folder & HTML deck!)", size=18, color=AMBER_LT, align=PP_ALIGN.CENTER)
     set_notes(s5, 4)
 
-    # S6: Frosty Story Picture Recap (All 5 Stills!)
+    # S6: Point to...! Vocab Check (Scarf, Snowman, Santa)
     s6 = prs.slides.add_slide(blank); add_bg(s6, INDIGO_LT)
-    add_header(s6, "⛄ Frosty Story Recap! Happy 😊 or Sad 😢?", "5 min · Picture Check!", INDIGO)
-    for i, (fn, title, _q, ans, _hx) in enumerate(FROSTY_RECAP):
-        r, c = (0, i) if i < 3 else (1, i - 3)
-        x = (0.55 + c * 4.18) if r == 0 else (2.60 + c * 4.18)
-        y = 1.22 + r * 2.95
-        add_rect(s6, x, y, 3.92, 2.75, WHITE, INDIGO, 2.4)
-        add_img_fit(s6, STILLS_DIR / fn, x + 0.12, y + 0.08, 3.68, 1.88)
-        add_txt(s6, x + 0.10, y + 1.98, 3.72, 0.36, title, size=14.5, color=NAVY, align=PP_ALIGN.CENTER)
-        add_txt(s6, x + 0.10, y + 2.34, 3.72, 0.36, ans, size=15, color=PINK, align=PP_ALIGN.CENTER)
+    add_header(s6, "👆 Point to the...! (Scarf · Snowman · Santa)", "4 min · Vocab Check!", INDIGO)
+    cols_pt = [AMBER, SKY, PINK]
+    for i, (fn, prompt, _hx) in enumerate(POINT_TO_CARDS):
+        x = 0.45 + i * 4.22
+        add_rect(s6, x, 1.30, 4.02, 5.55, WHITE, cols_pt[i], 2.8)
+        add_img_fit(s6, STILLS_DIR / fn, x + 0.14, 1.48, 3.74, 3.85)
+        add_rect(s6, x + 0.14, 5.50, 3.74, 1.15, cols_pt[i])
+        add_txt(s6, x + 0.18, 5.54, 3.66, 1.07, prompt, size=18, color=WHITE, align=PP_ALIGN.CENTER)
     set_notes(s6, 5)
 
-    # S7: Did You Like Frosty? + Goodbye Song!
+    # S7: Put Frosty's Story in Order! (1 -> 4)
+    s7o = prs.slides.add_slide(blank); add_bg(s7o, SKY_LT)
+    add_header(s7o, "⛄ Put Frosty's Story in Order! (1 → 2 → 3 → 4)", "6 min · Story Order!", SKY)
+    for i, (step, fn, hint) in enumerate(STORY_ORDER):
+        x = 0.45 + i * 3.16
+        add_rect(s7o, x, 1.35, 2.98, 5.45, WHITE, SKY, 2.6)
+        add_rect(s7o, x + 0.12, 1.50, 2.74, 0.58, SKY)
+        add_txt(s7o, x + 0.12, 1.50, 2.74, 0.58, f"{step}. {hint}", size=19, color=WHITE, align=PP_ALIGN.CENTER)
+        add_img_fit(s7o, STILLS_DIR / fn, x + 0.12, 2.25, 2.74, 4.35)
+    set_notes(s7o, 6)
+
+    # S8: Did You Like Frosty? + Goodbye Song!
     s7 = prs.slides.add_slide(blank); add_bg(s7, NAVY)
     add_txt(s7, 0.7, 0.7, 11.9, 1.0, "⭐ Did you like Frosty? · Merry Christmas! 🎄", size=34, color=AMBER_LT, align=PP_ALIGN.CENTER)
     add_rect(s7, 1.2, 2.0, 5.1, 2.6, EMERALD_LT, EMERALD, 3.0)
@@ -99,7 +109,7 @@ def build_pptx():
     add_txt(s7, 7.1, 2.2, 4.9, 2.2, "👎\nNO! Sad!", size=32, color=RED, align=PP_ALIGN.CENTER)
     s7.shapes.add_movie(str(ASSETS / "goodbye_chant.mp3"), Inches(6.0), Inches(5.1), Inches(1.3), Inches(1.3), poster_frame_image=str(ASSETS / "play_audio_icon.png"), mime_type="audio/mpeg")
     add_txt(s7, 0.8, 6.5, 11.7, 0.6, "🎵 Tap to play Goodbye Song!", size=18, color=WHITE, align=PP_ALIGN.CENTER)
-    set_notes(s7, 6)
+    set_notes(s7, 7)
 
     out = BASE_DIR / "Year2_Christmas_Special_2A_2C.pptx"
     prs.save(str(out))
