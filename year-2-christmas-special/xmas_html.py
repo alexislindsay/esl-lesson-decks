@@ -13,9 +13,12 @@ def b64(path: Path, mime: str) -> str:
 
 def build_html(embed_videos: bool = False):
     gb_uri = b64(ASSETS / "goodbye_chant.mp3", "audio/mpeg")
+    hello_src = b64(ASSETS / "hello_song.mp4", "video/mp4")
     xmas_src = b64(BASE_DIR / "we_wish_you.mp4", "video/mp4") if embed_videos else "we_wish_you.mp4"
     dance_src = b64(BASE_DIR / "miss_linky_christmas.mp4", "video/mp4") if embed_videos else "miss_linky_christmas.mp4"
     frosty_src = b64(BASE_DIR / "frosty_the_snowman.mp4", "video/mp4") if embed_videos else "frosty_the_snowman.mp4"
+    sky_btns = "".join(f'<button class="choice-btn" onclick="pickWx(1,\'{w}\')" style="border-color:#f59e0b;background:#fffbeb;font-size:22px;">{e} {w}</button>' for e, w in (("☀️","sunny"),("☁️","cloudy"),("🌧️","rainy"),("❄️","snowy")))
+    feel_btns = "".join(f'<button class="choice-btn" onclick="pickWx(2,\'{w}\')" style="border-color:#4f46e5;background:#eef2ff;font-size:22px;">{e} {w}</button>' for e, w in (("🥶","cold"),("🌤️","warm"),("🔥","hot"),("🌬️","windy")))
     all_fns = {fn for fn, *_ in POINT_TO_CARDS} | {fn for _, fn, _ in STORY_ORDER}
     stills = {fn: b64(STILLS_DIR / fn, "image/jpeg") for fn in all_fns}
     pt_js = json.dumps([{"img": stills[fn], "prompt": p, "col": c} for fn, p, c in POINT_TO_CARDS])
@@ -62,7 +65,7 @@ button{{cursor:pointer;font-family:inherit;border:none;transition:transform .1s}
   <header class="topbar">
     <div class="top-l">
       <button onclick="goTo(0)" class="step-pill fd">⛄ Plan</button>
-      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 8</span>
+      <span id="top-step" class="step-pill fd" style="background:#f59e0b;color:#0f172a;">1 / 9</span>
       <span id="top-title" class="fd" style="font-weight:900;font-size:15px;color:#1e1b4b;">1. Lesson Plan (55 Min)</span>
     </div>
     <div class="top-r">
@@ -83,28 +86,40 @@ button{{cursor:pointer;font-family:inherit;border:none;transition:transform .1s}
       <section class="slide active" data-step="1. Lesson Plan (55 Min)" data-target="Year 2 · 2A &amp; 2C">
         <div class="banner"><h1 class="fd" style="font-size:22px;color:#1e1b4b;">🎄⛄ Year 2 English: Christmas Special!</h1><span class="fd" style="background:#db2777;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">55 Min</span></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;flex:1;min-height:0;">
-          <button class="card" onclick="goTo(1)" style="border-color:#f59e0b;gap:6px;"><span style="font-size:40px;">👋</span><b class="fd" style="font-size:21px;">1. Hello &amp; Weather</b><span class="fd" style="background:#f59e0b;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">5 min</span></button>
-          <button class="card" onclick="goTo(2)" style="border-color:#0284c7;gap:6px;"><span style="font-size:40px;">🎵</span><b class="fd" style="font-size:21px;">2. We Wish You a Merry Christmas</b><span class="fd" style="background:#0284c7;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">5 min</span></button>
-          <button class="card" onclick="goTo(3)" style="border-color:#db2777;gap:6px;"><span style="font-size:40px;">💃</span><b class="fd" style="font-size:21px;">3. Miss Linky Dance!</b><span class="fd" style="background:#db2777;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">10 min</span></button>
-          <button class="card" onclick="goTo(4)" style="border-color:#059669;gap:6px;"><span style="font-size:40px;">⛄</span><b class="fd" style="font-size:21px;">4. Frosty the Snowman + Recap!</b><span class="fd" style="background:#059669;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">30 min</span></button>
+          <button class="card" onclick="goTo(1)" style="border-color:#f59e0b;gap:6px;"><span style="font-size:40px;">👋</span><b class="fd" style="font-size:21px;">1. Hello Song, Date &amp; Weather</b><span class="fd" style="background:#f59e0b;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">7 min</span></button>
+          <button class="card" onclick="goTo(3)" style="border-color:#0284c7;gap:6px;"><span style="font-size:40px;">🎵</span><b class="fd" style="font-size:21px;">2. We Wish You a Merry Christmas</b><span class="fd" style="background:#0284c7;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">5 min</span></button>
+          <button class="card" onclick="goTo(4)" style="border-color:#db2777;gap:6px;"><span style="font-size:40px;">💃</span><b class="fd" style="font-size:21px;">3. Miss Linky Dance!</b><span class="fd" style="background:#db2777;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">10 min</span></button>
+          <button class="card" onclick="goTo(5)" style="border-color:#059669;gap:6px;"><span style="font-size:40px;">⛄</span><b class="fd" style="font-size:21px;">4. Frosty the Snowman + Games!</b><span class="fd" style="background:#059669;color:#fff;padding:3px 14px;border-radius:999px;font-size:13px;font-weight:900;">30 min</span></button>
         </div>
       </section>
 
-      <!-- S2: HELLO & WEATHER -->
-      <section class="slide" data-step="2. Hello &amp; Weather!" data-target="5 min · Tap to Hear!">
-        <div class="banner"><h2 class="fd" style="font-size:21px;color:#1e1b4b;">👋 Hello! How are you? · What's the weather?</h2><span class="fd" style="background:#f59e0b;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">5 min</span></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0;">
-          <div style="display:grid;grid-template-rows:repeat(3,1fr);gap:9px;">
+      <!-- S2: HELLO SONG & HOW ARE YOU? -->
+      <section class="slide" data-step="2. Hello! Song &amp; How Are You?" data-target="4 min · Warm-Up">
+        <div class="banner"><h2 class="fd" style="font-size:21px;color:#1e1b4b;">👋 Hello! Song &amp; How Are You Today?</h2><span class="fd" style="background:#f59e0b;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">4 min</span></div>
+        <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:12px;flex:1;min-height:0;">
+          <div class="vid-area"><video id="v-hello" controls playsinline preload="metadata" src="{hello_src}" onplay="startCls()"></video></div>
+          <div style="display:grid;grid-template-rows:repeat(4,1fr);gap:8px;">
             <button class="choice-btn" onclick="speak('I am happy!')" style="border-color:#10b981;background:#ecfdf5;"><span>😊 I'm happy!</span></button>
             <button class="choice-btn" onclick="speak('I am great!')" style="border-color:#f59e0b;background:#fffbeb;"><span>🤩 I'm great!</span></button>
             <button class="choice-btn" onclick="speak('I am sleepy!')" style="border-color:#6366f1;background:#eef2ff;"><span>😴 I'm sleepy!</span></button>
-          </div>
-          <div style="display:grid;grid-template-rows:repeat(3,1fr);gap:9px;">
-            <button class="choice-btn" onclick="speak('It is sunny!')" style="border-color:#f59e0b;background:#fef3c7;"><span>☀️ It's sunny!</span></button>
-            <button class="choice-btn" onclick="speak('It is cold!')" style="border-color:#3b82f6;background:#eff6ff;"><span>🥶 It's cold!</span></button>
-            <button class="choice-btn" onclick="speak('It is snowy!')" style="border-color:#0284c7;background:#e0f2fe;"><span>❄️ It's snowy!</span></button>
+            <button class="choice-btn" onclick="speak('I am sad!')" style="border-color:#3b82f6;background:#eff6ff;"><span>😢 I'm sad!</span></button>
           </div>
         </div>
+      </section>
+
+      <!-- S3: DATE & 2-BLANK WEATHER -->
+      <section class="slide" data-step="3. Date &amp; What's the Weather?" data-target="3 min · Pick 2 Words!">
+        <div class="banner" style="background:#e0f2fe;border-color:#0284c7;">
+          <h2 class="fd" style="font-size:22px;color:#0c4a6e;">📅 Monday, 21 December · What's the Weather?</h2>
+          <button onclick="resetWx()" class="fd" style="background:#fff;border:2px solid #0284c7;color:#0c4a6e;font-weight:900;font-size:12.5px;padding:4px 10px;border-radius:8px;">↺ Reset</button>
+        </div>
+        <div class="card" style="border-color:#0284c7;background:#fff;padding:16px;">
+          <div class="fd" style="font-size:34px;font-weight:900;color:#1e1b4b;">
+            Today is <span id="wx1" style="display:inline-block;min-width:155px;border-bottom:4px solid #f59e0b;color:#d97706;padding:0 10px;">________</span> and <span id="wx2" style="display:inline-block;min-width:155px;border-bottom:4px solid #4f46e5;color:#4f46e5;padding:0 10px;">________</span> !
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1;min-height:0;">{sky_btns}</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1;min-height:0;">{feel_btns}</div>
       </section>
 
       <!-- S3: WE WISH YOU A MERRY CHRISTMAS -->
@@ -200,8 +215,8 @@ function resetCls(){{ clearInterval(tmr);tmr=null;sec=0;clsOn=false;drawClk();do
 function goTo(i){{
   const n = Math.max(0, Math.min(slides.length - 1, i)); if(n !== cur) startCls(); cur = n;
   slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-  ['v-xmas','v-dance','v-frosty'].forEach(id=>{{const v=document.getElementById(id);if(v&&!v.paused)v.pause();}});
-  if(cur !== 6) stopSnow();
+  ['v-hello','v-xmas','v-dance','v-frosty'].forEach(id=>{{const v=document.getElementById(id);if(v&&!v.paused)v.pause();}});
+  if(cur !== 7) stopSnow();
   document.getElementById('top-step').textContent = (cur + 1) + ' / ' + slides.length;
   document.getElementById('top-title').textContent = slides[cur].dataset.step || '';
   document.getElementById('top-target').textContent = slides[cur].dataset.target || '';
@@ -214,6 +229,13 @@ document.addEventListener('keydown', e => {{ if(e.key==='ArrowRight')stepSlide(1
 function speak(t){{ try{{ if('speechSynthesis' in window){{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='en-GB'; u.rate=0.88; speechSynthesis.speak(u); }} }}catch(e){{}} }}
 function loadVid(ev, id){{ const f=ev.target.files[0]; if(!f)return; const v=document.getElementById(id); v.src=URL.createObjectURL(f); v.play(); }}
 
+let w1 = '', w2 = '';
+function pickWx(slot, word){{
+  if(slot === 1){{ w1 = word; document.getElementById('wx1').textContent = word; }}
+  else {{ w2 = word; document.getElementById('wx2').textContent = word; }}
+  speak(w1 && w2 ? ('Today is ' + w1 + ' and ' + w2 + '!') : word);
+}}
+function resetWx(){{ w1=''; w2=''; document.getElementById('wx1').textContent='________'; document.getElementById('wx2').textContent='________'; }}
 {STORY_JS}
 function vote(w){{ if(w==='yes'){{vYes++;document.getElementById('v-yes').textContent=vYes;speak('Yes! Happy!');}}else{{vNo++;document.getElementById('v-no').textContent=vNo;speak('No! Sad!');}} }}
 function resetVotes(){{ vYes=0;vNo=0;document.getElementById('v-yes').textContent='0';document.getElementById('v-no').textContent='0'; }}

@@ -44,14 +44,15 @@ STORY_ORDER = [
 ]
 
 TEACHER_NOTES = [
-    "SLIDE 1 (Lesson Plan — 55 Min): Preview today's Christmas Special! All 3 MP4s are in your USB folder: we_wish_you.mp4, miss_linky_christmas.mp4, frosty_the_snowman.mp4.",
-    "SLIDE 2 (Hello & Weather, 5 min): Greet the class ('Hello! How are you?'). Tap the feelings & weather cards to hear British English and choose today's weather!",
-    "SLIDE 3 (We Wish You a Merry Christmas, 5 min): Stand up & sing along with Super Simple Songs! Plays directly from we_wish_you.mp4.",
-    "SLIDE 4 (Miss Linky Christmas Freeze Dance, 10 min): Burn off energy BEFORE the movie! 4 moves: Santa Boogie, Reindeer Gallop, Elf Dance, Snowman Shuffle. Plays miss_linky_christmas.mp4!",
-    "SLIDE 5 (Frosty the Snowman 1969, 25 min): Teach the 3 movie TPR actions for 30s before pressing Play: HAT -> touch head, SNOW -> wiggle fingers, FROSTY -> hug yourself! Plays frosty_the_snowman.mp4.",
-    "SLIDE 6 (Point to the...! Vocab Check, 4 min): Tap each picture to zoom HUGE! Ask kids to come point: 'Point to the red and orange scarf!', 'Point to the snowman!', 'Point to Santa!'",
-    "SLIDE 7 (Put Frosty's Story in Order 1-4 + FALLING SNOW!, 6 min): Do it together as a class! Drag (or tap) the 4 shuffled scenes into slots 1, 2, 3, 4. When all 4 are right, snow falls right over the pictures!",
-    "SLIDE 8 (Did You Like Frosty? + Goodbye Song, 5 min): Quick thumbs-up / thumbs-down vote + play your embedded Goodbye Chant MP3! Merry Christmas!",
+    "SLIDE 1 (Lesson Plan — 55 Min): Preview today's Christmas Special! All videos are ready.",
+    "SLIDE 2 (Hello Song & How Are You?, 4 min): Play Super Simple Songs 'Hello!' MP4 and tap the 'How are you?' prompts (I'm happy / great / sleepy / sad!).",
+    "SLIDE 3 (Date & Weather, 3 min): Show Monday, 21 December! Tap 1 Sky word + 1 Temperature word to fill both blanks: 'Today is [___] and [___]!'",
+    "SLIDE 4 (We Wish You a Merry Christmas, 5 min): Stand up & sing along with Super Simple Songs!",
+    "SLIDE 5 (Miss Linky Christmas Freeze Dance, 10 min): Burn off energy BEFORE the movie! 4 moves: Santa Boogie, Reindeer Gallop, Elf Dance, Snowman Shuffle.",
+    "SLIDE 6 (Frosty the Snowman 1969, 25 min): Teach the 3 movie TPR actions for 30s before pressing Play: HAT -> touch head, SNOW -> wiggle fingers, FROSTY -> hug yourself!",
+    "SLIDE 7 (Point to the...! Vocab Check, 4 min): Tap each picture to zoom HUGE! Ask kids to come point: 'Point to the red and orange scarf!', 'Point to the snowman!', 'Point to Santa!'",
+    "SLIDE 8 (Put Frosty's Story in Order 1-4 + FALLING SNOW!, 6 min): Do it together as a class! Drag (or tap) the 4 shuffled scenes into slots 1, 2, 3, 4. When all 4 are right, snow falls right over the pictures!",
+    "SLIDE 9 (Did You Like Frosty? + Goodbye Song, 5 min): Quick thumbs-up / thumbs-down vote + play your embedded Goodbye Chant MP3! Merry Christmas!",
 ]
 
 
