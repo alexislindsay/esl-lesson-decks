@@ -99,7 +99,7 @@ button{cursor:pointer;font-family:inherit;border:none;transition:transform .1s} 
       <section class="slide" data-step="3. We Wish You a Merry Christmas!" data-target="5 min · Sing!">
         <div class="banner">
           <h2 class="fd" style="font-size:20px;color:#1e1b4b;">🎵 We Wish You a Merry Christmas!</h2>
-          <label class="load-lbl fd">📂 Load Video<input type="file" accept="video/*" style="display:none;" onchange="loadVid(event,'v-xmas')"/></label>
+          <span class="fd" style="background:#0284c7;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">5 min · Sing!</span>
         </div>
         <div class="vid-area"><video id="v-xmas" controls playsinline preload="metadata" src="we_wish_you.mp4" onplay="startCls()"></video></div>
       </section>
@@ -108,7 +108,7 @@ button{cursor:pointer;font-family:inherit;border:none;transition:transform .1s} 
       <section class="slide" data-step="4. Miss Linky Christmas Freeze Dance!" data-target="10 min · Dance!">
         <div class="banner">
           <h2 class="fd" style="font-size:20px;color:#1e1b4b;">💃 Miss Linky: Christmas Freeze Dance!</h2>
-          <label class="load-lbl fd" style="background:#db2777;">📂 Load Freeze Dance (.mp4)<input type="file" accept="video/*" style="display:none;" onchange="loadVid(event,'v-dance')"/></label>
+          <span class="fd" style="background:#db2777;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">10 min · Dance!</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex-shrink:0;">
           <button class="card" onclick="speak('Santa Boogie!')" style="padding:6px;border-color:#ef4444;"><b>🎅 Santa Boogie</b></button>
@@ -123,7 +123,7 @@ button{cursor:pointer;font-family:inherit;border:none;transition:transform .1s} 
       <section class="slide" data-step="5. Frosty the Snowman (1969)" data-target="25 min · Movie!">
         <div class="banner">
           <h2 class="fd" style="font-size:20px;color:#1e1b4b;">⛄ Frosty the Snowman (1969)</h2>
-          <label class="load-lbl fd" style="background:#059669;">📂 Load Frosty (.mp4)<input type="file" accept="video/*" style="display:none;" onchange="loadVid(event,'v-frosty')"/></label>
+          <span class="fd" style="background:#059669;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">25 min · Movie!</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0;">
           <button class="card" onclick="speak('Hat! Touch your head!')" style="padding:6px;border-color:#6366f1;"><b>🎩 HAT → Touch head</b></button>

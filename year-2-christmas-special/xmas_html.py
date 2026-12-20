@@ -11,8 +11,11 @@ def b64(path: Path, mime: str) -> str:
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-def build_html():
+def build_html(embed_videos: bool = False):
     gb_uri = b64(ASSETS / "goodbye_chant.mp3", "audio/mpeg")
+    xmas_src = b64(BASE_DIR / "we_wish_you.mp4", "video/mp4") if embed_videos else "we_wish_you.mp4"
+    dance_src = b64(BASE_DIR / "miss_linky_christmas.mp4", "video/mp4") if embed_videos else "miss_linky_christmas.mp4"
+    frosty_src = b64(BASE_DIR / "frosty_the_snowman.mp4", "video/mp4") if embed_videos else "frosty_the_snowman.mp4"
     all_fns = {fn for fn, *_ in POINT_TO_CARDS} | {fn for _, fn, _ in STORY_ORDER}
     stills = {fn: b64(STILLS_DIR / fn, "image/jpeg") for fn in all_fns}
     pt_js = json.dumps([{"img": stills[fn], "prompt": p, "col": c} for fn, p, c in POINT_TO_CARDS])
@@ -108,16 +111,16 @@ button{{cursor:pointer;font-family:inherit;border:none;transition:transform .1s}
       <section class="slide" data-step="3. We Wish You a Merry Christmas!" data-target="5 min · Sing!">
         <div class="banner">
           <h2 class="fd" style="font-size:20px;color:#1e1b4b;">🎵 We Wish You a Merry Christmas!</h2>
-          <label class="load-lbl fd">📂 Load Video<input type="file" accept="video/*" style="display:none;" onchange="loadVid(event,'v-xmas')"/></label>
+          <span class="fd" style="background:#0284c7;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">5 min · Sing!</span>
         </div>
-        <div class="vid-area"><video id="v-xmas" controls playsinline preload="metadata" src="we_wish_you.mp4" onplay="startCls()"></video></div>
+        <div class="vid-area"><video id="v-xmas" controls playsinline preload="metadata" src="{xmas_src}" onplay="startCls()"></video></div>
       </section>
 
       <!-- S4: MISS LINKY CHRISTMAS FREEZE DANCE -->
       <section class="slide" data-step="4. Miss Linky Christmas Freeze Dance!" data-target="10 min · Dance!">
         <div class="banner">
           <h2 class="fd" style="font-size:20px;color:#1e1b4b;">💃 Miss Linky: Christmas Freeze Dance!</h2>
-          <label class="load-lbl fd" style="background:#db2777;">📂 Load Freeze Dance (.mp4)<input type="file" accept="video/*" style="display:none;" onchange="loadVid(event,'v-dance')"/></label>
+          <span class="fd" style="background:#db2777;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">10 min · Dance!</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex-shrink:0;">
           <button class="card" onclick="speak('Santa Boogie!')" style="padding:6px;border-color:#ef4444;"><b>🎅 Santa Boogie</b></button>
@@ -125,21 +128,21 @@ button{{cursor:pointer;font-family:inherit;border:none;transition:transform .1s}
           <button class="card" onclick="speak('Elf Dance!')" style="padding:6px;border-color:#16a34a;"><b>🧝 Elf Dance</b></button>
           <button class="card" onclick="speak('Snowman Shuffle!')" style="padding:6px;border-color:#0284c7;"><b>⛄ Snowman Shuffle</b></button>
         </div>
-        <div class="vid-area"><video id="v-dance" controls playsinline preload="metadata" src="miss_linky_christmas.mp4" onplay="startCls()"></video></div>
+        <div class="vid-area"><video id="v-dance" controls playsinline preload="metadata" src="{dance_src}" onplay="startCls()"></video></div>
       </section>
 
       <!-- S5: FROSTY THE SNOWMAN -->
       <section class="slide" data-step="5. Frosty the Snowman (1969)" data-target="25 min · Movie!">
         <div class="banner">
           <h2 class="fd" style="font-size:20px;color:#1e1b4b;">⛄ Frosty the Snowman (1969)</h2>
-          <label class="load-lbl fd" style="background:#059669;">📂 Load Frosty (.mp4)<input type="file" accept="video/*" style="display:none;" onchange="loadVid(event,'v-frosty')"/></label>
+          <span class="fd" style="background:#059669;color:#fff;padding:4px 12px;border-radius:9px;font-weight:900;">25 min · Movie!</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0;">
           <button class="card" onclick="speak('Hat! Touch your head!')" style="padding:6px;border-color:#6366f1;"><b>🎩 HAT → Touch head</b></button>
           <button class="card" onclick="speak('Snow! Wiggle your fingers!')" style="padding:6px;border-color:#0284c7;"><b>❄️ SNOW → Wiggle fingers</b></button>
           <button class="card" onclick="speak('Frosty! Hug yourself!')" style="padding:6px;border-color:#f59e0b;"><b>⛄ FROSTY → Hug yourself</b></button>
         </div>
-        <div class="vid-area"><video id="v-frosty" controls playsinline preload="metadata" src="frosty_the_snowman.mp4" onplay="startCls()"></video></div>
+        <div class="vid-area"><video id="v-frosty" controls playsinline preload="metadata" src="{frosty_src}" onplay="startCls()"></video></div>
       </section>
 
       {slides_6_7}
@@ -224,10 +227,12 @@ function seekGB(e){{ const r=e.currentTarget.getBoundingClientRect(); gb.current
 goTo(0);
 </script>
 </body></html>"""
-    out = BASE_DIR / "Year2_Christmas_Special_2A_2C.html"
+    out_name = "Year2_Christmas_Special_2A_2C_OFFLINE.html" if embed_videos else "Year2_Christmas_Special_2A_2C.html"
+    out = BASE_DIR / out_name
     out.write_text(html, encoding="utf-8")
-    print(f"Saved HTML ({out.stat().st_size / 1024:.1f} KB): {out}")
+    print(f"Saved {out_name} ({out.stat().st_size / 1048576:.2f} MB)")
 
 
 if __name__ == "__main__":
-    build_html()
+    build_html(embed_videos=False)
+    build_html(embed_videos=True)
