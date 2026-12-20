@@ -36,9 +36,9 @@ WORD_CLOUD_STARTERS = [
 # Film 1: Prep & Landing: The Snowball Protocol (4 chronological scenes)
 PL_ORDER = [
     (1, "pl_01_santa.jpg", "First!"),
-    (2, "pl_02_magee.jpg", "Next!"),
-    (3, "pl_03_snowy_house.jpg", "Then!"),
-    (4, "pl_04_tropical_beach.jpg", "Last!"),
+    (2, "pl_04_tropical_beach.jpg", "Next!"),
+    (3, "pl_02_magee.jpg", "Then!"),
+    (4, "pl_03_snowy_house.jpg", "Last!"),
 ]
 
 # Film 2: A Charlie Brown Christmas — 3 Discussion Questions + Sentence Starters
@@ -51,8 +51,8 @@ CB_QUESTIONS = [
 # Film 3: Phineas & Ferb Christmas Vacation! (4 chronological scenes)
 PF_ORDER = [
     (1, "pf_01_dear_santa.jpg", "First!"),
-    (2, "pf_02_elves_tree.jpg", "Next!"),
-    (3, "pf_03_doof_santa.jpg", "Then!"),
+    (2, "pf_03_doof_santa.jpg", "Next!"),
+    (3, "pf_02_elves_tree.jpg", "Then!"),
     (4, "pf_04_real_santa.jpg", "Last!"),
 ]
 
